@@ -1,0 +1,268 @@
+{
+ "label": "EXPLORATORY (PLAN.md section 1)",
+ "selected": "kp-measured_kd0.1_b0.25_a0.5_d0-2_i1_f0.1",
+ "selected_params": {
+  "kp": "measured",
+  "kd_scale": 0.1,
+  "b_scale": 0.25,
+  "arm_scale": 0.5,
+  "delay": [
+   0,
+   2
+  ],
+  "interp": true,
+  "fric_scale": 0.1
+ },
+ "selected_metrics": {
+  "lag_s": {
+   "if_mcp": 0.13,
+   "if_rot": 0.08,
+   "if_pip": 0.08,
+   "if_dip": 0.075,
+   "mf_mcp": 0.155,
+   "mf_rot": 0.075,
+   "mf_pip": 0.085,
+   "mf_dip": 0.075,
+   "rf_mcp": 0.10250000000000001,
+   "rf_rot": 0.07,
+   "rf_pip": 0.0875,
+   "rf_dip": 0.075,
+   "th_cmc": 0.09,
+   "th_axl": 0.09,
+   "th_mcp": 0.09,
+   "th_ipl": 0.07
+  },
+  "lag_K_s": 0.0825,
+  "tracking_rad": {
+   "index": 0.028275802731513977,
+   "middle": 0.02618764340877533,
+   "ring": 0.02420174703001976,
+   "thumb": 0.043594539165496826
+  },
+  "D": 0.2742323758390552,
+  "alive_frac_end": 0.8359375
+ },
+ "selected_free_air": {
+  "params": {
+   "kp": "measured",
+   "kd_scale": 0.1,
+   "b_scale": 0.25,
+   "arm_scale": 0.5,
+   "delay": [
+    0,
+    2
+   ],
+   "interp": true,
+   "fric_scale": 0.1
+  },
+  "lag_s": {
+   "if_rot": 0.1,
+   "if_mcp": 0.2,
+   "if_pip": 0.11,
+   "if_dip": 0.075,
+   "mf_rot": 0.075,
+   "mf_mcp": 0.0,
+   "mf_pip": 0.09,
+   "mf_dip": 0.085,
+   "rf_rot": 0.07,
+   "rf_mcp": 0.0,
+   "rf_pip": 0.085,
+   "rf_dip": 0.085,
+   "th_cmc": 0.14,
+   "th_axl": 0.07,
+   "th_mcp": 0.17,
+   "th_ipl": 0.12
+  },
+  "median_lag_s": 0.085,
+  "sum_abs_lag_err_s": 0.6550000000000001
+ },
+ "current": {
+  "params": {
+   "kp": "sysid",
+   "kd_scale": 1.0,
+   "b_scale": 1.0,
+   "arm_scale": 1.0,
+   "delay": [
+    5,
+    15
+   ],
+   "interp": true,
+   "fric_scale": 1.0
+  },
+  "lag_s": {
+   "if_mcp": 0.3725,
+   "if_rot": 0.34750000000000003,
+   "if_pip": 0.375,
+   "if_dip": 0.29,
+   "mf_mcp": 0.335,
+   "mf_rot": 0.205,
+   "mf_pip": 0.28,
+   "mf_dip": 0.275,
+   "rf_mcp": 0.325,
+   "rf_rot": 0.215,
+   "rf_pip": 0.2775,
+   "rf_dip": 0.29,
+   "th_cmc": 0.2375,
+   "th_axl": 0.2375,
+   "th_mcp": 0.275,
+   "th_ipl": 0.3225
+  },
+  "lag_K_s": 0.28500000000000003,
+  "tracking_rad": {
+   "index": 0.068968765437603,
+   "middle": 0.0593409389257431,
+   "ring": 0.12445798330008984,
+   "thumb": 0.11835908889770508
+  },
+  "D": 2.5703885948800567,
+  "alive_frac_end": 0.9375,
+  "seconds": 116.7
+ },
+ "current_free_air": {
+  "params": {
+   "kp": "sysid",
+   "kd_scale": 1.0,
+   "b_scale": 1.0,
+   "arm_scale": 1.0,
+   "delay": [
+    5,
+    15
+   ],
+   "interp": true,
+   "fric_scale": 1.0
+  },
+  "lag_s": {
+   "if_rot": 0.575,
+   "if_mcp": 0.3,
+   "if_pip": 0.48,
+   "if_dip": 0.31,
+   "mf_rot": 0.6,
+   "mf_mcp": 0.49,
+   "mf_pip": 0.485,
+   "mf_dip": 0.34,
+   "rf_rot": 0.33,
+   "rf_mcp": 0.6,
+   "rf_pip": 0.375,
+   "rf_dip": 0.34,
+   "th_cmc": 0.36,
+   "th_axl": 0.235,
+   "th_mcp": 0.385,
+   "th_ipl": 0.415
+  },
+  "median_lag_s": 0.38,
+  "sum_abs_lag_err_s": 5.16
+ },
+ "targets": {
+  "lag_K_s": 0.079,
+  "tracking_rad": {
+   "index": 0.0169,
+   "middle": 0.0259,
+   "ring": 0.0257,
+   "thumb": 0.0311
+  },
+  "free_air_median_lag_s": 0.095
+ },
+ "old_F1_band": {
+  "lag_within_30pct": true,
+  "tracking_within_30pct": {
+   "index": false,
+   "middle": true,
+   "ring": true,
+   "thumb": false
+  },
+  "pass": false
+ },
+ "train": true,
+ "stage2": {
+  "kp-sysid_kd0.0_b0.0_a0.5_d0-5_i1_f0.0": {
+   "lag_K_s": 0.0675,
+   "tracking_rad": {
+    "index": 0.0475417897105217,
+    "middle": 0.04492604732513428,
+    "ring": 0.04068675637245178,
+    "thumb": 0.050371021032333374
+   },
+   "D": 0.788992785713126
+  },
+  "kp-measured_kd0.1_b0.25_a0.5_d0-5_i1_f0.0": {
+   "lag_K_s": 0.08625,
+   "tracking_rad": {
+    "index": 0.02935657650232315,
+    "middle": 0.029355229809880257,
+    "ring": 0.0270538330078125,
+    "thumb": 0.04583731293678284
+   },
+   "D": 0.36696696786722444
+  },
+  "kp-measured_kd0.0_b0.0_a0.5_d0-2_i1_f0.1": {
+   "lag_K_s": 0.065,
+   "tracking_rad": {
+    "index": 0.03136407840065658,
+    "middle": 0.03329282999038696,
+    "ring": 0.02838274836540222,
+    "thumb": 0.044826668687164783
+   },
+   "D": 0.5286442447519581
+  },
+  "kp-sysid_kd0.1_b0.1_a1.0_d0-5_i1_f0.0": {
+   "lag_K_s": 0.085,
+   "tracking_rad": {
+    "index": 0.0351269356906414,
+    "middle": 0.03051544725894928,
+    "ring": 0.029130205512046814,
+    "thumb": 0.04654031991958618
+   },
+   "D": 0.4292135324795031
+  },
+  "kp-sysid_kd0.0_b0.25_a1.0_d0-5_i1_f0.1": {
+   "lag_K_s": 0.0875,
+   "tracking_rad": {
+    "index": 0.036394866183400154,
+    "middle": 0.03091314435005188,
+    "ring": 0.0303032323718071,
+    "thumb": 0.047480128705501556
+   },
+   "D": 0.4851708077064581
+  },
+  "kp-sysid_kd0.0_b0.1_a1.0_d0-2_i1_f0.1": {
+   "lag_K_s": 0.075,
+   "tracking_rad": {
+    "index": 0.03832224756479263,
+    "middle": 0.03446264564990997,
+    "ring": 0.03231838904321194,
+    "thumb": 0.04803889989852905
+   },
+   "D": 0.49403441157112743
+  },
+  "kp-sysid_kd0.0_b0.25_a1.0_d0-2_i0_f0.5": {
+   "lag_K_s": 0.0675,
+   "tracking_rad": {
+    "index": 0.03830063343048096,
+    "middle": 0.026044994592666626,
+    "ring": 0.02419126033782959,
+    "thumb": 0.044070035219192505
+   },
+   "D": 0.4655220729677251
+  },
+  "kp-measured_kd0.1_b0.25_a0.5_d0-2_i1_f0.1": {
+   "lag_K_s": 0.0825,
+   "tracking_rad": {
+    "index": 0.028275802731513977,
+    "middle": 0.02618764340877533,
+    "ring": 0.02420174703001976,
+    "thumb": 0.043594539165496826
+   },
+   "D": 0.2742323758390552
+  },
+  "current": {
+   "lag_K_s": 0.28500000000000003,
+   "tracking_rad": {
+    "index": 0.068968765437603,
+    "middle": 0.0593409389257431,
+    "ring": 0.12445798330008984,
+    "thumb": 0.11835908889770508
+   },
+   "D": 2.5703885948800567
+  }
+ }
+}

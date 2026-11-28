@@ -1,0 +1,16 @@
+{
+ "source": "experiments/fast_fingers_2/results/fit.json (EXPLORATORY)",
+ "selected": "kp-measured_kd0.1_b0.25_a0.5_d0-2_i1_f0.1",
+ "params": {
+  "kp": "measured",
+  "kd_scale": 0.1,
+  "b_scale": 0.25,
+  "arm_scale": 0.5,
+  "delay": [
+   0,
+   2
+  ],
+  "interp": true,
+  "fric_scale": 0.1
+ }
+}
