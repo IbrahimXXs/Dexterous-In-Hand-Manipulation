@@ -7,7 +7,7 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | Number as written | Meaning | Source file | Where in that file |
 |---|---|---|---|
 | 58 mm | [Abstract, §2.1] cube edge length (MBZUAI cube) | docs/course_package.md | Intro paragraph ("keeps a 58 mm cube spinning") |
-| eight (simulation studies) | [Abstract] number of simulation studies (the eighth is PT-student, §4.4) | README.md | First paragraph ("ran eight simulation studies") |
+| nine (simulation studies) | [Abstract] number of simulation studies (the eighth is PT-student, §4.4; the ninth is Real-twin, §8.4) | README.md | First paragraph ("ran nine simulation studies") |
 | five (real-hand sessions) | [Abstract, §1] supervised hardware sessions (17, 18, 20, 24, 25 Nov) | README.md | First paragraph ("five supervised sessions") |
 | Four (bugs) | [Abstract, §1, §3] bugs fixed in the course training environment | README.md; training_source/project/experiments/scratch_state_estimation/README.md | README Research log, 12–13 Nov row ("Fixed 4 bugs"); study §1.1–1.4 |
 | −0.041 turns [−0.150, +0.055] | [Abstract, §5, §10] C − A, held-out nominal turns under the kit joint limits, bootstrap 95% CI | training_source/project/experiments/hwlimit_ac/results/tables.md | "Held-out test, selected checkpoints", row `nominal | turns` |
@@ -264,6 +264,16 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | 0.347; 0.180 | [§8.3] 30-s failure from random grasps, C5-HW-V2 vs C5 mean | training_source/project/experiments/c5_hw_v2/results/v2_per_eval_seed.json | settings.A.pooled.failure30 (0.3469, 0.1803) |
 | 3.4%; 0.2% | [§8.3] 30-s failure from grasp 49, C5-HW-V2 vs C5 mean | training_source/project/experiments/c5_hw_v2/results/v2_per_eval_seed.json | settings.B.pooled.failure30 (0.0344, 0.0019) |
 | 2.66%; eight earlier policies; 2.30% | [§8.3] kit starts lost by all 8 baseline policies (A1–A3, R1, C5_1–C5_3, C5-EFFORT); criterion 1 failure bar | training_source/project/experiments/c5_hw_v2/results/posthoc_kit_failures.json | share_failing_for_all_8_baselines 0.0266; criterion1_failure_threshold 0.0230 |
+| about 94% | [§8.4] C5 survival at 60 s from simulated kit starts, old simulator (seeds 1, 2, 3: 0.943, 0.934, 0.938) | training_source/project/experiments/real_twin/results/twin.md | (b–d) table, rows "old sim C5s1/C5s2/C5s3", last column (60 s) |
+| 31%; 11% | [§8.4] real-hand attempts that held the cube for 60 s, C5 seed 1 (16 attempts) and seed 3 (19 attempts) | training_source/project/experiments/real_twin/results/twin.md | (b–d) table, rows "Real C5s1" / "Real C5s3", last column (0.31, 0.11) |
+| 3 positions; 3 commands | [§8.4] joint-model inputs: the joint's last 3 positions and last 3 commands (plus the next command) | training_source/project/experiments/real_twin/PLAN.md | §2 "Inputs, per joint" |
+| 66 | [§8.4] physical logs of 18, 20, 24 and 25 Nov (metadata confirm H1 / 350 mA) | training_source/project/experiments/real_twin/results/real_data.md | "Logs: 66" |
+| 60% … [58.4, 64.1] | [§8.4] one-step error reduction, f_real vs f_sim, held-out 25 Nov session (60.3%) | training_source/project/experiments/real_twin/results/gap.md | T1 table, row "1 step", Reduction column |
+| 84% … [82.0, 86.6] | [§8.4] ten-step open-loop error reduction, f_real vs f_sim (83.6%) | training_source/project/experiments/real_twin/results/gap.md | T1 table, row "10 steps (open loop)", Reduction column |
+| all 16; 0 of 16 | [§8.4, §10] joints on which the grounded simulator's tracking-error distribution was closer to the real hand's (Wasserstein-1) | training_source/project/experiments/real_twin/results/twin.md | "Grounded closer on 0 of 16 joints" |
+| about 0.03 | [§8.4] turns per 30 s in the grounded simulator, C5 at K (0.022–0.046 per seed and evaluation seed; C5s3 0.03 in Step 4) | training_source/project/experiments/real_twin/results/sim.md | Grounded-simulator table, row C5s3, column K (0.03); T2 cells in training_source/project/experiments/real_twin/results/items/t2_grounded_*.json |
+| 1000 | [§8.4] PPO updates of each fine-tune (from C5s3 model_3000) | training_source/project/experiments/real_twin/PLAN.md | §6 "for 1000 more updates" |
+| −0.01; 1.99; 2.07 | [§8.4] turns per 30 s at K in the old simulator: C5s3-G, C5s3, C5s3-O | training_source/project/experiments/real_twin/results/sim.md | Old-simulator table, column K |
 | 1280×720; about 0.40 m | [§9] camera resolution and distance | docs/realsense_setup_2026-11-25.md | §2 table (used stream); §3 "Geometry" |
 | 28 fps; 91–97% | [§9] frame rate and RGB-D fusion, static cube | docs/realsense_setup_2026-11-25.md | §3 table, 1280×720 column |
 | 180° | [§9] rotation of markers M and I vs `layout.json` | docs/live_vision_digital_twin.md | §2.2 Step 2 table |
@@ -314,4 +324,4 @@ Uncertainties:
 - **C5-HW-V2** (§8.3) sources are in `training_source/project/experiments/c5_hw_v2/`, committed on branch `task2-c5-hw-v2`. They are not in this worktree until that branch is merged; every §8.3 number was checked against those files.
 - **Related work** descriptions are one-line characterisations based on the citation details supplied; check that the descriptions of [3], [4] and [6] match the papers.
 - **Software URLs and versions** are taken from the installed packages' metadata (`importlib.metadata`, project URLs of mujoco-warp 3.8.1 and rsl-rl-lib 4.0.1 in the training environment).
-- **Word count** of the body (abstract to conclusion, excluding tables, figure captions and references) is about 5,900 words (about 5,700 before §4.4 was added); the PDF (`docs/report/build_pdf.py`, 8.5 pt body, 7.6 pt references) is 9 pages, as it already was before §4.4 (28 Nov build).
+- **Word count** of the body (abstract to conclusion, excluding tables, figure captions and references) is about 6,300 words (about 5,900 before §8.4 and about 5,700 before §4.4 were added); the PDF (`docs/report/build_pdf.py`, 8.5 pt body, 7.6 pt references) is 9 pages, as it already was before §4.4 and §8.4 (29 Nov build).

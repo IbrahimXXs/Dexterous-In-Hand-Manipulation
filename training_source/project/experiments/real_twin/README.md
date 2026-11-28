@@ -22,7 +22,7 @@
 |---|---|---|
 | **T1** Is the gap in the joint dynamics? | **PASS** | On the held-out 25 Nov session, f_real's error is 60% lower than f_sim's one step ahead and 84% lower ten steps ahead. |
 | **T2** Does the grounded simulator predict the real hand? | **FAIL** | It is further from the real hand's tracking errors on **16 of 16** joints (needed: closer on ≥ 12). The guard-like ordering of the seeds is reversed. |
-| **T3** Does C5s3 polished in the grounded simulator improve? | *pending* | |
+| **T3** Does C5s3 polished in the grounded simulator improve? | **FAIL** | The fine-tune (C5s3-G) learned to hold the cube without turning it: −0.01 turns per 30 s in the old simulator, against 1.99 for C5s3. In the grounded simulator its survival gain is +0.043 [−0.012, +0.098]. |
 
 ## Data and settings (Step 0)
 
@@ -101,7 +101,32 @@
 
 ## Step 4 (T3, pre-registered): polish C5s3 in the grounded simulator
 
-*Pending (jobs 341392 / 341393).*
+![C5s3, C5s3-G and C5s3-O at kit starts in the old and the grounded simulator](figures/polish.png)
+
+**Setup.** T1 passed, so Step 4 was run even though T2 failed, as the plan requires. Both fine-tunes:
+- start from `C5_seed3/model_3000.pt` and run 1000 PPO updates, PPO seed 1 (jobs 341392 and 341393);
+- use C5's training environment with the 350 mA-equivalent effort range, and penalties frozen at C5's final weights;
+- **C5s3-G** trains in the grounded simulator; **C5s3-O**, the control, trains in the old one.
+
+Evaluation: both simulators, 5 conditions, 512 environments × 60 s (`results/sim.md`).
+
+| At K | Old simulator: turns / 30 s, survival 60 s | Grounded simulator: turns / 30 s, survival 60 s | Old simulator: mean \|Δcommand\| rad/step |
+|---|---|---|---|
+| C5s3 | 1.99, 0.930 | 0.03, 0.705 | 0.0278 |
+| C5s3-G | −0.01, 0.939 | 0.02, 0.748 | 0.0051 |
+| C5s3-O | 2.07, 0.945 | 0.02, 0.754 | 0.0291 |
+
+**T3 fails, on three of its four rules.**
+- **Grounded simulator, K:** C5s3-G − C5s3 survival at 60 s is +0.043 [−0.012, +0.098]. The CI includes 0 (needed ≥ +0.03 with the CI above 0), and the turns ratio is 0.548 (needed ≥ 0.95).
+- **Old simulator, K:** survival is within the bar (+0.010), but C5s3-G no longer turns the cube (ratio −0.007; needed ≥ 0.90).
+
+**What C5s3-G learned.** In the grounded simulator rotation is nearly impossible, so it learned to hold still.
+- Its commands change about a fifth as much per step (0.0051 against 0.0278 rad).
+- In its training environment the yaw rate stayed near zero (0.052 over the first 100 updates, 0.044 over the last).
+
+**The control.** C5s3-O, the same 1000 updates in the old simulator, is slightly faster than C5s3 (2.07 against 1.99 turns per 30 s) with similar survival. Against C5s3-O, C5s3-G's survival difference in the grounded simulator is −0.006 [−0.059, +0.047], so the grounded simulator adds nothing that extra training in the old one does not.
+
+**Step 5 (hand-test preparation) was not done.** The plan allows it only if T3 passes. Nothing needs supervisor approval.
 
 ## Deviations and run notes
 
@@ -113,10 +138,18 @@
 - **Clip counting.** The first wrapper version counted float-rounding clips at a limit as clips. It now counts a clip only when it moves the setpoint by more than 1e-6 rad. This was fixed before any reported run.
 - **Import stub.** The `dynamixel_sdk` stub reused from seed jury answered every attribute, including `__file__`, and that broke PyTorch's module scan. It now refuses dunder attributes; no result depends on it.
 - **"Why it fails" is exploratory.** It was written after T2 failed.
+- **Checkpoint name.** The plan says "3000 → 4000". rsl_rl numbers the 1000 resumed updates 3000–3999, so the final checkpoint after exactly 1000 updates is `model_3999.pt`; that is the one evaluated, with no selection.
 
 ## GPU hours
 
-*Pending* (`results/gpu_hours.md`, `scripts/gpu_hours.py`; budget about 15).
+**6.9 GPU hours** of the about 15 budgeted (`results/gpu_hours.md`):
+
+| Item | Hours |
+|---|---|
+| Simulator data (2 Slurm jobs) | 0.3 |
+| Fine-tunes C5s3-G and C5s3-O (jobs 341392, 341393) | 2.6 |
+| Evaluation (T2 and T3: 2 Slurm jobs plus 44 local items) | 3.5 |
+| Model fitting and checks (local; checks estimated) | 0.5 |
 
 ## Files
 

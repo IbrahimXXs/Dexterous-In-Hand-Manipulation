@@ -8,10 +8,13 @@ in the old simulator), evaluated in both simulators, 5 conditions.  T3 test.
 from __future__ import annotations
 
 import json
+import re
 
 import numpy as np
 
 from analyse_twin import sim_events
+from pathlib import Path
+
 from common import E, PROJECT, boot_rng, load_module
 from eval_twin import CONDITIONS, STRESS, T3_SEEDS
 
@@ -62,6 +65,22 @@ def diff_ci(pa, pb, key, rng_key) -> list[float]:
   return [float(np.percentile(d, 2.5)), float(np.percentile(d, 97.5))]
 
 
+def curve(log: Path, lo: int, hi: int) -> dict:
+  it, rew, yaw, eplen = None, [], [], []
+  for line in log.read_text(errors="replace").splitlines():
+    m = re.search(r"Learning iteration (\d+)/", line)
+    if m:
+      it = int(m.group(1))
+    elif it is not None and lo <= it <= hi:
+      if "Mean reward:" in line:
+        rew.append(float(line.split()[-1]))
+      elif "genuine_yaw_rate" in line:
+        yaw.append(float(line.split()[-1]))
+      elif "Mean episode length:" in line:
+        eplen.append(float(line.split()[-1]))
+  return {"updates": [lo, hi], "mean_reward": float(np.mean(rew)), "genuine_yaw_rate": float(np.mean(yaw)), "episode_length": float(np.mean(eplen))}
+
+
 def main() -> None:
   V2 = load_module("c5_hw_v2_eval_items", PROJECT / "experiments" / "c5_hw_v2" / "scripts" / "eval_items.py")
   V1 = V2.V1
@@ -97,6 +116,8 @@ def main() -> None:
   crit["G_vs_O"] = {sim: comp("C5s3-G", "C5s3-O", sim) for sim in SIMS}
   crit["O_vs_C5s3"] = {sim: comp("C5s3-O", "C5s3", sim) for sim in SIMS}
   out["criteria"] = crit
+  out["training"] = {tag: {"first_100": curve(E / "logs" / f"finetune_{tag}_seed1.log", 3000, 3099),
+                           "last_100": curve(E / "logs" / f"finetune_{tag}_seed1.log", 3900, 3999)} for tag in ("G", "O")}
   (E / "results" / "sim.json").write_text(json.dumps(out, indent=1) + "\n")
   write_md(out)
   print((E / "results" / "sim.md").read_text())
@@ -129,6 +150,12 @@ def write_md(o: dict) -> None:
   for sim in SIMS:
     x = k["G_vs_O"][sim]
     L.append(f"- {sim}: survival at 60 s {x['survival_60s_diff']:+.3f} [{x['survival_60s_diff_ci95'][0]:+.3f}, {x['survival_60s_diff_ci95'][1]:+.3f}]; turns ratio {x['turns_ratio']:.3f}.")
+  L += ["", "## Fine-tuning logs (training environment of each run; descriptive)", "",
+        "| Run | Updates | Mean reward | Genuine yaw rate | Episode length |", "|---|---|---|---|---|"]
+  for tag, name in (("G", "C5s3-G (grounded)"), ("O", "C5s3-O (old)")):
+    for w in ("first_100", "last_100"):
+      x = o["training"][tag][w]
+      L.append(f"| {name} | {x['updates'][0]}–{x['updates'][1]} | {x['mean_reward']:.2f} | {x['genuine_yaw_rate']:.3f} | {x['episode_length']:.0f} |")
   (E / "results" / "sim.md").write_text("\n".join(L) + "\n")
 
 

@@ -37,7 +37,7 @@ FINETUNED = {"C5s3-G": "real_twin_C5s3_G", "C5s3-O": "real_twin_C5s3_O"}
 def checkpoint(pol: str) -> str:
   if pol in C5:
     return c5_checkpoint(pol)
-  c = sorted(glob.glob(str(PROJECT / "logs" / "rsl_rl" / FINETUNED[pol] / "*_ft_seed1" / "model_4000.pt")))
+  c = sorted(glob.glob(str(PROJECT / "logs" / "rsl_rl" / FINETUNED[pol] / "*_ft_seed1" / "model_3999.pt")))
   if len(c) != 1:
     raise FileNotFoundError(f"{pol}: {c}")
   return c[0]

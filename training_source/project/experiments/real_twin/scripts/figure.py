@@ -97,7 +97,7 @@ def fig_polish() -> None:
           ("C5s3-O", "RET", "D", "C5s3-O (+1000 in the old simulator)"))
   for name, th in MRF.THEMES.items():
     MRF.style(th)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), gridspec_kw=dict(wspace=0.22))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True, gridspec_kw=dict(wspace=0.12))
     for ax, sim in zip(axes, ("old", "grounded")):
       for p, col, mk, lab in pols:
         x = C[f"{sim}/K/{p}"]
