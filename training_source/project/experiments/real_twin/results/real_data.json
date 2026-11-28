@@ -1,0 +1,1185 @@
+{
+ "label": "real-hand logs used by real_twin (PLAN.md sections 0-1)",
+ "n_logs": 66,
+ "per_session": {
+  "20261118": 5,
+  "20261120": 37,
+  "20261124": 18,
+  "20261125": 6
+ },
+ "gate": {
+  "max_abs_diff_rad": 2.9802322387695312e-08,
+  "tolerance_rad": 1e-05,
+  "passed": true,
+  "steps_checked": 37751
+ },
+ "split": {
+  "test": [
+   "physical_20261125_110116.npz",
+   "physical_20261125_111626.npz",
+   "physical_20261125_112502.npz",
+   "physical_20261125_112553.npz",
+   "physical_20261125_113200.npz",
+   "physical_20261125_113308.npz"
+  ],
+  "train": [
+   "physical_20261118_110351.npz",
+   "physical_20261118_110745.npz",
+   "physical_20261118_111019.npz",
+   "physical_20261118_111155.npz",
+   "physical_20261120_093608.npz",
+   "physical_20261120_093919.npz",
+   "physical_20261120_094641.npz",
+   "physical_20261120_095049.npz",
+   "physical_20261120_095404.npz",
+   "physical_20261120_095913.npz",
+   "physical_20261120_100206.npz",
+   "physical_20261120_100412.npz",
+   "physical_20261120_100449.npz",
+   "physical_20261120_101248.npz",
+   "physical_20261120_101318.npz",
+   "physical_20261120_101457.npz",
+   "physical_20261120_101635.npz",
+   "physical_20261120_101853.npz",
+   "physical_20261120_102011.npz",
+   "physical_20261120_102036.npz",
+   "physical_20261120_102243.npz",
+   "physical_20261120_102333.npz",
+   "physical_20261120_102433.npz",
+   "physical_20261120_102505.npz",
+   "physical_20261120_102556.npz",
+   "physical_20261120_102817.npz",
+   "physical_20261120_102858.npz",
+   "physical_20261120_103039.npz",
+   "physical_20261120_103327.npz",
+   "physical_20261120_103349.npz",
+   "physical_20261120_104001.npz",
+   "physical_20261120_104058.npz",
+   "physical_20261120_104138.npz",
+   "physical_20261124_093057.npz",
+   "physical_20261124_093217.npz",
+   "physical_20261124_094010.npz",
+   "physical_20261124_094305.npz",
+   "physical_20261124_094421.npz",
+   "physical_20261124_094657.npz",
+   "physical_20261124_094751.npz",
+   "physical_20261124_094909.npz",
+   "physical_20261124_100017.npz",
+   "physical_20261124_100200.npz",
+   "physical_20261124_100433.npz",
+   "physical_20261124_100636.npz",
+   "physical_20261124_100812.npz",
+   "physical_20261124_100951.npz"
+  ],
+  "val": [
+   "physical_20261118_111713.npz",
+   "physical_20261120_095602.npz",
+   "physical_20261120_095659.npz",
+   "physical_20261120_095740.npz",
+   "physical_20261120_100007.npz",
+   "physical_20261120_100829.npz",
+   "physical_20261120_102727.npz",
+   "physical_20261120_103223.npz",
+   "physical_20261120_104343.npz",
+   "physical_20261124_092848.npz",
+   "physical_20261124_094216.npz",
+   "physical_20261124_100249.npz",
+   "physical_20261124_100351.npz"
+  ]
+ },
+ "n_steps_total": 37817,
+ "timing": {
+  "one_step_samples_before": 37553,
+  "kept": 28802,
+  "excluded_share": 0.23303065001464596,
+  "dt_ok_s": [
+   0.03,
+   0.075
+  ]
+ },
+ "runs": [
+  {
+   "log": "physical_20261118_110351.npz",
+   "session": "20261118",
+   "policy": "hwlim_C_seed1",
+   "T": 120,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": null
+  },
+  {
+   "log": "physical_20261118_110745.npz",
+   "session": "20261118",
+   "policy": "hwlim_C_seed1",
+   "T": 447,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261118_111019.npz",
+   "session": "20261118",
+   "policy": "hwlim_C_seed1",
+   "T": 600,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": null
+  },
+  {
+   "log": "physical_20261118_111155.npz",
+   "session": "20261118",
+   "policy": "hwlim_A_seed1",
+   "T": 600,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": null
+  },
+  {
+   "log": "physical_20261118_111713.npz",
+   "session": "20261118",
+   "policy": "hwlim_A_seed1",
+   "T": 600,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_093608.npz",
+   "session": "20261120",
+   "policy": "A3",
+   "T": 451,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_093919.npz",
+   "session": "20261120",
+   "policy": "A3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 1,
+    "policy": "A3",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": "It was rotating along different axis (down to top)"
+   }
+  },
+  {
+   "log": "physical_20261120_094641.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 93,
+   "stop_reason": "error",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_095049.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 2,
+    "policy": "C5",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": "IT WAS GREAT"
+   }
+  },
+  {
+   "log": "physical_20261120_095404.npz",
+   "session": "20261120",
+   "policy": "R1",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 3,
+    "policy": "R1",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": "bad"
+   }
+  },
+  {
+   "log": "physical_20261120_095602.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 360,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_095659.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 102,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_095740.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 315,
+   "stop_reason": "error: Current guard tripped: 462.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 4,
+    "policy": "P0",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "error: Current guard tripped: 462.0 mA",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_095913.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 130,
+   "stop_reason": "error: Current guard tripped: 677.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_100007.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 309,
+   "stop_reason": "error: Current guard tripped: 747.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_100206.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 5,
+    "policy": "C5",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": "Great"
+   }
+  },
+  {
+   "log": "physical_20261120_100412.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 58,
+   "stop_reason": "error: Current guard tripped: 848.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_100449.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 6,
+    "policy": "P0",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_100829.npz",
+   "session": "20261120",
+   "policy": "A3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 7,
+    "policy": "A3",
+    "dropped": true,
+    "drop_time_s": 15.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_101248.npz",
+   "session": "20261120",
+   "policy": "R1",
+   "T": 20,
+   "stop_reason": "error: Current guard tripped: 810.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_101318.npz",
+   "session": "20261120",
+   "policy": "R1",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 8,
+    "policy": "R1",
+    "dropped": true,
+    "drop_time_s": 15.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_101457.npz",
+   "session": "20261120",
+   "policy": "R1",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 9,
+    "policy": "R1",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_101635.npz",
+   "session": "20261120",
+   "policy": "A3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 10,
+    "policy": "A3",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": "IT WAS ROTATING ALONG A DIFFERERNT AXIS LIKE 10"
+   }
+  },
+  {
+   "log": "physical_20261120_101853.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 599,
+   "stop_reason": "error: Current guard tripped: 452.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 11,
+    "policy": "P0",
+    "dropped": true,
+    "drop_time_s": 30.0,
+    "intervened": false,
+    "stop_reason_csv": "error: Current guard tripped: 452.0 mA",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_102011.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 62,
+   "stop_reason": "error: Current guard tripped: 454.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_102036.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 12,
+    "policy": "C5",
+    "dropped": true,
+    "drop_time_s": 45.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_102243.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 293,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 13,
+    "policy": "P0",
+    "dropped": true,
+    "drop_time_s": 4.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_102333.npz",
+   "session": "20261120",
+   "policy": "R1",
+   "T": 431,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 14,
+    "policy": "R1",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_102433.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 161,
+   "stop_reason": "error: Current guard tripped: 453.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_102505.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 151,
+   "stop_reason": "error: Current guard tripped: 713.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_102556.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 15,
+    "policy": "C5",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_102727.npz",
+   "session": "20261120",
+   "policy": "A3",
+   "T": 274,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 16,
+    "policy": "A3",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_102817.npz",
+   "session": "20261120",
+   "policy": "A3",
+   "T": 33,
+   "stop_reason": "error: Current guard tripped: 549.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_102858.npz",
+   "session": "20261120",
+   "policy": "A3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 17,
+    "policy": "A3",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_103039.npz",
+   "session": "20261120",
+   "policy": "C5",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 18,
+    "policy": "C5",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_103223.npz",
+   "session": "20261120",
+   "policy": "R1",
+   "T": 630,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 19,
+    "policy": "R1",
+    "dropped": true,
+    "drop_time_s": 12.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_103327.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 15,
+   "stop_reason": "error: Current guard tripped: 1048.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261120_103349.npz",
+   "session": "20261120",
+   "policy": "P0",
+   "T": 283,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 20,
+    "policy": "P0",
+    "dropped": true,
+    "drop_time_s": 10.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_104001.npz",
+   "session": "20261120",
+   "policy": "M400",
+   "T": 501,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 21,
+    "policy": "M400",
+    "dropped": true,
+    "drop_time_s": 12.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_104058.npz",
+   "session": "20261120",
+   "policy": "M400",
+   "T": 249,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 22,
+    "policy": "M400",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_104138.npz",
+   "session": "20261120",
+   "policy": "M400",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261120",
+    "trial": 23,
+    "policy": "M400",
+    "dropped": true,
+    "drop_time_s": 25.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261120_104343.npz",
+   "session": "20261120",
+   "policy": "M400",
+   "T": 243,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261120",
+    "trial": 24,
+    "policy": "M400",
+    "dropped": true,
+    "drop_time_s": 10.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_092848.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261124",
+    "trial": 1,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 15.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_093057.npz",
+   "session": "20261124",
+   "policy": "C5",
+   "T": 269,
+   "stop_reason": "error: Current guard tripped: 887.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 2,
+    "policy": "C5",
+    "dropped": true,
+    "drop_time_s": 8.0,
+    "intervened": false,
+    "stop_reason_csv": "error: Current guard tripped: 887.0 mA",
+    "notes": "Stopped by it's own, maybe a joint limit or current idk"
+   }
+  },
+  {
+   "log": "physical_20261124_093217.npz",
+   "session": "20261124",
+   "policy": "C5",
+   "T": 277,
+   "stop_reason": "error: Current guard tripped: 461.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 3,
+    "policy": "C5",
+    "dropped": true,
+    "drop_time_s": 8.0,
+    "intervened": false,
+    "stop_reason_csv": "error: Current guard tripped: 461.0 mA",
+    "notes": "Dropped because of limit"
+   }
+  },
+  {
+   "log": "physical_20261124_094010.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261124",
+    "trial": 4,
+    "policy": "C5s3",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_094216.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 191,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 5,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_094305.npz",
+   "session": "20261124",
+   "policy": "C5",
+   "T": 56,
+   "stop_reason": "error: Current guard tripped: 722.0 mA",
+   "guard_stop": true,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 6,
+    "policy": "C5",
+    "dropped": true,
+    "drop_time_s": 3.0,
+    "intervened": false,
+    "stop_reason_csv": "error: Current guard tripped: 722.0 mA",
+    "notes": "Limit hit"
+   }
+  },
+  {
+   "log": "physical_20261124_094421.npz",
+   "session": "20261124",
+   "policy": "C5",
+   "T": 679,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 7,
+    "policy": "C5",
+    "dropped": true,
+    "drop_time_s": 30.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_094657.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 147,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 8,
+    "policy": "C5s3",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": true,
+    "stop_reason_csv": "interrupted",
+    "notes": "DROPPED"
+   }
+  },
+  {
+   "log": "physical_20261124_094751.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 344,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 9,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "OUT"
+   }
+  },
+  {
+   "log": "physical_20261124_094909.npz",
+   "session": "20261124",
+   "policy": "C5",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261124",
+    "trial": 10,
+    "policy": "C5",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_100017.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261124",
+    "trial": 11,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 45.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_100200.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 218,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 12,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "OUT"
+   }
+  },
+  {
+   "log": "physical_20261124_100249.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 415,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 13,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 20.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_100351.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 150,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 14,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "OUT"
+   }
+  },
+  {
+   "log": "physical_20261124_100433.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261124",
+    "trial": 15,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 50.0,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": "OUT AT 50S, BUT MISTAKE SAID NO [corrected 24 Nov per this note: dropped=True, drop_time_s=50]"
+   }
+  },
+  {
+   "log": "physical_20261124_100636.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 199,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 16,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "IT LOOKS LIKE THE INITIAL PLACEMENT IS BIT OFF"
+   }
+  },
+  {
+   "log": "physical_20261124_100812.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 1036,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 17,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 50.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261124_100951.npz",
+   "session": "20261124",
+   "policy": "C5s3",
+   "T": 168,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261124",
+    "trial": 18,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "OUT"
+   }
+  },
+  {
+   "log": "physical_20261125_110116.npz",
+   "session": "20261125",
+   "policy": "C5s3",
+   "T": 225,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": null
+  },
+  {
+   "log": "physical_20261125_111626.npz",
+   "session": "20261125",
+   "policy": "C5s3",
+   "T": 1200,
+   "stop_reason": "max_steps",
+   "guard_stop": false,
+   "completed": true,
+   "trial": {
+    "session": "20261125",
+    "trial": 1,
+    "policy": "C5s3",
+    "dropped": false,
+    "drop_time_s": null,
+    "intervened": false,
+    "stop_reason_csv": "max_steps",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261125_112502.npz",
+   "session": "20261125",
+   "policy": "C5s3",
+   "T": 147,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261125",
+    "trial": 2,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 7.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": ""
+   }
+  },
+  {
+   "log": "physical_20261125_112553.npz",
+   "session": "20261125",
+   "policy": "C5s3",
+   "T": 270,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261125",
+    "trial": 3,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "initial pose problem most probably"
+   }
+  },
+  {
+   "log": "physical_20261125_113200.npz",
+   "session": "20261125",
+   "policy": "C5s3",
+   "T": 188,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261125",
+    "trial": 4,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 5.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "Initial placement issue"
+   }
+  },
+  {
+   "log": "physical_20261125_113308.npz",
+   "session": "20261125",
+   "policy": "C5s3",
+   "T": 708,
+   "stop_reason": "interrupted",
+   "guard_stop": false,
+   "completed": false,
+   "trial": {
+    "session": "20261125",
+    "trial": 5,
+    "policy": "C5s3",
+    "dropped": true,
+    "drop_time_s": 30.0,
+    "intervened": false,
+    "stop_reason_csv": "interrupted",
+    "notes": "still initial placement issue"
+   }
+  }
+ ]
+}

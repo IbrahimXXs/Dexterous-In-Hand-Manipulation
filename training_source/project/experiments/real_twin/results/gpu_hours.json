@@ -1,0 +1,52 @@
+{
+ "label": "GPU hours of the real-twin study (one GPU per Slurm job; local work on one shared GPU)",
+ "jobs": {
+  "341378": {
+   "what": "sim_data",
+   "hours": 0.14583333333333334,
+   "finished": true
+  },
+  "341380": {
+   "what": "sim_data",
+   "hours": 0.14305555555555555,
+   "finished": true
+  },
+  "341392": {
+   "what": "finetune G",
+   "hours": 1.2741666666666667,
+   "finished": true
+  },
+  "341393": {
+   "what": "finetune O",
+   "hours": 1.3247222222222221,
+   "finished": true
+  },
+  "341470": {
+   "what": "eval_twin",
+   "hours": 0.3566666666666667,
+   "finished": true
+  },
+  "341471": {
+   "what": "eval_twin",
+   "hours": 0.3591666666666667,
+   "finished": true
+  }
+ },
+ "local": {
+  "evaluation_items": {
+   "n": 44,
+   "hours": 2.800027777777778,
+   "host": "gpu-03"
+  },
+  "model_fitting": {
+   "hours": 0.1349172360367245,
+   "note": "first to last model file + about 2 min for f_real (before the first file)"
+  },
+  "checks_estimated": {
+   "hours": 0.4,
+   "note": "identity check runs and smoke tests (estimated)"
+  }
+ },
+ "total_hours": 6.938556124925613,
+ "budget_hours": 15
+}

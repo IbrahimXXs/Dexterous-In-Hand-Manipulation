@@ -1,0 +1,54 @@
+{
+ "real": {
+  "n_train": 354992,
+  "n_val": 72592
+ },
+ "f_real_choice": {
+  "shared_val_mae10": 0.01064611216708853,
+  "per_finger_val_mae10": 0.011213477402442617,
+  "shared_val_mae1": 0.0022517448844849093,
+  "per_finger_val_mae1": 0.0024109820276825306,
+  "per_finger_chosen": false,
+  "rule": "per-finger only if val 10-step MAE <= 0.9 x shared"
+ },
+ "f_real_fit": {
+  "shared": {
+   "epochs": 36,
+   "best_val_mse": 1.4978639228502288e-05,
+   "n_train": 354992,
+   "n_val": 72592
+  }
+ },
+ "f_sim_fit": {
+  "shared": {
+   "epochs": 42,
+   "best_val_mse": 8.523831638740376e-06,
+   "n_train": 9254336,
+   "n_val": 2366304
+  }
+ },
+ "g_sim_effort_fit": {
+  "shared": {
+   "epochs": 49,
+   "best_val_mse": 0.00018298131180927157,
+   "n_train": 13940512,
+   "n_val": 3526176
+  }
+ },
+ "g_sim_effort_val_mae": 0.007748182862997055,
+ "g_sim_default_fit": {
+  "shared": {
+   "epochs": 55,
+   "best_val_mse": 0.00019561045337468386,
+   "n_train": 12442176,
+   "n_val": 3140640
+  }
+ },
+ "g_sim_default_val_mae": 0.008261002600193024,
+ "model_sha256": {
+  "f_real.pt": "a19fe6ebba3792e15a29792fcad0ea4e6eefb7b386b0a89227e1a17bc2e493da",
+  "f_sim.pt": "b721b83735ca58190174e1138a00e05e1d456fb344e43870a73c1565f10b72ea",
+  "g_sim_default.pt": "cd851a374d09616a25a5183e85ca694dbeec9aba8a38940c4cb3411b490d2b2d",
+  "g_sim_effort.pt": "b64e53fac42fb0096f4bf627e9f6eed3cf76c0a030d415961e53f88b33ecbdfc"
+ }
+}

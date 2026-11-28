@@ -1,0 +1,98 @@
+[
+ {
+  "key": "simdata_K_C5s1_s9701",
+  "setting": "K",
+  "policy": "C5s1",
+  "seed": 9701,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_K_C5s1_s9702",
+  "setting": "K",
+  "policy": "C5s1",
+  "seed": 9702,
+  "num_envs": 64,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_K_C5s2_s9701",
+  "setting": "K",
+  "policy": "C5s2",
+  "seed": 9701,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_K_C5s2_s9702",
+  "setting": "K",
+  "policy": "C5s2",
+  "seed": 9702,
+  "num_envs": 64,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_K_C5s3_s9701",
+  "setting": "K",
+  "policy": "C5s3",
+  "seed": 9701,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_K_C5s3_s9702",
+  "setting": "K",
+  "policy": "C5s3",
+  "seed": 9702,
+  "num_envs": 64,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_A_C5s1_s9701",
+  "setting": "A",
+  "policy": "C5s1",
+  "seed": 9701,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_A_C5s1_s9702",
+  "setting": "A",
+  "policy": "C5s1",
+  "seed": 9702,
+  "num_envs": 64,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_A_C5s2_s9701",
+  "setting": "A",
+  "policy": "C5s2",
+  "seed": 9701,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_A_C5s2_s9702",
+  "setting": "A",
+  "policy": "C5s2",
+  "seed": 9702,
+  "num_envs": 64,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_A_C5s3_s9701",
+  "setting": "A",
+  "policy": "C5s3",
+  "seed": 9701,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "simdata_A_C5s3_s9702",
+  "setting": "A",
+  "policy": "C5s3",
+  "seed": 9702,
+  "num_envs": 64,
+  "steps": 1200
+ }
+]

@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A right LEAP Hand rotates a 58 mm cube about the vertical axis using only its joint readings and its own previous commands: no camera, tactile sensor or cube pose enters the policy. Starting from a course baseline (`model_400`), this report covers eight simulation studies with PPO in MJLab on MuJoCo Warp and five supervised real-hand sessions. Four bugs in the course training environment were fixed first. Cube state estimated from proprioception gave a gain under the course's wide joint limits that was not statistically established (+0.150 turns [−0.006, +0.339]), and none under the hand's real limits (C − A = −0.041 [−0.150, +0.055]). Raising the clip on the yaw reward (policy C5) gave +0.593 turns per 30 s over the baseline [+0.354, +0.833] across three training seeds. On the hand, C5 made 3.48 full revolutions per 60-s trial against 0.50 for `model_400` (operator counts, n = 5 and 4). Rotation speed transferred. A retention reward and the proprioceptive cube-yaw estimate did not. An offline actuator audit traced C5's safety stops to index-finger jams at the hand's 350 mA current limit, which training (550 mA) never saw. Splitting real-hand speed into finger rhythm and quarter turns per finger cycle shows that the policies that lost speed kept or raised their finger rhythm but turned the cube less per cycle (exploratory). A single-seed retraining from simulated kit starts (C5-HW-V2) failed all three of its pre-registered criteria, and so did a privileged teacher distilled into a transformer student (single seed, simulation).
+A right LEAP Hand rotates a 58 mm cube about the vertical axis using only its joint readings and its own previous commands: no camera, tactile sensor or cube pose enters the policy. Starting from a course baseline (`model_400`), this report covers nine simulation studies with PPO in MJLab on MuJoCo Warp and five supervised real-hand sessions. Four bugs in the course training environment were fixed first. Cube state estimated from proprioception gave a gain under the course's wide joint limits that was not statistically established (+0.150 turns [−0.006, +0.339]), and none under the hand's real limits (C − A = −0.041 [−0.150, +0.055]). Raising the clip on the yaw reward (policy C5) gave +0.593 turns per 30 s over the baseline [+0.354, +0.833] across three training seeds. On the hand, C5 made 3.48 full revolutions per 60-s trial against 0.50 for `model_400` (operator counts, n = 5 and 4). Rotation speed transferred. A retention reward and the proprioceptive cube-yaw estimate did not. An offline actuator audit traced C5's safety stops to index-finger jams at the hand's 350 mA current limit, which training (550 mA) never saw. Splitting real-hand speed into finger rhythm and quarter turns per finger cycle shows that the policies that lost speed kept or raised their finger rhythm but turned the cube less per cycle (exploratory). A single-seed retraining from simulated kit starts (C5-HW-V2) failed all three of its pre-registered criteria, and so did a privileged teacher distilled into a transformer student (single seed, simulation). A simulator grounded in the hand's own joint logs (pre-registered) confirmed that the joint dynamics differ, but it did not reproduce the hand, and a policy fine-tuned in it stopped turning the cube.
 
 ## 1. Introduction and contributions
 
@@ -16,7 +16,7 @@ Contributions:
 2. **A controlled test of proprioceptive cube-state estimation for PPO** (conditions A/B/C/D, three seeds each): a gain that was not statistically established under the course's joint limits and disappeared under the hand's real limits (Sections 4–5), plus a sensorless fingertip-force estimator (Section 4.3) and a privileged-teacher transformer student that failed its pre-registered criteria (Section 4.4).
 3. **Two separable simulation improvements**: a fixed start grasp (cache index 49) and a higher yaw-reward clip (C5), the latter confirmed over three training seeds (Section 6).
 4. **A real-hand evaluation with every attempt logged**, safety stops included, and a split of real-hand speed into finger rhythm and turns per finger cycle (Section 7).
-5. **An offline actuator audit** that explains C5's safety stops and measures the actuator lag, followed by an effort-matched retraining, C5-EFFORT, and a combined retraining from simulated kit starts, C5-HW-V2, that failed its pre-registered criteria (both single-seed exploratory; Section 8).
+5. **An offline actuator audit** that explains C5's safety stops and measures the actuator lag, followed by an effort-matched retraining, C5-EFFORT, and a combined retraining from simulated kit starts, C5-HW-V2, that failed its pre-registered criteria (both single-seed exploratory), and a simulator grounded in the hand's joint logs (pre-registered; Section 8).
 6. **A camera measurement pipeline** with gap filling for frames in which the fingers hide the cube (Section 9).
 
 ## 2. Task and setup
@@ -296,6 +296,22 @@ C5-HW-V2 targeted the 350 mA jams, the slow simulated actuator and placement-cau
 
 Training only from kit starts specialised the policy. From kit starts it rotates at 0.924 × C5 with C5's failure rate; from random grasps its 30-s failure is 0.347 (C5 0.180), and even from grasp 49 it fails 3.4% of the time (C5 0.2%). A post-hoc check found that 2.66% of the kit starts are lost by all eight earlier policies and by C5-HW-V2, more than criterion 1's 2.30% bar, so that criterion was set below a shared floor. At 350 mA the index jam is gone but sustained saturation moved to the thumb; the deploy candidate passes the offline checks and is labelled not recommended (`experiments/c5_hw_v2/REPORT.md`).
 
+### 8.4 Real-twin: grounding the simulated joints in the hand's logs
+
+In simulation C5 held the cube for 60 s from about 94% of kit starts; on the hand it did so in 31% of seed 1's attempts and 11% of seed 3's. This study tried to close the actuator part of that gap from the logs alone (`experiments/real_twin/`; pre-registered, simulation and offline logs, one training seed). It follows Grounded Action Transformation [13] at the joint level, in the spirit of DexNDM's joint-wise dynamics model [14]:
+- **`f_real`:** a small network shared across joints maps the last 3 positions, the last 3 commands and the next command to the next position change. It was fitted on the 66 logs whose metadata confirm today's settings (18–25 Nov).
+- **`g_sim`:** the inverse model of the simulated joints, fitted on simulator rollouts.
+- **Grounded simulator:** each policy command `a` becomes `g_sim(f_real(a))`; the cube physics is untouched.
+
+**T1 passed: the gap is in the joint dynamics.** On the held-out 25 Nov session, `f_real`'s error was 60% lower than that of the same model fitted to the simulator one step ahead [58.4, 64.1], and 84% lower ten steps ahead [82.0, 86.6].
+
+**T2 failed.** The grounded simulator was further from the real hand's tracking errors than the old one on all 16 joints, and its guard-like events ranked the seeds the wrong way. The simulated actuator answers a command about a step late, so no setpoint reproduces the real one-step motion (exploratory diagnosis):
+- the simulated joints fall behind their commands;
+- `f_real` learned from the hand that a large command offset means a pressed finger, so it then predicts a stall;
+- rotation fell to about 0.03 turns per 30 s.
+
+**T3 failed.** C5 seed 3 fine-tuned for 1000 updates in the grounded simulator learned to hold the cube without turning it: −0.01 turns per 30 s in the old simulator, against 1.99. The same 1000 updates in the old simulator gave 2.07.
+
 ## 9. Camera measurement
 
 A read-only camera pipeline was built to measure the cube directly.
@@ -333,12 +349,13 @@ These carry the same weight as the positive results.
 - Estimated cube state gave no gain under the real joint limits (−0.041 [−0.150, +0.055]), and the earlier gain had a CI including zero; on the new gaits the estimator's errors grew 1.36–1.53×. The proprioceptive cube-yaw estimate is not valid on the hand (Spearman −0.42; wrong sign for C5).
 - Retention-V1 and P0 missed their pre-registered rotation targets; the C5-HW-V2 response fit failed its rule, and C5-HW-V2 failed all three of its criteria (Section 8.3).
 - A privileged teacher distilled into a transformer student failed all three of its criteria (0.828 × C5's turns; Section 4.4). Its privileged teacher was already below C5.
+- A simulator grounded in the hand's joint logs was no closer to the hand than the old one (0 of 16 joints), and a policy fine-tuned in it stopped turning the cube (Section 8.4).
 
 **Limitations.**
 
 - Small hardware samples (4–12 valid attempts per policy and session, one operator, one lab); hardware p-values and CIs are indicative only. Quarter turns were counted by eye and drop times are approximate (±1–2 s).
 - Placement dominates real drops and is not measured; grasp 49 has not been reproduced on the hand, and the simulated kit start (Section 8.3) is much milder than the real one.
-- The simulated actuator responds about 3.5× more slowly than the hand, and range tuning cannot fix it (Section 8.3).
+- The simulated actuator responds about 3.5× more slowly than the hand. Range tuning cannot fix it (Section 8.3), and neither could a learned one-step grounding of the joints (Section 8.4).
 - C5 is the only new recipe confirmed over three seeds; R1, P0, C5-EFFORT and C5-HW-V2 were trained once. With three seeds, differences below about 0.1 turns cannot be resolved.
 - The rhythm/turns-per-cycle split (Section 7.5) is post hoc on the hardware side, with 1–7 runs per policy; the cycle counter is camera-checked only for C5 seed 3.
 - The jam proxy is not validated against hardware; force labels depend on MuJoCo's soft-contact model; all policies ran with the kit's PIP limit above training's; the camera-to-palm transform is not calibrated.
@@ -347,7 +364,7 @@ These carry the same weight as the positive results.
 
 What transferred to the real LEAP Hand was **rotation speed**: C5, fastest in simulation, was fastest on the hand, at a similar rate. What did not transfer was **retention**: R1 and P0, with the lowest simulated failure rates, never held the cube for a full trial on the hand, and the proprioceptive estimate of cube rotation did not track the real cube. Explicit cube-state estimation gave no measurable benefit once training respected the hand's real joint limits.
 
-Most of the remaining gap traces to mismatches the hand's own logs could measure: joint limits (fixed by retraining), the current limit (addressed in simulation by a single-seed exploratory retraining), the actuator response and the start grasp (both open; kit-start training did not close the start gap). The next steps are a repeatable start (a placement jig or a grasp-49 start pose, both needing approval), a hardware test of the effort-matched policy, and camera-to-palm calibration so the camera can replace the operator's counts.
+Most of the remaining gap traces to mismatches the hand's own logs could measure: joint limits (fixed by retraining), the current limit (addressed in simulation by a single-seed exploratory retraining), the actuator response and the start grasp (both open: kit-start training did not close the start gap, and a learned joint grounding confirmed the actuator gap but could not impose it on the simulator). The next steps are a repeatable start (a placement jig or a grasp-49 start pose, both needing approval), a hardware test of the effort-matched policy, and camera-to-palm calibration so the camera can replace the operator's counts.
 
 ## References
 
@@ -374,5 +391,9 @@ Most of the remaining gap traces to mismatches the hand's own logs could measure
 [11] K. Zakka, Q. Liao, B. Yi, L. Le Lay, K. Sreenath, P. Abbeel. "mjlab: A Lightweight Framework for GPU-Accelerated Robot Learning." arXiv:2601.22074, 2026.
 
 [12] S. Yao, C. Yang, J. Kim, A. Sympetheros, R. K. Katzschmann. "Learning Robust Dexterous In-Hand Manipulation from Joint Sensors with Proprioceptive Transformer." arXiv:2605.21330, 2026 (preprint).
+
+[13] J. P. Hanna, P. Stone. "Grounded Action Transformation for Robot Learning in Simulation." AAAI 2017. doi:10.1609/aaai.v31i1.11124.
+
+[14] X. Liu, H. Wang, L. Yi. "DexNDM: Closing the Reality Gap for Dexterous In-Hand Rotation via Joint-Wise Neural Dynamics Model." ICLR 2026. arXiv:2510.08556.
 
 **Software.** MuJoCo Warp 3.8.1 (github.com/google-deepmind/mujoco_warp); rsl_rl, rsl-rl-lib 4.0.1 (github.com/leggedrobotics/rsl_rl).
