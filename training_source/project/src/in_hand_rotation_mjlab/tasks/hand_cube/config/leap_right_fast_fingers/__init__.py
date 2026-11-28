@@ -56,3 +56,7 @@ def _register() -> None:
 
 
 _register()
+
+from .v2 import register_v2  # noqa: E402  (fast_fingers_2, EXPLORATORY; registers nothing without its fitted_motor.json)
+
+register_v2()
