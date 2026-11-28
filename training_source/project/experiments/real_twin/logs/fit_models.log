@@ -1,0 +1,22 @@
+f_real: shared and per-finger
+  fit: 36 epochs, best val MSE 1.498e-05 (n_train 354992, n_val 72592)
+  per_finger=False: validation MAE 1-step 0.00225, 10-step 0.01065
+  fit finger 0: 60 epochs, best val MSE 1.403e-05 (n_train 88748, n_val 18148)
+  fit finger 1: 46 epochs, best val MSE 1.573e-05 (n_train 88748, n_val 18148)
+  fit finger 2: 60 epochs, best val MSE 1.498e-05 (n_train 88748, n_val 18148)
+  fit finger 3: 60 epochs, best val MSE 2.152e-05 (n_train 88748, n_val 18148)
+  per_finger=True: validation MAE 1-step 0.00241, 10-step 0.01121
+f_sim (setting K, noise 0.1/0.3)
+  fit: 42 epochs, best val MSE 8.524e-06 (n_train 9254336, n_val 2366304)
+g_sim_effort (setting K, all noise)
+  fit: 49 epochs, best val MSE 1.830e-04 (n_train 13940512, n_val 3526176)
+g_sim_default (setting A, all noise)
+  fit: 55 epochs, best val MSE 1.956e-04 (n_train 12442176, n_val 3140640)
+{
+ "shared_val_mae10": 0.01064611216708853,
+ "per_finger_val_mae10": 0.011213477402442617,
+ "shared_val_mae1": 0.0022517448844849093,
+ "per_finger_val_mae1": 0.0024109820276825306,
+ "per_finger_chosen": false,
+ "rule": "per-finger only if val 10-step MAE <= 0.9 x shared"
+}

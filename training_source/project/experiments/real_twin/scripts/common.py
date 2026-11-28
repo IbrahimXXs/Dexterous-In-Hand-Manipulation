@@ -57,7 +57,14 @@ def kit_deploy():
   sys.path.insert(0, str(KIT / "kit"))
   if "dynamixel_sdk" not in sys.modules:
     stub = types.ModuleType("dynamixel_sdk")
-    stub.__getattr__ = lambda name: object  # type: ignore[attr-defined]
+
+    def _attr(name):  # bus classes resolve to ``object``; dunder lookups (e.g. torch's module scan) fail as for a real module
+      if name.startswith("__"):
+        raise AttributeError(name)
+      return object
+
+    stub.__getattr__ = _attr  # type: ignore[attr-defined]
+    stub.__file__ = "<dynamixel_sdk import stub>"
     sys.modules["dynamixel_sdk"] = stub
   import deploy_direct as DD  # noqa: E402
 

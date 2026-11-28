@@ -3,7 +3,7 @@
 
 The harness is reused unchanged: ``c5_hw_v1/scripts/eval_items.py`` ``rollout`` under ``c5_hw_v2/scripts/eval_items.py``
 ``setup``.  The grounded simulator is the same task with its action term wrapped (``twin.register_eval_tasks``).  The
-step is wrapped to record, per step t (after env.step): encoder position q_t+1, the policy's command c_t, the tracking
+step is wrapped to record, per step t (after env.step): encoder position q_t+1, the policy's command c_t (``target``), the tracking
 error |q_t+1 - c_t| per joint (float16), max |qd| and the policy-command step max |c_t - c_t-1|.
 
     python experiments/real_twin/scripts/eval_twin.py --make-items t2      # T2: C5 seeds 1-3, K, old vs grounded
@@ -73,8 +73,8 @@ def recording(store: dict):
     robot = raw.scene["robot"]
     ids = term._target_ids
     store["term"] = term
-    q, te, qd, cs = [], [], [], []
-    store.update(q=q, te=te, qd=qd, cs=cs)
+    q, te, qd, cs, tg = [], [], [], [], []
+    store.update(q=q, te=te, qd=qd, cs=cs, tg=tg)
     prev = {"c": None}
     step = env.step
 
@@ -84,6 +84,7 @@ def recording(store: dict):
       qe = robot.data.joint_pos[:, ids] + (0.0 if b is None else b[:, ids])
       c = term._target.detach()
       q.append(qe.float().cpu().numpy())
+      tg.append(c.float().cpu().numpy())
       te.append((qe - c).abs().half().cpu().numpy())
       qd.append(robot.data.joint_vel[:, ids].abs().max(dim=1).values.half().cpu().numpy())
       cs.append(np.zeros(c.shape[0], np.float16) if prev["c"] is None else (c - prev["c"]).abs().max(dim=1).values.half().cpu().numpy())
@@ -132,6 +133,7 @@ def run_items(path: str, device: str) -> None:
       tr = V1.rollout(task, ck, it["seed"], it["num_envs"], it["steps"], device, preset,
                       V2.assignment(st, V2.SETTINGS.get(st), it["num_envs"]))
     tr["q"] = np.stack(store["q"]).astype(np.float32)
+    tr["target"] = np.stack(store["tg"]).astype(np.float32)
     tr["te"] = np.stack(store["te"])
     tr["qdmax"] = np.stack(store["qd"])
     tr["cmdstep"] = np.stack(store["cs"])

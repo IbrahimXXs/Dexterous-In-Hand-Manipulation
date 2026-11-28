@@ -1,0 +1,542 @@
+[
+ {
+  "key": "t3_old_K_C5s3_s9901",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_K_C5s3_s9902",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_A_C5s3_s9901",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_A_C5s3_s9902",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_heavy_slippery_C5s3_s9901",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_heavy_slippery_C5s3_s9902",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_high_delay_C5s3_s9901",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_high_delay_C5s3_s9902",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_obs_noise_x3_C5s3_s9901",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_obs_noise_x3_C5s3_s9902",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_K_C5s3_s9901",
+  "sim": "grounded",
+  "condition": "K",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_K_C5s3_s9902",
+  "sim": "grounded",
+  "condition": "K",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_A_C5s3_s9901",
+  "sim": "grounded",
+  "condition": "A",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_A_C5s3_s9902",
+  "sim": "grounded",
+  "condition": "A",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_heavy_slippery_C5s3_s9901",
+  "sim": "grounded",
+  "condition": "heavy_slippery",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_heavy_slippery_C5s3_s9902",
+  "sim": "grounded",
+  "condition": "heavy_slippery",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_high_delay_C5s3_s9901",
+  "sim": "grounded",
+  "condition": "high_delay",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_high_delay_C5s3_s9902",
+  "sim": "grounded",
+  "condition": "high_delay",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_obs_noise_x3_C5s3_s9901",
+  "sim": "grounded",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_obs_noise_x3_C5s3_s9902",
+  "sim": "grounded",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_K_C5s3-G_s9901",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_K_C5s3-G_s9902",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_A_C5s3-G_s9901",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_A_C5s3-G_s9902",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_heavy_slippery_C5s3-G_s9901",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_heavy_slippery_C5s3-G_s9902",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_high_delay_C5s3-G_s9901",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_high_delay_C5s3-G_s9902",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_obs_noise_x3_C5s3-G_s9901",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_obs_noise_x3_C5s3-G_s9902",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_K_C5s3-G_s9901",
+  "sim": "grounded",
+  "condition": "K",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_K_C5s3-G_s9902",
+  "sim": "grounded",
+  "condition": "K",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_A_C5s3-G_s9901",
+  "sim": "grounded",
+  "condition": "A",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_A_C5s3-G_s9902",
+  "sim": "grounded",
+  "condition": "A",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_heavy_slippery_C5s3-G_s9901",
+  "sim": "grounded",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_heavy_slippery_C5s3-G_s9902",
+  "sim": "grounded",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_high_delay_C5s3-G_s9901",
+  "sim": "grounded",
+  "condition": "high_delay",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_high_delay_C5s3-G_s9902",
+  "sim": "grounded",
+  "condition": "high_delay",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_obs_noise_x3_C5s3-G_s9901",
+  "sim": "grounded",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-G",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_obs_noise_x3_C5s3-G_s9902",
+  "sim": "grounded",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-G",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_K_C5s3-O_s9901",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_K_C5s3-O_s9902",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_A_C5s3-O_s9901",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_A_C5s3-O_s9902",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_heavy_slippery_C5s3-O_s9901",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_heavy_slippery_C5s3-O_s9902",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_high_delay_C5s3-O_s9901",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_high_delay_C5s3-O_s9902",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_obs_noise_x3_C5s3-O_s9901",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_old_obs_noise_x3_C5s3-O_s9902",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_K_C5s3-O_s9901",
+  "sim": "grounded",
+  "condition": "K",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_K_C5s3-O_s9902",
+  "sim": "grounded",
+  "condition": "K",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_A_C5s3-O_s9901",
+  "sim": "grounded",
+  "condition": "A",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_A_C5s3-O_s9902",
+  "sim": "grounded",
+  "condition": "A",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_heavy_slippery_C5s3-O_s9901",
+  "sim": "grounded",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_heavy_slippery_C5s3-O_s9902",
+  "sim": "grounded",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_high_delay_C5s3-O_s9901",
+  "sim": "grounded",
+  "condition": "high_delay",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_high_delay_C5s3-O_s9902",
+  "sim": "grounded",
+  "condition": "high_delay",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_obs_noise_x3_C5s3-O_s9901",
+  "sim": "grounded",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-O",
+  "seed": 9901,
+  "num_envs": 256,
+  "steps": 1200
+ },
+ {
+  "key": "t3_grounded_obs_noise_x3_C5s3-O_s9902",
+  "sim": "grounded",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-O",
+  "seed": 9902,
+  "num_envs": 256,
+  "steps": 1200
+ }
+]
