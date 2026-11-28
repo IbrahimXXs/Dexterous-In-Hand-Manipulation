@@ -73,6 +73,7 @@ def main() -> None:
   b, st = run(True, dev)
   d = float(np.max(np.abs(a - b)))
   d0 = float(np.max(np.abs(a - a2)))
+  d_after = float(np.max(np.abs(a2 - b)))  # second plain run vs the wrapped (third) run: both after the process's first run
   per_step_wrapped = np.max(np.abs(a - b), axis=(1, 2)).tolist()
   per_step_rerun = np.max(np.abs(a - a2), axis=(1, 2)).tolist()
   cmd = st["max_abs_sent_minus_policy_command_rad"]
@@ -80,6 +81,9 @@ def main() -> None:
          "plan_position_check": {"rule": "joint positions with vs without the identity wrapper within 1e-5 rad over 50 steps",
                                  "max_abs_joint_pos_diff_rad": d, "met": bool(d <= 1e-5),
                                  "plain_rerun_max_diff_rad": d0, "plain_rerun_meets_it": bool(d0 <= 1e-5),
+                                 "second_plain_vs_wrapped_max_diff_rad": d_after, "second_plain_vs_wrapped_meets_it": bool(d_after <= 1e-5),
+                                 "runs": "1 = plain, 2 = plain again, 3 = wrapped; all in one process, each reseeded",
+                                 "max_abs_joint_pos_diff_rad_definition": "run 1 vs run 3",
                                  "note": "the simulator is not bitwise reproducible between two plain runs (same seed, reseeded), and contact chaos "
                                          "amplifies the difference; the position check cannot be met by any run, so it is replaced by the command check"},
          "command_identity": {"rule": "sent setpoint = policy command for every environment and step not reset in that step",

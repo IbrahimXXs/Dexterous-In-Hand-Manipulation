@@ -197,6 +197,14 @@ def main() -> None:
       per[name] = {"C5s1": w[0], "C5s3": w[1], "mean": float(np.mean(w)),
                    "test_25nov_C5s3": float(wasserstein_distance(real_te_test[:, j], te_s[(sim, "C5s3")][:, j]))}
     out["w1"][sim] = per
+  # tracking-error quantiles per finger (seeds 1 and 3 pooled), for the figure
+  qs = np.linspace(0, 100, 101)
+  out["tracking_quantiles"] = {"percentiles": qs.tolist()}
+  for f, fn in enumerate(("index", "middle", "ring", "thumb")):
+    cols = slice(4 * f, 4 * f + 4)
+    out["tracking_quantiles"][fn] = {
+        "real": np.percentile(np.concatenate([real_te_all[s][:, cols].ravel() for s in ("C5s1", "C5s3")]), qs).tolist(),
+        **{sim: np.percentile(np.concatenate([te_s[(sim, s)][:, cols].ravel() for s in ("C5s1", "C5s3")]), qs).tolist() for sim in sims}}
   closer = [j for j in SIM_JOINTS if out["w1"]["grounded"][j]["mean"] < out["w1"]["old"][j]["mean"]]
   closer_test = [j for j in SIM_JOINTS if out["w1"]["grounded"][j]["test_25nov_C5s3"] < out["w1"]["old"][j]["test_25nov_C5s3"]]
   g1, g3 = out["sim"]["grounded/C5s1"], out["sim"]["grounded/C5s3"]
