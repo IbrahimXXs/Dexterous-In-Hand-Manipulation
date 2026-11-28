@@ -1,0 +1,13 @@
+{
+ "label": "GPU hours, fast-fingers (one local GPU; F1 failed, so no training)",
+ "rows": {
+  "fit stage 1 (480 points, free air) + current-motor run and environment builds (estimated 3 min)": 0.06722222222222222,
+  "fit stage 2 (8 points + current, with the cube)": 0.2956388888888889,
+  "smoke test of stage 1 (estimated)": 0.03,
+  "tracking quantiles and contact split": 0.07779751128620571,
+  "response traces": 0.015341723958651224,
+  "f_fast: simulator data (6 items) and model fit": 0.2149674251344469
+ },
+ "total_hours": 0.7009677714904149,
+ "budget_hours": 15
+}

@@ -1,0 +1,17 @@
+{
+ "label": "descriptive (PLAN.md 2.2): joint model fitted on the fitted motor, held-out 25 Nov session",
+ "models": {
+  "f_fast": {
+   "mae_1_step": 0.005015915926944648,
+   "mae_10_step": 0.03414055060770888
+  },
+  "f_real": {
+   "mae_1_step": 0.0027822435599373124,
+   "mae_10_step": 0.013778855060001255
+  },
+  "f_sim": {
+   "mae_1_step": 0.0070000264038303445,
+   "mae_10_step": 0.08424020399699052
+  }
+ }
+}

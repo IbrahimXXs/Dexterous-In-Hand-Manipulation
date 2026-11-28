@@ -7,7 +7,7 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | Number as written | Meaning | Source file | Where in that file |
 |---|---|---|---|
 | 58 mm | [Abstract, §2.1] cube edge length (MBZUAI cube) | docs/course_package.md | Intro paragraph ("keeps a 58 mm cube spinning") |
-| nine (simulation studies) | [Abstract] number of simulation studies (the eighth is PT-student, §4.4; the ninth is Real-twin, §8.4) | README.md | First paragraph ("ran nine simulation studies") |
+| ten (simulation studies) | [Abstract] number of simulation studies (the eighth is PT-student, §4.4; the ninth Real-twin, §8.4; the tenth Fast-fingers, §8.5) | README.md | First paragraph ("ran ten simulation studies") |
 | five (real-hand sessions) | [Abstract, §1] supervised hardware sessions (17, 18, 20, 24, 25 Nov) | README.md | First paragraph ("five supervised sessions") |
 | Four (bugs) | [Abstract, §1, §3] bugs fixed in the course training environment | README.md; training_source/project/experiments/scratch_state_estimation/README.md | README Research log, 12–13 Nov row ("Fixed 4 bugs"); study §1.1–1.4 |
 | −0.041 turns [−0.150, +0.055] | [Abstract, §5, §10] C − A, held-out nominal turns under the kit joint limits, bootstrap 95% CI | training_source/project/experiments/hwlimit_ac/results/tables.md | "Held-out test, selected checkpoints", row `nominal | turns` |
@@ -274,6 +274,13 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | about 0.03 | [§8.4] turns per 30 s in the grounded simulator, C5 at K (0.022–0.046 per seed and evaluation seed; C5s3 0.03 in Step 4) | training_source/project/experiments/real_twin/results/sim.md | Grounded-simulator table, row C5s3, column K (0.03); T2 cells in training_source/project/experiments/real_twin/results/items/t2_grounded_*.json |
 | 1000 | [§8.4] PPO updates of each fine-tune (from C5s3 model_3000) | training_source/project/experiments/real_twin/PLAN.md | §6 "for 1000 more updates" |
 | −0.01; 1.99; 2.07 | [§8.4] turns per 30 s at K in the old simulator: C5s3-G, C5s3, C5s3-O | training_source/project/experiments/real_twin/results/sim.md | Old-simulator table, column K |
+| 0.10–0.22 s (median 0.166 s) | [§8.5] per-joint ramp-tracking lag (Kd + b)/Kp of the simulated actuator (0.104–0.220 s) | training_source/project/experiments/fast_fingers/PLAN.md | §0.4 "Per joint" |
+| 25–75 ms | [§8.5] simulated action delay (5–15 physics steps of 5 ms) | training_source/project/experiments/fast_fingers/PLAN.md | §0.1 "Delay and ramping" |
+| 1,298–1,522 mA/rad | [§8.5] the hand's measured quasi-static current per unit of tracking error, 16 joints | LEAP_Hand_RL_Deploy_Kit/audit/20261120/current_vs_error.json | "slope_ma_per_rad" (min rf_dip 1298.4, max if_pip 1522.3) |
+| 480 | [§8.5] motor variants in the fit grid | training_source/project/experiments/fast_fingers/PLAN.md | §2.1 "480 points" |
+| 285 ms; 80 ms; 79 ms | [§8.5] lag with C5 at kit starts: current simulator, fitted motor, the hand | training_source/project/experiments/fast_fingers/results/fit.md | Stage 2 table, rows current, selected, hand |
+| 2.0×; 1.4× | [§8.5, §10] index and thumb tracking error of the fitted motor / the hand's (0.0337 / 0.0169; 0.0437 / 0.0311) | training_source/project/experiments/fast_fingers/results/fit.md | Stage 2 table, selected row vs hand row |
+| 1.4–2× | [§10] the same ratios as a range | training_source/project/experiments/fast_fingers/results/fit.md | Stage 2 table, selected row vs hand row |
 | 1280×720; about 0.40 m | [§9] camera resolution and distance | docs/realsense_setup_2026-11-25.md | §2 table (used stream); §3 "Geometry" |
 | 28 fps; 91–97% | [§9] frame rate and RGB-D fusion, static cube | docs/realsense_setup_2026-11-25.md | §3 table, 1280×720 column |
 | 180° | [§9] rotation of markers M and I vs `layout.json` | docs/live_vision_digital_twin.md | §2.2 Step 2 table |
@@ -324,4 +331,4 @@ Uncertainties:
 - **C5-HW-V2** (§8.3) sources are in `training_source/project/experiments/c5_hw_v2/`, committed on branch `task2-c5-hw-v2`. They are not in this worktree until that branch is merged; every §8.3 number was checked against those files.
 - **Related work** descriptions are one-line characterisations based on the citation details supplied; check that the descriptions of [3], [4] and [6] match the papers.
 - **Software URLs and versions** are taken from the installed packages' metadata (`importlib.metadata`, project URLs of mujoco-warp 3.8.1 and rsl-rl-lib 4.0.1 in the training environment).
-- **Word count** of the body (abstract to conclusion, excluding tables, figure captions and references) is about 6,300 words (about 5,900 before §8.4 and about 5,700 before §4.4 were added); the PDF (`docs/report/build_pdf.py`, 8.5 pt body, 7.6 pt references) is 9 pages, as it already was before §4.4 and §8.4 (29 Nov build).
+- **Word count** of the body (abstract to conclusion, excluding tables, figure captions and references) is about 6,600 words (about 6,300 before §8.5, 5,900 before §8.4 and 5,700 before §4.4 were added); the PDF (`docs/report/build_pdf.py`, 8.5 pt body, 7.6 pt references) is 10 pages (9 before §8.5; 29 Nov build).
