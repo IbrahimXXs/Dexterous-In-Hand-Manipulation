@@ -30,7 +30,9 @@ STUDENTS = ("S-TF", "S-TF-noaux", "S-MLP", "S-TF-AR")
 # Slurm jobs of this study: (label, job id, kind); a job whose slurm log is missing is skipped.
 JOBS = (("teacher (killed externally at ~990 updates; not used)", 338614, "train"), ("teacher", 339167, "train"),
         ("S-TF", 339499, "distill"), ("S-TF-noaux", 339962, "distill"), ("S-MLP", 339963, "distill"),
-        ("teacher + action-rate (variant)", 339968, "train"))
+        ("teacher + action-rate (variant)", 339968, "train"),
+        ("S-TF-AR first submission (CUDA out of memory at start: GPU shared with another process; not used)", 340756, "distill"),
+        ("S-TF-AR (variant)", 340764, "distill"))
 
 
 def curve(log: Path, lo: int, hi: int) -> dict:
@@ -110,7 +112,8 @@ def main() -> None:
        "| Run | Mean reward | Genuine yaw rate |", "|---|---|---|"]
   for k, v in out["teacher_vs_c5"].items():
     L.append(f"| {k} | {f(v['mean_reward'], 2)} | {f(v['genuine_yaw_rate'])} |")
-  L += ["", "## Students: mean over the last 100 DAgger updates (β = 0)", "",
+  L += ["", "T-AR's mean reward includes its extra action-rate term, so only its yaw rate compares with the other rows.",
+        "", "## Students: mean over the last 100 DAgger updates (β = 0)", "",
         "| Student | Parameters | Action loss | Position loss | Orientation loss | Clean-joint loss | Episode ends per step | s / update |",
         "|---|---|---|---|---|---|---|---|"]
   for k, v in out["students"].items():
@@ -120,7 +123,9 @@ def main() -> None:
         "## GPU hours (one RTX 5000 Ada per job)", "", "| Job | Hours | Source |", "|---|---|---|"]
   for k, v in out["gpu_hours"].items():
     L.append(f"| {k} | {f(v['hours'], 2)} | {v['source']} |")
-  L += [f"| **Total** | **{out['gpu_hours_total']:.1f}** | |"]
+  L += [f"| **Total** | **{out['gpu_hours_total']:.1f}** | |", "",
+        "Until 28 Nov 15:10 the jobs' \"exit\" line printed 0 whatever the outcome (`$(date)` reset `$?`; fixed in the three "
+        "sbatch scripts). Completion is therefore judged from the final checkpoint and the logged update count, not from that line."]
   (E / "results" / "training.md").write_text("\n".join(L) + "\n")
   print("\n".join(L))
 

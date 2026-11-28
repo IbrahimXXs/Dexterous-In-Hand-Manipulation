@@ -3,6 +3,7 @@
 
 One panel per condition: turns per 30 s (y) vs survival at 30 s (x), one point per policy with bootstrap 95% CIs on
 both axes; the three C5 training seeds are shown individually (and their mean as a hollow marker).
+figures/sim*: S-TF, the teacher, the controls and C5; figures/variant*: the action-rate variant beside T, S-TF and the C5 mean.
 
     uv run --no-project --with matplotlib --with numpy \
         python training_source/project/experiments/pt_student/scripts/figure.py
@@ -39,10 +40,13 @@ POL = {"S-TF": ("A", "o", True, "S-TF (student, 1 seed)"), "T": ("RET", "s", Tru
        "T-AR": ("RET", "s", False, "Teacher + action-rate term (variant)"), "S-TF-AR": ("A", "o", False, "S-TF from that teacher (variant)")}
 
 
-def main() -> None:
-  o = json.loads((E / "results" / "sim.json").read_text())
+MAIN = ("S-TF", "T", "S-TF-noaux", "S-MLP", "C5s1", "C5s2", "C5s3", "C5mean")
+VARIANT = ("S-TF", "T", "T-AR", "S-TF-AR", "C5mean")  # the variant beside its reference (its points sit far below the rest)
+
+
+def draw(o: dict, want: tuple, stem: str, footer: str) -> None:
   C = o["cells"]
-  pols = [p for p in POL if p == "C5mean" or p in o["policies"]]
+  pols = [p for p in want if p == "C5mean" or p in o["policies"]]
   for name, th in MRF.THEMES.items():
     MRF.style(th)
     fig, axes = plt.subplots(1, 5, figsize=(16, 4.6), gridspec_kw=dict(wspace=0.32))
@@ -67,16 +71,24 @@ def main() -> None:
     ncol = len(pols) if len(pols) <= 6 else -(-len(pols) // 2)  # two legend rows when it would not fit in one
     fig.legend(hs, [POL[p][3] for p in pols], loc="upper center", ncol=ncol, fontsize=8.5, bbox_to_anchor=(0.5, 1.0),
                handletextpad=0.3, columnspacing=1.0)
-    k = o["criteria"].get("S-TF")
-    verdict = ("" if k is None else f"S-TF vs C5 mean at kit starts: turns ratio {k['turns_ratio']:.2f} [{k['turns_ratio_ci95'][0]:.2f}, "
-               f"{k['turns_ratio_ci95'][1]:.2f}] (needed ≥ 1.15 with CI > 1): {'PASS' if k['PASS'] else 'FAIL'}. ")
-    fig.text(0.01, 0.015, verdict + "Pre-registered (PLAN.md). Seeds 9501+9502, 512 environments per point; bars = bootstrap 95% CIs. "
-             "Students and teacher: one training seed.", fontsize=7.5, color=th["muted"])
+    fig.text(0.01, 0.015, footer, fontsize=7.5, color=th["muted"])
     fig.subplots_adjust(left=0.05, right=0.99, top=0.82 if ncol == len(pols) else 0.77, bottom=0.17)
     suffix = "" if name == "light" else "_dark"
     (E / "figures").mkdir(exist_ok=True)
-    fig.savefig(E / "figures" / f"sim{suffix}.png", dpi=150)
+    fig.savefig(E / "figures" / f"{stem}{suffix}.png", dpi=150)
     plt.close(fig)
+
+
+def main() -> None:
+  o = json.loads((E / "results" / "sim.json").read_text())
+  k = o["criteria"].get("S-TF")
+  verdict = ("" if k is None else f"S-TF vs C5 mean at kit starts: turns ratio {k['turns_ratio']:.2f} [{k['turns_ratio_ci95'][0]:.2f}, "
+             f"{k['turns_ratio_ci95'][1]:.2f}] (needed ≥ 1.15 with CI > 1): {'PASS' if k['PASS'] else 'FAIL'}. ")
+  common = "Seeds 9501+9502, 512 environments per point; bars = bootstrap 95% CIs. Students and teachers: one training seed."
+  draw(o, MAIN, "sim", verdict + "Pre-registered (PLAN.md; controls descriptive). " + common)
+  if "S-TF-AR" in o["policies"]:
+    draw(o, VARIANT, "variant", "Optional action-rate variant (PLAN 4.3), descriptive: the teacher with the paper's action-rate "
+         "term (−0.075) and the S-TF distilled from it, beside T, S-TF and the C5 mean. " + common)
   print("wrote", E / "figures")
 
 

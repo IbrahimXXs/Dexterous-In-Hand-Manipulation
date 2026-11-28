@@ -24,4 +24,6 @@ fi
 [[ -f $TEACHER ]] || { echo "teacher checkpoint missing"; exit 2; }
 echo "$(date) start $STUDENT teacher $TEACHER host $(hostname) gpu ${CUDA_VISIBLE_DEVICES:-?} job ${SLURM_JOB_ID:-none}"
 $PY $E/scripts/distill.py --student "$STUDENT" --teacher "$TEACHER" --updates 1500
-echo "$(date) exit $?"
+rc=$?  # captured before $(date) resets $? (until 28 Nov 15:10 this line always printed 0)
+echo "$(date) exit $rc"
+exit $rc

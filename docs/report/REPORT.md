@@ -118,7 +118,7 @@ S-TF failed all three criteria at kit starts:
 - survival at 30 s 0.908, where ≥ 0.927 was needed;
 - stress survival 0.706, where ≥ 0.770 was needed.
 
-It is below every C5 seed. The shortfall starts at the teacher, which was itself below C5 (0.911 ×). The student then turned less than the teacher: 1.72 against 1.89 turns per 30 s. An MLP student with C5's architecture turned at 0.815 ×.
+It is below every C5 seed. The shortfall starts at the teacher, which was itself below C5 (0.911 ×). The student then turned less than the teacher: 1.72 against 1.89 turns per 30 s. An MLP student with C5's architecture turned at 0.815 ×. Without the auxiliary loss, the transformer turned at 0.819 ×, so in simulation the auxiliary loss made no measurable difference (descriptive controls). A variant teacher with the paper's action-rate penalty (−0.075; descriptive) jammed far less but turned at only 0.218 × C5, and its student at 0.338 ×.
 
 On the 25 Nov camera trials (exploratory; C5 drove the runs), S-TF's orientation head counted 12.0 and 7.5 quarter turns against the camera's 16.2 and 6.9. That is closer than estimator B (4.7 and 3.9), but S-TF did not rank runs by rotation rate (Spearman −0.04).
 

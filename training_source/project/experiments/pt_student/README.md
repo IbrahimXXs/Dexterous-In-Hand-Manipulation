@@ -11,7 +11,7 @@ This study asks whether that recipe beats C5 in our simulation and, if so, which
 - Everything below follows `PLAN.md`. It was hashed before any training: sha256 `e8b61b90…` in `logs/plan.sha256`, 2026-11-27 19:47 +04.
 - **Simulation only.** No policy was deployed, and none was copied into the kit.
 - **One training seed for everything trained here** (teacher, students, variant: seed 1). The C5 rows are C5's three training seeds.
-- Step 3 and the Step 4 controls are pre-registered. Step 5 is exploratory.
+- Step 3 and the Step 4 controls are pre-registered (the controls are descriptive). Step 5 is exploratory. The action-rate variant (PLAN 4.3) is descriptive.
 
 ## Result (Step 3, pre-registered): S-TF fails all three criteria
 
@@ -64,7 +64,7 @@ Same teacher, data budget and schedule as S-TF:
 |---|---|---|---|---|---|
 | S-TF | 0.828 [0.801, 0.855] | 0.908 | 0.706 | 0.80 | 0.267 |
 | S-MLP | 0.815 [0.785, 0.846] | 0.879 | 0.743 | 0.69 | 0.371 |
-| S-TF-noaux | *pending (job 339962)* | | | | |
+| S-TF-noaux | 0.819 [0.793, 0.844] | 0.914 | 0.710 | 0.77 | 0.263 |
 
 **Transformer vs MLP.** The transformer fits the teacher better: action loss 0.267 against 0.371, and cube position and orientation losses about half of S-MLP's.
 - **Turns:** S-MLP turns at nearly the same rate as S-TF (0.815 against 0.828; the CIs overlap).
@@ -72,6 +72,16 @@ Same teacher, data budget and schedule as S-TF:
 - **Stress:** S-MLP holds the cube better (0.743).
 
 The architecture changes how closely the student copies the teacher, not how fast it turns. One training seed each, so differences of this size are not resolved.
+
+**Auxiliary loss: no measurable effect in simulation.**
+- S-TF-noaux matches S-TF on every measure at K: turns 0.819 against 0.828 (CIs overlap), survival 0.914 against 0.908, stress survival 0.710 against 0.706, jam proxy 0.77 against 0.80.
+- It also matches on the action loss (0.263 against 0.267).
+- The plan expected this: "the auxiliary loss is the part that matters least in simulation" (`PLAN.md` §3). The auxiliary heads' one visible use here is Step 5's orientation head.
+
+**Attribution in three lines.**
+1. **Teacher:** the privileged teacher already falls short of C5 (0.911 × at K), so most of the gap to the 1.15 bar exists before any distillation.
+2. **Distillation:** it costs about another 9% (1.89 → 1.72 turns per 30 s). A transformer or an MLP student, with or without the auxiliary loss, lands in the same place (0.815–0.828 × C5, overlapping CIs).
+3. **Auxiliary loss:** no measurable effect on turns, survival or jamming in simulation (S-TF-noaux ≈ S-TF).
 
 ## Step 5 (exploratory): does S-TF's orientation head follow the real cube?
 
@@ -96,7 +106,23 @@ A teacher with one added reward term, the paper's action-rate penalty:
 - task `Mjlab-Leap-PT-Teacher-AR`; everything else as the teacher;
 - then an S-TF distilled from it (S-TF-AR), with the same evaluation.
 
-*Pending: teacher job 339968.*
+![The action-rate teacher and its student beside T, S-TF and the C5 mean in five conditions](figures/variant.png)
+
+**Result (descriptive, one training seed each): the penalty cut most of the jamming and most of the rotation.**
+
+| At K | Turns per 30 s (ratio to C5 [95% CI]) | Survival 30 s | Stress survival 60 s | Jam proxy | Quarter turns / cycle | Mean \|Δcommand\| rad/step |
+|---|---|---|---|---|---|---|
+| T | 1.89 (0.911 [0.888, 0.934]) | 0.932 | 0.706 | 0.71 | 1.02 | 0.0275 |
+| T-AR | 0.45 (0.218 [0.206, 0.230]) | 0.754 | 0.585 | 0.12 | 0.30 | 0.0096 |
+| S-TF | 1.72 (0.828 [0.801, 0.855]) | 0.908 | 0.706 | 0.80 | 0.95 | 0.0166 |
+| S-TF-AR | 0.70 (0.338 [0.329, 0.347]) | 0.918 | 0.588 | 0.20 | 0.32 | 0.0091 |
+| C5 mean | 2.07 | 0.937 | 0.790 | 0.06 | 1.02 | 0.0261 |
+
+- **Teacher:** with the term, the teacher's commands change about a third as much per step (0.0096 against 0.0275 rad) and it jams far less often (jam proxy 0.12 against 0.71; C5 mean 0.06).
+- **The cost:** it turns the cube at a fifth of C5's rate. Its finger rhythm stays near C5's (0.298 against 0.322 Hz), but each cycle advances the cube only 0.30 quarter turns, against about 1.0.
+- **Training logs agree:** the genuine yaw rate was 0.168 against the teacher's 0.327 over updates 2800–3000 (`results/training.md`). So the slow gait is what PPO learned, not an evaluation artefact.
+- **Student:** S-TF-AR turns faster than its teacher at K (0.70 against 0.45 per 30 s) and survives more (0.918 against 0.754). Under the three stress presets the two are alike (0.588 against 0.585). One seed each, so this is not explained here.
+- **Reading:** the weight −0.075 is the paper's, set for the paper's reward rather than C5's. Here it buys smoother, less jam-prone motion at the price of most of the rotation. No other weight was tried.
 
 ## Deviations and run notes
 
@@ -109,6 +135,10 @@ A teacher with one added reward term, the paper's action-rate penalty:
 - **Step 5 extra measure:** the between-run Spearman is not in the plan. It uses rates (quarter turns per held minute) because total counts mostly measure how long the cube was held, whatever the predictor.
 - **The variant was not started last.** Job 339968 was submitted at 09:17 on 28 Nov, after the main result but while the controls were still training. The plan says "only if everything else is done". It waited in the queue until S-MLP finished and did not delay the main result or the controls.
 - **The session restarted once (09:12).** It cleared temporary job-watcher scripts. No job was affected.
+- **First S-TF-AR submission failed at start.** Job 340756 was given a GPU on ws-l4-012 that another process already held (22 GB). It ran out of CUDA memory before update 0. It was resubmitted from scratch as job 340764 with that node excluded; 0.05 GPU hours lost. Its log is kept (`logs/slurm_340756.out`).
+- **Exit lines.** Until 28 Nov 15:10 the sbatch scripts' final "exit" line printed 0 whatever happened, because `$(date)` reset `$?`. This study's three scripts are fixed. Completion of every run is judged from its final checkpoint and logged update count, not from that line. The same pattern remains in older studies' scripts, which were not changed.
+- **Evaluation order.** A job-watcher bug (it matched its own command line) delayed the S-TF-noaux evaluation by about 5.5 h. It ran together with S-TF-AR's (28 Nov 20:55–21:09), on one local GPU and two Slurm jobs; each item file records its host. No result changed: each item is its own seeded rollout, and the bootstrap streams are per cell.
+- **Figures.** The variant is drawn in its own figure (`figures/variant.png`); its points sit far below the others and squeezed the main comparison. This is presentation only.
 
 ## GPU hours
 
@@ -120,9 +150,12 @@ From the job logs (`results/training.md`, `scripts/training_summary.py`). One RT
 | Teacher (339167) | 4.19 |
 | S-TF (339499) | 5.84 |
 | S-MLP (339963) | 2.05 |
-| S-TF-noaux (339962) | *pending* |
-| Action-rate teacher (339968) and S-TF-AR | *pending* |
-| Evaluation (sum over items) | 1.89 so far |
+| S-TF-noaux (339962) | 5.97 |
+| Action-rate teacher (339968) | 3.82 |
+| S-TF-AR, first submission (340756, out of memory at start, not used) | 0.05 |
+| S-TF-AR (340764) | 5.77 |
+| Evaluation (sum over 90 items) | 2.84 |
+| **Total** | **32.8** |
 
 ## Files
 
@@ -136,7 +169,7 @@ From the job logs (`results/training.md`, `scripts/training_summary.py`). One RT
 | `scripts/eval_items.py`, `items/*.json` | evaluation items and analysis → `results/sim.{json,md}` |
 | `scripts/real_log.py` | Step 5 → `results/real_log.{json,md}` |
 | `scripts/training_summary.py` | training curves, losses, GPU hours → `results/training.{json,md}` |
-| `scripts/figure.py` | `figures/sim{,_dark}.png` |
+| `scripts/figure.py` | `figures/sim{,_dark}.png` (main and controls), `figures/variant{,_dark}.png` (action-rate variant) |
 | `tests/test_pt_student.py` (project) | token layout, shapes, save/load, targets; the teacher tasks differ from C5 only where stated |
 
 Checkpoints (`runs/`, `logs/rsl_rl/pt_student_teacher*`) and rollout arrays (`data/`) are git-ignored. Their sha256 hashes are in the item files and distillation logs.
@@ -146,7 +179,9 @@ Checkpoints (`runs/`, `logs/rsl_rl/pt_student_teacher*`) and rollout arrays (`da
 ```bash
 sbatch experiments/pt_student/scripts/sbatch_train_teacher.sh
 STUDENT=S-TF sbatch experiments/pt_student/scripts/sbatch_distill.sh        # also S-TF-noaux, S-MLP
-python experiments/pt_student/scripts/eval_items.py --items experiments/pt_student/items/main.json   # any number of workers
+sbatch experiments/pt_student/scripts/sbatch_train_teacher_ar.sh            # variant: teacher + action-rate term
+STUDENT=S-TF-AR sbatch experiments/pt_student/scripts/sbatch_distill.sh     # variant student
+python experiments/pt_student/scripts/eval_items.py --items experiments/pt_student/items/main.json   # any number of workers; also controls.json, action_rate.json
 python experiments/pt_student/scripts/eval_items.py --analyse
 python experiments/pt_student/scripts/real_log.py
 python experiments/pt_student/scripts/training_summary.py

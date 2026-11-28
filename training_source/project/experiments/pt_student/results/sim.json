@@ -7,7 +7,10 @@
   "C5s1",
   "C5s2",
   "C5s3",
-  "S-MLP"
+  "S-TF-noaux",
+  "S-MLP",
+  "T-AR",
+  "S-TF-AR"
  ],
  "cells": {
   "K/S-TF": {
@@ -125,6 +128,29 @@
     0.953125
    ]
   },
+  "K/S-TF-noaux": {
+   "n_envs": 512,
+   "survival_30s": 0.9140625,
+   "survival_60s": 0.890625,
+   "turns_per_30s": 1.698148768219427,
+   "jam_proxy": 0.767578125,
+   "n_gait_envs": 473,
+   "qturns_per_cycle": 0.9689745749457479,
+   "rhythm_hz_median": 0.30273437048890633,
+   "cmd_change_rad_per_step": 0.016644143216068254,
+   "turns_per_30s_ci95": [
+    1.6495154696958274,
+    1.7452438798722416
+   ],
+   "survival_30s_ci95": [
+    0.888671875,
+    0.9375
+   ],
+   "survival_60s_ci95": [
+    0.86328125,
+    0.91796875
+   ]
+  },
   "K/S-MLP": {
    "n_envs": 512,
    "survival_30s": 0.87890625,
@@ -146,6 +172,52 @@
    "survival_60s_ci95": [
     0.833984375,
     0.89453125
+   ]
+  },
+  "K/T-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.75390625,
+   "survival_60s": 0.728515625,
+   "turns_per_30s": 0.4518612616462336,
+   "jam_proxy": 0.115234375,
+   "n_gait_envs": 389,
+   "qturns_per_cycle": 0.29506633473844224,
+   "rhythm_hz_median": 0.2978515580616659,
+   "cmd_change_rad_per_step": 0.009629799635238953,
+   "turns_per_30s_ci95": [
+    0.42732913869561123,
+    0.47658727984422955
+   ],
+   "survival_30s_ci95": [
+    0.716796875,
+    0.791015625
+   ],
+   "survival_60s_ci95": [
+    0.689453125,
+    0.765625
+   ]
+  },
+  "K/S-TF-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.91796875,
+   "survival_60s": 0.91015625,
+   "turns_per_30s": 0.7011288176104323,
+   "jam_proxy": 0.201171875,
+   "n_gait_envs": 475,
+   "qturns_per_cycle": 0.324510532279832,
+   "rhythm_hz_median": 0.3515624947613106,
+   "cmd_change_rad_per_step": 0.009107139047976215,
+   "turns_per_30s_ci95": [
+    0.6850766984137391,
+    0.7168235000093918
+   ],
+   "survival_30s_ci95": [
+    0.89453125,
+    0.94140625
+   ],
+   "survival_60s_ci95": [
+    0.884765625,
+    0.93359375
    ]
   },
   "A/S-TF": {
@@ -263,6 +335,29 @@
     0.830078125
    ]
   },
+  "A/S-TF-noaux": {
+   "n_envs": 512,
+   "survival_30s": 0.783203125,
+   "survival_60s": 0.71875,
+   "turns_per_30s": 1.606576481416211,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 431,
+   "qturns_per_cycle": 0.9681078306978664,
+   "rhythm_hz_median": 0.28808593320718506,
+   "cmd_change_rad_per_step": 0.017278757477346956,
+   "turns_per_30s_ci95": [
+    1.543213030833012,
+    1.6699149383570435
+   ],
+   "survival_30s_ci95": [
+    0.74609375,
+    0.818359375
+   ],
+   "survival_60s_ci95": [
+    0.6796875,
+    0.7578125
+   ]
+  },
   "A/S-MLP": {
    "n_envs": 512,
    "survival_30s": 0.810546875,
@@ -284,6 +379,52 @@
    "survival_60s_ci95": [
     0.69921875,
     0.775390625
+   ]
+  },
+  "A/T-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.6953125,
+   "survival_60s": 0.619140625,
+   "turns_per_30s": 0.5450655344333835,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 369,
+   "qturns_per_cycle": 0.2834045356844197,
+   "rhythm_hz_median": 0.3320312450523489,
+   "cmd_change_rad_per_step": 0.009224250237931077,
+   "turns_per_30s_ci95": [
+    0.5207835362908247,
+    0.5692360782970588
+   ],
+   "survival_30s_ci95": [
+    0.654296875,
+    0.736328125
+   ],
+   "survival_60s_ci95": [
+    0.576171875,
+    0.66015625
+   ]
+  },
+  "A/S-TF-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.65234375,
+   "survival_60s": 0.599609375,
+   "turns_per_30s": 0.545637219734903,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 352,
+   "qturns_per_cycle": 0.3035913989363224,
+   "rhythm_hz_median": 0.3515624947613106,
+   "cmd_change_rad_per_step": 0.009237115078865236,
+   "turns_per_30s_ci95": [
+    0.5211269615010123,
+    0.5700963226283429
+   ],
+   "survival_30s_ci95": [
+    0.611328125,
+    0.693359375
+   ],
+   "survival_60s_ci95": [
+    0.55859375,
+    0.642578125
    ]
   },
   "heavy_slippery/S-TF": {
@@ -401,6 +542,29 @@
     0.8359375
    ]
   },
+  "heavy_slippery/S-TF-noaux": {
+   "n_envs": 512,
+   "survival_30s": 0.779296875,
+   "survival_60s": 0.724609375,
+   "turns_per_30s": 1.592692711586638,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 413,
+   "qturns_per_cycle": 0.948840407901002,
+   "rhythm_hz_median": 0.3124999953433872,
+   "cmd_change_rad_per_step": 0.017791164282341676,
+   "turns_per_30s_ci95": [
+    1.5228459154334508,
+    1.6622490218679467
+   ],
+   "survival_30s_ci95": [
+    0.744140625,
+    0.814453125
+   ],
+   "survival_60s_ci95": [
+    0.685546875,
+    0.763671875
+   ]
+  },
   "heavy_slippery/S-MLP": {
    "n_envs": 512,
    "survival_30s": 0.8125,
@@ -422,6 +586,52 @@
    "survival_60s_ci95": [
     0.740234375,
     0.8125
+   ]
+  },
+  "heavy_slippery/T-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.685546875,
+   "survival_60s": 0.6328125,
+   "turns_per_30s": 0.49784820173652194,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 359,
+   "qturns_per_cycle": 0.2615040232360887,
+   "rhythm_hz_median": 0.32226562019786803,
+   "cmd_change_rad_per_step": 0.009732779291940762,
+   "turns_per_30s_ci95": [
+    0.47440337924501086,
+    0.5218952389549446
+   ],
+   "survival_30s_ci95": [
+    0.64453125,
+    0.724609375
+   ],
+   "survival_60s_ci95": [
+    0.58984375,
+    0.673828125
+   ]
+  },
+  "heavy_slippery/S-TF-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.671875,
+   "survival_60s": 0.626953125,
+   "turns_per_30s": 0.4616799904154458,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 355,
+   "qturns_per_cycle": 0.2577435796084071,
+   "rhythm_hz_median": 0.3320312450523489,
+   "cmd_change_rad_per_step": 0.00921603545784956,
+   "turns_per_30s_ci95": [
+    0.4387679770965559,
+    0.48462966929708007
+   ],
+   "survival_30s_ci95": [
+    0.630859375,
+    0.7109375
+   ],
+   "survival_60s_ci95": [
+    0.583984375,
+    0.66796875
    ]
   },
   "high_delay/S-TF": {
@@ -539,6 +749,29 @@
     0.791015625
    ]
   },
+  "high_delay/S-TF-noaux": {
+   "n_envs": 512,
+   "survival_30s": 0.728515625,
+   "survival_60s": 0.669921875,
+   "turns_per_30s": 1.4446466436551915,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 395,
+   "qturns_per_cycle": 0.9491558487373932,
+   "rhythm_hz_median": 0.28808593320718506,
+   "cmd_change_rad_per_step": 0.017060054220882068,
+   "turns_per_30s_ci95": [
+    1.3731604056721847,
+    1.516908806634412
+   ],
+   "survival_30s_ci95": [
+    0.689453125,
+    0.765625
+   ],
+   "survival_60s_ci95": [
+    0.62890625,
+    0.708984375
+   ]
+  },
   "high_delay/S-MLP": {
    "n_envs": 512,
    "survival_30s": 0.763671875,
@@ -560,6 +793,52 @@
    "survival_60s_ci95": [
     0.63671875,
     0.71875
+   ]
+  },
+  "high_delay/T-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.59375,
+   "survival_60s": 0.5234375,
+   "turns_per_30s": 0.48123995922657725,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 320,
+   "qturns_per_cycle": 0.2991291528424109,
+   "rhythm_hz_median": 0.3173828077706276,
+   "cmd_change_rad_per_step": 0.009568531710499985,
+   "turns_per_30s_ci95": [
+    0.4539686133256971,
+    0.5081011916969123
+   ],
+   "survival_30s_ci95": [
+    0.55078125,
+    0.63671875
+   ],
+   "survival_60s_ci95": [
+    0.48046875,
+    0.56640625
+   ]
+  },
+  "high_delay/S-TF-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.59375,
+   "survival_60s": 0.537109375,
+   "turns_per_30s": 0.48621600364673256,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 316,
+   "qturns_per_cycle": 0.3121608617353323,
+   "rhythm_hz_median": 0.3417968699068297,
+   "cmd_change_rad_per_step": 0.009373078597893707,
+   "turns_per_30s_ci95": [
+    0.45881334479717856,
+    0.512785007552929
+   ],
+   "survival_30s_ci95": [
+    0.55078125,
+    0.63671875
+   ],
+   "survival_60s_ci95": [
+    0.494140625,
+    0.580078125
    ]
   },
   "obs_noise_x3/S-TF": {
@@ -677,6 +956,29 @@
     0.828125
    ]
   },
+  "obs_noise_x3/S-TF-noaux": {
+   "n_envs": 512,
+   "survival_30s": 0.791015625,
+   "survival_60s": 0.736328125,
+   "turns_per_30s": 1.5838088014621345,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 424,
+   "qturns_per_cycle": 0.9545628180953663,
+   "rhythm_hz_median": 0.2929687456344255,
+   "cmd_change_rad_per_step": 0.018692507070733395,
+   "turns_per_30s_ci95": [
+    1.5192877756560228,
+    1.6472862815294862
+   ],
+   "survival_30s_ci95": [
+    0.755859375,
+    0.826171875
+   ],
+   "survival_60s_ci95": [
+    0.697265625,
+    0.7734375
+   ]
+  },
   "obs_noise_x3/S-MLP": {
    "n_envs": 512,
    "survival_30s": 0.818359375,
@@ -698,6 +1000,52 @@
    "survival_60s_ci95": [
     0.736328125,
     0.80859375
+   ]
+  },
+  "obs_noise_x3/T-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.685546875,
+   "survival_60s": 0.599609375,
+   "turns_per_30s": 0.5335236190547312,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 365,
+   "qturns_per_cycle": 0.2774973906955122,
+   "rhythm_hz_median": 0.3320312450523489,
+   "cmd_change_rad_per_step": 0.009233373064660651,
+   "turns_per_30s_ci95": [
+    0.5098125004564534,
+    0.5576911167902766
+   ],
+   "survival_30s_ci95": [
+    0.64453125,
+    0.724609375
+   ],
+   "survival_60s_ci95": [
+    0.556640625,
+    0.640625
+   ]
+  },
+  "obs_noise_x3/S-TF-AR": {
+   "n_envs": 512,
+   "survival_30s": 0.662109375,
+   "survival_60s": 0.599609375,
+   "turns_per_30s": 0.5384343949949131,
+   "jam_proxy": 0.0,
+   "n_gait_envs": 348,
+   "qturns_per_cycle": 0.3021908179737168,
+   "rhythm_hz_median": 0.3515624947613106,
+   "cmd_change_rad_per_step": 0.00925791317649786,
+   "turns_per_30s_ci95": [
+    0.5131474397498905,
+    0.5631354753305937
+   ],
+   "survival_30s_ci95": [
+    0.62109375,
+    0.703125
+   ],
+   "survival_60s_ci95": [
+    0.556640625,
+    0.640625
    ]
   },
   "K/C5mean": {
@@ -831,6 +1179,48 @@
    },
    "beats_every_seed": false
   },
+  "S-TF-noaux": {
+   "turns_ratio": 0.818874823777229,
+   "turns_ratio_ci95": [
+    0.79302563879737,
+    0.8441240744854184
+   ],
+   "survival_30s": 0.9140625,
+   "survival_30s_ref": 0.9368489583333334,
+   "stress_survival_60s": 0.7102864583333334,
+   "stress_survival_60s_ref": 0.7899305555555557,
+   "c1_turns": false,
+   "c2_survival30": false,
+   "c3_stress": false,
+   "PASS": false,
+   "vs_each_seed": {
+    "C5s1": {
+     "ratio": 0.7896884838706996,
+     "ci95": [
+      0.7622034077912702,
+      0.8173036435125027
+     ],
+     "beats": false
+    },
+    "C5s2": {
+     "ratio": 0.8186568544205646,
+     "ci95": [
+      0.7894714344194276,
+      0.848501611331753
+     ],
+     "beats": false
+    },
+    "C5s3": {
+     "ratio": 0.850536522479408,
+     "ci95": [
+      0.818970933737258,
+      0.8832962416863426
+     ],
+     "beats": false
+    }
+   },
+   "beats_every_seed": false
+  },
   "S-MLP": {
    "turns_ratio": 0.8154867427700158,
    "turns_ratio_ci95": [
@@ -867,6 +1257,90 @@
      "ci95": [
       0.8108623891307071,
       0.8844022874318992
+     ],
+     "beats": false
+    }
+   },
+   "beats_every_seed": false
+  },
+  "T-AR": {
+   "turns_ratio": 0.21789481459288962,
+   "turns_ratio_ci95": [
+    0.20574165734284905,
+    0.22988169997658753
+   ],
+   "survival_30s": 0.75390625,
+   "survival_30s_ref": 0.9368489583333334,
+   "stress_survival_60s": 0.5852864583333334,
+   "stress_survival_60s_ref": 0.7899305555555557,
+   "c1_turns": false,
+   "c2_survival30": false,
+   "c3_stress": false,
+   "PASS": false,
+   "vs_each_seed": {
+    "C5s1": {
+     "ratio": 0.21012860669649397,
+     "ci95": [
+      0.19803262453860768,
+      0.22243936538919112
+     ],
+     "beats": false
+    },
+    "C5s2": {
+     "ratio": 0.21783681501691257,
+     "ci95": [
+      0.20501437321100388,
+      0.23058713515587825
+     ],
+     "beats": false
+    },
+    "C5s3": {
+     "ratio": 0.22631969195886423,
+     "ci95": [
+      0.21292683734534176,
+      0.24008148993927136
+     ],
+     "beats": false
+    }
+   },
+   "beats_every_seed": false
+  },
+  "S-TF-AR": {
+   "turns_ratio": 0.3380956649445288,
+   "turns_ratio_ci95": [
+    0.3292446369920165,
+    0.34670792539818696
+   ],
+   "survival_30s": 0.91796875,
+   "survival_30s_ref": 0.9368489583333334,
+   "stress_survival_60s": 0.587890625,
+   "stress_survival_60s_ref": 0.7899305555555557,
+   "c1_turns": false,
+   "c2_survival30": false,
+   "c3_stress": false,
+   "PASS": false,
+   "vs_each_seed": {
+    "C5s1": {
+     "ratio": 0.3260452578353226,
+     "ci95": [
+      0.3162290535442608,
+      0.3359833066358109
+     ],
+     "beats": false
+    },
+    "C5s2": {
+     "ratio": 0.3380056701218292,
+     "ci95": [
+      0.327211273847539,
+      0.34883860886453916
+     ],
+     "beats": false
+    },
+    "C5s3": {
+     "ratio": 0.35116809404499744,
+     "ci95": [
+      0.33978294757219396,
+      0.36284810172641707
      ],
      "beats": false
     }

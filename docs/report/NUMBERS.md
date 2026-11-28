@@ -102,6 +102,9 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | 0.911 × | [§4.4] privileged teacher turns per 30 s / C5 mean at K | training_source/project/experiments/pt_student/results/sim.md | Pre-registered criteria table, row T |
 | 1.72 against 1.89 | [§4.4] turns per 30 s at K, S-TF and teacher | training_source/project/experiments/pt_student/results/sim.md | First table, column K, rows S-TF and T |
 | 0.815 × | [§4.4] S-MLP (C5 architecture) turns per 30 s / C5 mean at K | training_source/project/experiments/pt_student/results/sim.md | Pre-registered criteria table, row S-MLP |
+| 0.819 × | [§4.4] S-TF-noaux (no auxiliary loss) turns per 30 s / C5 mean at K | training_source/project/experiments/pt_student/results/sim.md | Pre-registered criteria table, row S-TF-noaux |
+| −0.075 | [§4.4] action-rate penalty weight of the variant teacher (the paper's) | training_source/project/experiments/pt_student/PLAN.md | §4.3, first bullet ("weight −0.075") |
+| 0.218 × C5; 0.338 × | [§4.4] action-rate variant: teacher (T-AR) and its student (S-TF-AR) turns per 30 s / C5 mean at K | training_source/project/experiments/pt_student/results/sim.md | Pre-registered criteria table, rows T-AR and S-TF-AR |
 | 12.0 and 7.5; 16.2 and 6.9 | [§4.4] quarter turns, 25 Nov trials 1 and 5: S-TF orientation head; camera | training_source/project/experiments/pt_student/results/real_log.md | 25 Nov camera trials table, trial1 and trial5 rows |
 | 4.7 and 3.9 | [§4.4] estimator B quarter turns, same trials | training_source/project/experiments/pt_student/results/real_log.md | Same table, "Estimator B quarter turns" column |
 | Spearman −0.04 | [§4.4] S-TF predicted vs operator quarter turns per held minute, runs held ≥ 10 s (exploratory) | training_source/project/experiments/pt_student/results/real_log.md | "All C5 runs vs the operator's count" |

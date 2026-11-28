@@ -25,4 +25,6 @@ EXISTING=$(ls -d logs/rsl_rl/pt_student_teacher_ar/*_${NAME} 2>/dev/null | tail 
 echo "$(date) start $NAME host $(hostname) gpu ${CUDA_VISIBLE_DEVICES:-?} job ${SLURM_JOB_ID:-none}" | tee -a "$LOG"
 $PY scripts/train.py Mjlab-Leap-PT-Teacher-AR --env.scene.num-envs 4096 --agent.seed 1 \
   --agent.run-name "$NAME" --zero-actor-output True >> "$LOG" 2>&1
-echo "$(date) exit $? $NAME" | tee -a "$LOG"
+rc=$?  # captured before $(date) resets $? (until 28 Nov 15:10 this line always printed 0)
+echo "$(date) exit $rc $NAME" | tee -a "$LOG"
+exit $rc
