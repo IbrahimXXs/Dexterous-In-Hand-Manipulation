@@ -1,0 +1,205 @@
+{
+ "label": "EXPLORATORY Step 4 (PLAN.md section 4): offline kit-loader check, CPU, no hand; nothing copied into the kit",
+ "policy": "C5s3-F",
+ "checkpoint": "logs/rsl_rl/fast_fingers2_C5s3_F/2026-11-29_02-31-12_ft_seed1/model_3999.pt",
+ "checkpoint_sha256": "450d7cbf7aa36290226aff081218bee3131d34013127c7b054ea5d7019b508d5",
+ "loader": {
+  "loads": true,
+  "describe": {
+   "checkpoint": "/home/ibrahim.alsarraj/Documents/Dexterous-In-Hand-Manipulation/training_source/project/logs/rsl_rl/fast_fingers2_C5s3_F/2026-11-29_02-31-12_ft_seed1/model_3999.pt",
+   "iteration": 3999,
+   "config_source": "/home/ibrahim.alsarraj/Documents/Dexterous-In-Hand-Manipulation/training_source/project/logs/rsl_rl/fast_fingers2_C5s3_F/2026-11-29_02-31-12_ft_seed1/params/env.yaml",
+   "network": "320 -> [512, 512, 256] -> 16 (elu)",
+   "obs_normalizer": true,
+   "obs_terms": [
+    "joint_pos",
+    "prev_commanded_joint_pos"
+   ],
+   "history_length": 10,
+   "action_mode": "delta",
+   "action_squash": "tanh",
+   "cube_estimator": null,
+   "delta_range_rad": [
+    -0.041666666666666664,
+    0.041666666666666664
+   ],
+   "policy_hz": 20.0,
+   "default_joint_pos": [
+    0.1,
+    -0.4,
+    1.3,
+    0.0,
+    0.1,
+    0.0,
+    1.3,
+    0.0,
+    0.1,
+    0.4,
+    1.3,
+    0.0,
+    1.45,
+    1.5,
+    0.579,
+    1.37
+   ],
+   "notes": []
+  },
+  "interface_matches_kit_C5s3": {
+   "obs_normalizer": true,
+   "obs_terms": true,
+   "history_length": true,
+   "action_mode": true,
+   "action_squash": true,
+   "cube_estimator": true,
+   "delta_range_rad": true,
+   "policy_hz": true,
+   "default_joint_pos": true,
+   "network": true
+  },
+  "all_interface_fields_match": true
+ },
+ "training_equivalence": {
+  "max_abs_raw_action_diff": 2.765655517578125e-05,
+  "tolerance": 3e-05,
+  "pass": true
+ },
+ "replay": {
+  "runs": 27,
+  "steps": 18515,
+  "gate_raw_max_err": 5.7220458984375e-06,
+  "gate_tolerance": 0.0001,
+  "gate_pass": true,
+  "nonfinite_steps": 0,
+  "max_executed_step_rad": 0.04166668653488159,
+  "step_bound_rad": 0.041666666666666664,
+  "steps_pass": true,
+  "bridge_clip_step_share": 0.7274102079395085,
+  "bridge_clip_step_share_executing_policy": 0.9044558466108561,
+  "median_dist_to_logged_command_rad": 0.1537666916847229,
+  "p95_dist_to_logged_command_rad": 0.22254694998264313,
+  "per_run": {
+   "20 Nov t2 (C5s1)": {
+    "steps": 1200,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "20 Nov t5 (C5s1)": {
+    "steps": 1200,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "20 Nov t12 (C5s1)": {
+    "steps": 1200,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "20 Nov t15 (C5s1)": {
+    "steps": 1200,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "20 Nov t18 (C5s1)": {
+    "steps": 1200,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t1 (C5s3)": {
+    "steps": 1200,
+    "gate_raw_max_err": 4.76837158203125e-06
+   },
+   "24 Nov t2 (C5s1)": {
+    "steps": 269,
+    "gate_raw_max_err": 3.337860107421875e-06
+   },
+   "24 Nov t3 (C5s1)": {
+    "steps": 277,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t4 (C5s3)": {
+    "steps": 1200,
+    "gate_raw_max_err": 5.7220458984375e-06
+   },
+   "24 Nov t5 (C5s3)": {
+    "steps": 191,
+    "gate_raw_max_err": 4.291534423828125e-06
+   },
+   "24 Nov t6 (C5s1)": {
+    "steps": 56,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t7 (C5s1)": {
+    "steps": 679,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t9 (C5s3)": {
+    "steps": 344,
+    "gate_raw_max_err": 5.7220458984375e-06
+   },
+   "24 Nov t10 (C5s1)": {
+    "steps": 1200,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t11 (C5s3)": {
+    "steps": 1200,
+    "gate_raw_max_err": 5.7220458984375e-06
+   },
+   "24 Nov t12 (C5s3)": {
+    "steps": 218,
+    "gate_raw_max_err": 5.7220458984375e-06
+   },
+   "24 Nov t13 (C5s3)": {
+    "steps": 415,
+    "gate_raw_max_err": 4.76837158203125e-06
+   },
+   "24 Nov t14 (C5s3)": {
+    "steps": 150,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t15 (C5s3)": {
+    "steps": 1200,
+    "gate_raw_max_err": 4.76837158203125e-06
+   },
+   "24 Nov t16 (C5s3)": {
+    "steps": 199,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t17 (C5s3)": {
+    "steps": 1036,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "24 Nov t18 (C5s3)": {
+    "steps": 168,
+    "gate_raw_max_err": 4.76837158203125e-06
+   },
+   "25 Nov t1 (C5s3)": {
+    "steps": 1200,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "25 Nov t2 (C5s3)": {
+    "steps": 147,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "25 Nov t3 (C5s3)": {
+    "steps": 270,
+    "gate_raw_max_err": 4.291534423828125e-06
+   },
+   "25 Nov t4 (C5s3)": {
+    "steps": 188,
+    "gate_raw_max_err": 3.814697265625e-06
+   },
+   "25 Nov t5 (C5s3)": {
+    "steps": 708,
+    "gate_raw_max_err": 3.814697265625e-06
+   }
+  }
+ },
+ "latency_ms": {
+  "candidate": {
+   "median": 0.13645202852785587,
+   "p99": 0.17044653650373223,
+   "max": 9.85939399106428
+  },
+  "executing_kit_policy": {
+   "median": 0.13598200166597962,
+   "p99": 0.17391317407600584,
+   "max": 8.169043983798474
+  },
+  "control_period_ms": 50.0
+ },
+ "pass": true
+}

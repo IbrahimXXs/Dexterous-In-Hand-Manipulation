@@ -66,4 +66,5 @@ def test_nothing_registered_without_a_fitted_motor():
   if FITTED.is_file():
     pytest.skip("a fitted motor exists")
   assert fitted_params() is None
-  assert not [t for t in list_tasks() if t.startswith("Mjlab-Leap-FastFingers")]
+  # fast_fingers' variants only ("Mjlab-Leap-FastFingers-*"); fast_fingers_2 registers its own "Mjlab-Leap-FastFingers2-*"
+  assert not [t for t in list_tasks() if t.startswith("Mjlab-Leap-FastFingers-")]

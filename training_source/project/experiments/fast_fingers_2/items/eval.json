@@ -1,0 +1,542 @@
+[
+ {
+  "key": "old_K_C5s1_s9961",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_K_C5s1_s9961",
+  "sim": "fast",
+  "condition": "K",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_K_C5s2_s9961",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_K_C5s2_s9961",
+  "sim": "fast",
+  "condition": "K",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_K_C5s3_s9961",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_K_C5s3_s9961",
+  "sim": "fast",
+  "condition": "K",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_A_C5s1_s9961",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_heavy_slippery_C5s1_s9961",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_high_delay_C5s1_s9961",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_obs_noise_x3_C5s1_s9961",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_A_C5s1_s9961",
+  "sim": "fast",
+  "condition": "A",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_heavy_slippery_C5s1_s9961",
+  "sim": "fast",
+  "condition": "heavy_slippery",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_high_delay_C5s1_s9961",
+  "sim": "fast",
+  "condition": "high_delay",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_obs_noise_x3_C5s1_s9961",
+  "sim": "fast",
+  "condition": "obs_noise_x3",
+  "policy": "C5s1",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_A_C5s2_s9961",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_heavy_slippery_C5s2_s9961",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_high_delay_C5s2_s9961",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_obs_noise_x3_C5s2_s9961",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_A_C5s2_s9961",
+  "sim": "fast",
+  "condition": "A",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_heavy_slippery_C5s2_s9961",
+  "sim": "fast",
+  "condition": "heavy_slippery",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_high_delay_C5s2_s9961",
+  "sim": "fast",
+  "condition": "high_delay",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_obs_noise_x3_C5s2_s9961",
+  "sim": "fast",
+  "condition": "obs_noise_x3",
+  "policy": "C5s2",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_A_C5s3_s9961",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_heavy_slippery_C5s3_s9961",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_high_delay_C5s3_s9961",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_obs_noise_x3_C5s3_s9961",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_A_C5s3_s9961",
+  "sim": "fast",
+  "condition": "A",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_heavy_slippery_C5s3_s9961",
+  "sim": "fast",
+  "condition": "heavy_slippery",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_high_delay_C5s3_s9961",
+  "sim": "fast",
+  "condition": "high_delay",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_obs_noise_x3_C5s3_s9961",
+  "sim": "fast",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_K_C5-FAST_s9961",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_K_C5-FAST_s9961",
+  "sim": "fast",
+  "condition": "K",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_K_C5s3-F_s9961",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_K_C5s3-F_s9961",
+  "sim": "fast",
+  "condition": "K",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_K_C5s3-O_s9961",
+  "sim": "old",
+  "condition": "K",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_K_C5s3-O_s9961",
+  "sim": "fast",
+  "condition": "K",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_A_C5-FAST_s9961",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_heavy_slippery_C5-FAST_s9961",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_high_delay_C5-FAST_s9961",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_obs_noise_x3_C5-FAST_s9961",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_A_C5-FAST_s9961",
+  "sim": "fast",
+  "condition": "A",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_heavy_slippery_C5-FAST_s9961",
+  "sim": "fast",
+  "condition": "heavy_slippery",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_high_delay_C5-FAST_s9961",
+  "sim": "fast",
+  "condition": "high_delay",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_obs_noise_x3_C5-FAST_s9961",
+  "sim": "fast",
+  "condition": "obs_noise_x3",
+  "policy": "C5-FAST",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_A_C5s3-F_s9961",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_heavy_slippery_C5s3-F_s9961",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_high_delay_C5s3-F_s9961",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_obs_noise_x3_C5s3-F_s9961",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_A_C5s3-F_s9961",
+  "sim": "fast",
+  "condition": "A",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_heavy_slippery_C5s3-F_s9961",
+  "sim": "fast",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_high_delay_C5s3-F_s9961",
+  "sim": "fast",
+  "condition": "high_delay",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_obs_noise_x3_C5s3-F_s9961",
+  "sim": "fast",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-F",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_A_C5s3-O_s9961",
+  "sim": "old",
+  "condition": "A",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_heavy_slippery_C5s3-O_s9961",
+  "sim": "old",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_high_delay_C5s3-O_s9961",
+  "sim": "old",
+  "condition": "high_delay",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "old_obs_noise_x3_C5s3-O_s9961",
+  "sim": "old",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_A_C5s3-O_s9961",
+  "sim": "fast",
+  "condition": "A",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_heavy_slippery_C5s3-O_s9961",
+  "sim": "fast",
+  "condition": "heavy_slippery",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_high_delay_C5s3-O_s9961",
+  "sim": "fast",
+  "condition": "high_delay",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ },
+ {
+  "key": "fast_obs_noise_x3_C5s3-O_s9961",
+  "sim": "fast",
+  "condition": "obs_noise_x3",
+  "policy": "C5s3-O",
+  "seed": 9961,
+  "num_envs": 512,
+  "steps": 1200
+ }
+]
