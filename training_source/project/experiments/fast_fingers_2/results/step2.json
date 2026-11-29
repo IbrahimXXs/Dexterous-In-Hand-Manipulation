@@ -8,7 +8,9 @@
     "60s": 0.3125
    },
    "util_p95_if_mcp": 0.9685714285714285,
-   "util_p95_if_pip": 0.9159999999999985
+   "util_p95_if_pip": 0.9159999999999985,
+   "command_lead_rad": 0.03619636459335319,
+   "command_lead_n_runs": 16
   },
   "C5s3": {
    "survival": {
@@ -17,7 +19,9 @@
     "60s": 0.10526315789473684
    },
    "util_p95_if_mcp": 0.4404285714285704,
-   "util_p95_if_pip": 0.1742857142857143
+   "util_p95_if_pip": 0.1742857142857143,
+   "command_lead_rad": 0.033487347829130445,
+   "command_lead_n_runs": 19
   },
   "command_lead_median_by_finger_real": {
    "index": 0.016901731491088867,
@@ -53,7 +57,7 @@
    "qturns_per_cycle": 1.0340010347675672,
    "rhythm_hz": 0.3369140574795893,
    "cmd_change_rad_per_step": 0.025277557857413077,
-   "command_lead_rad": 0.10165055096149445,
+   "command_lead_rad": 0.10142043232917786,
    "util_p95_if_mcp": 0.9995,
    "util_p95_if_pip": 0.6085,
    "n_drops": 26,
@@ -89,7 +93,7 @@
    "qturns_per_cycle": 1.0116077074851926,
    "rhythm_hz": 0.32714843262510845,
    "cmd_change_rad_per_step": 0.025322915648635803,
-   "command_lead_rad": 0.10996613651514053,
+   "command_lead_rad": 0.10982370376586914,
    "util_p95_if_mcp": 0.8415,
    "util_p95_if_pip": 0.6075,
    "n_drops": 26,
@@ -125,7 +129,7 @@
    "qturns_per_cycle": 1.008416878498508,
    "rhythm_hz": 0.30273437048890633,
    "cmd_change_rad_per_step": 0.02784258221415101,
-   "command_lead_rad": 0.1124700978398323,
+   "command_lead_rad": 0.1122751459479332,
    "util_p95_if_mcp": 0.9015,
    "util_p95_if_pip": 0.2765,
    "n_drops": 25,
@@ -161,7 +165,7 @@
    "qturns_per_cycle": 1.0391303748248026,
    "rhythm_hz": 0.39062499417923396,
    "cmd_change_rad_per_step": 0.02613573075666257,
-   "command_lead_rad": 0.051926810294389725,
+   "command_lead_rad": 0.05204042047262192,
    "util_p95_if_mcp": 0.8145,
    "util_p95_if_pip": 0.8585,
    "n_drops": 116,
@@ -197,7 +201,7 @@
    "qturns_per_cycle": 1.0230761109847786,
    "rhythm_hz": 0.34667968233407015,
    "cmd_change_rad_per_step": 0.025783412132083818,
-   "command_lead_rad": 0.05310409516096115,
+   "command_lead_rad": 0.053194791078567505,
    "util_p95_if_mcp": 0.7265,
    "util_p95_if_pip": 0.7085,
    "n_drops": 53,
@@ -233,7 +237,7 @@
    "qturns_per_cycle": 1.0266217611578692,
    "rhythm_hz": 0.356445307188551,
    "cmd_change_rad_per_step": 0.02930949167087689,
-   "command_lead_rad": 0.043423816561698914,
+   "command_lead_rad": 0.043434932827949524,
    "util_p95_if_mcp": 0.6435,
    "util_p95_if_pip": 0.2985,
    "n_drops": 105,

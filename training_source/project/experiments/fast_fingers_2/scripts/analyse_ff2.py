@@ -26,6 +26,8 @@ from common import load_module  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from eval_ff2 import CONDITIONS, POLICIES, SEED, STRESS  # noqa: E402
 
+LEAD_FROM = 9
+
 NBOOT = 10000
 SPEED = 1.5  # rad/s, PLAN section 2
 WINDOW = 10  # steps before the drop
@@ -79,7 +81,7 @@ def cell(tr: dict, PT, V1, G, key: tuple) -> dict:
   tend = np.where(tr["end_step"] < 0, T, tr["end_step"])
   s = tend * dt
   t = np.arange(T)[:, None]
-  alive = t < tend[None, :]
+  alive = (t < tend[None, :]) & (t >= LEAD_FROM)  # real_twin's |q_k - c_(k-1)| from k = 10 (sim row t is k = t + 1)
   te = tr["te"].astype(np.float32).mean(-1)
   lead = float(te[alive].mean())
   out = {}
@@ -126,6 +128,11 @@ def real_refs() -> dict:
     out[s] = {"survival": r["survival"], "util_p95_if_mcp": gp[s]["p95"][IF_MCP], "util_p95_if_pip": gp[s]["p95"][IF_PIP]}
   q = tw["tracking_quantiles"]
   out["command_lead_median_by_finger_real"] = {f: q[f]["real"][50] for f in ("index", "middle", "ring", "thumb")}
+  AT = load_module("real_twin_analyse_twin", PROJECT / "experiments" / "real_twin" / "scripts" / "analyse_twin.py")
+  for s, runs in AT.real_c5_runs().items():  # real_twin's real_te: |q_k - c_(k-1)| per joint, k in [10, held end), all C5 runs
+    te = np.concatenate([AT.real_te(r) for r in runs])
+    out[s]["command_lead_rad"] = float(te.mean())
+    out[s]["command_lead_n_runs"] = len(runs)
   return out
 
 
@@ -145,14 +152,16 @@ def cmd_step2() -> None:
   for s in ("C5s1", "C5s3"):
     r = R[s]
     L.append(f"| **Real {s}** | {r['survival']['10s']:.2f} / {r['survival']['20s']:.2f} / {r['survival']['60s']:.2f} | "
-             f"{r['util_p95_if_mcp']:.2f} / {r['util_p95_if_pip']:.2f} | – | – | – |")
+             f"{r['util_p95_if_mcp']:.2f} / {r['util_p95_if_pip']:.2f} | {r['command_lead_rad']:.4f} | – | – |")
   for sim in ("old", "fast"):
     for pol in ("C5s1", "C5s2", "C5s3"):
       x = C[f"{sim}/{pol}"]
       L.append(f"| {sim} simulator, {pol} | {x['survival_10s']:.3f} / {x['survival_20s']:.3f} / {x['survival_60s']:.3f} | {x['util_p95_if_mcp']:.2f} / "
                f"{x['util_p95_if_pip']:.2f} | {x['command_lead_rad']:.4f} | {x['n_drops']} | {x['push_share']:.2f} [{x['push_share_ci95'][0]:.2f}, {x['push_share_ci95'][1]:.2f}] |")
   L += ["", "Real index utilisation = |current| / 350 mA (real_twin `results/gap.json`); real survival = fraction of attempts (real_twin `results/twin.md`). "
-        "PUSH = a finger whose fingertip touches the cube moves a joint at ≥ 1.5 rad/s in the last 0.5 s before the drop."]
+        "PUSH = a finger whose fingertip touches the cube moves a joint at ≥ 1.5 rad/s in the last 0.5 s before the drop. "
+        "Command lead = mean over joints and held steps of |position − previous command| from step 10 (real_twin's `real_te`; real: all logged "
+        f"C5 runs, {R['C5s1']['command_lead_n_runs']} of seed 1 and {R['C5s3']['command_lead_n_runs']} of seed 3)."]
   (E / "results" / "step2.md").write_text("\n".join(L) + "\n")
   print("\n".join(L))
 
