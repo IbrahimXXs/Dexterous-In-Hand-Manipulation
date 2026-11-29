@@ -149,9 +149,9 @@ def fig_policies() -> None:
         ax.errorbar(v, yy, xerr=[v - ci[:, 0], ci[:, 1] - v], ls="none", marker=mk, ms=8, color=th[col], mec=th["surface"], mew=1.5,
                     elinewidth=1.4, capsize=0, label=sl)
       b = C["fast/K/C5s3"][k]
-      ax.axvline(b, color=th["ink2"], lw=1.0, ls="--")
+      ax.axvline(b, color=th["ink2"], lw=1.0, ls="--", label="C5s3, fast simulator" if k == "survival_60s" else None)
       if k == "survival_60s":
-        ax.axvline(b + 0.05, color=th["A"], lw=1.0, ls=":")
+        ax.axvline(b + 0.05, color=th["A"], lw=1.0, ls=":", label="promising-rule bar")
         ax.text(b + 0.05, y[0] + 0.55, " C5s3 + 0.05 (promising bar)", fontsize=7.5, color=th["ink2"], va="bottom")
       else:
         ax.axvline(0.9 * b, color=th["A"], lw=1.0, ls=":")
@@ -162,9 +162,13 @@ def fig_policies() -> None:
     axes[0].set_yticklabels(pols, fontsize=9)
     axes[0].set_ylim(-0.6, len(pols) - 0.1)
     w = s3.get("winner")
-    axes[0].set_title(f"Policies at setting K: winner {w or 'none'} (promising rule, fast simulator)", fontsize=10.5)
+    ok = [q for q, r in s3["criteria"].items() if r["promising"]]
+    orat = sorted(s3["criteria"][q]["old_sim_turns_ratio"] for q in ok)
+    fig.suptitle(f"Setting K. Promising in the fast simulator: {', '.join(ok)} (rule's winner: {w}); in the old simulator they turn "
+                 f"{orat[0]:.2f}–{orat[-1]:.2f}× C5s3" if ok else "Setting K: no policy met the promising rule",
+                 fontsize=10.5, x=0.08, ha="left")
     h, lab = axes[0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="lower center", ncol=2, fontsize=8.5, bbox_to_anchor=(0.5, 0.06), frameon=False)
+    fig.legend(h, lab, loc="lower center", ncol=4, fontsize=8.5, bbox_to_anchor=(0.5, 0.06), frameon=False)
     fig.text(0.01, 0.01, "C5-FAST: C5's recipe retrained with the fitted motor; C5s3-F: C5s3 fine-tuned 1000 updates with it; C5s3-O: real_twin's fine-tune "
              "with the old motor. One PPO seed each.\n" + NOTE, fontsize=7.0, color=th["muted"])
     fig.subplots_adjust(left=0.08, right=0.99, top=0.88, bottom=0.3)

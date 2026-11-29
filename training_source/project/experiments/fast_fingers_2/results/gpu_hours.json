@@ -1,0 +1,12 @@
+{
+ "label": "GPU hours, fast-fingers 2 (EXPLORATORY)",
+ "rows": {
+  "fit stage 1 (576 points, free air) + environment builds (estimated 3 min)": 0.06833333333333333,
+  "fit stage 2 (8 points + current, with the cube)": 0.2946388888888889,
+  "C5-FAST training (3001 updates, Slurm)": 4.381111111111111,
+  "C5s3-F fine-tune (1000 updates, Slurm)": 1.385,
+  "evaluation (60 items, 512 environments \u00d7 60 s; local and Slurm)": 5.541805555555556
+ },
+ "total_hours": 11.67088888888889,
+ "budget_hours": 15
+}
