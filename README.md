@@ -1,6 +1,6 @@
 # Sensorless in-hand cube rotation on the LEAP Hand: from simulation to the real hand
 
-A right LEAP Hand spins a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors, no cube pose in the policy. The project started from the course's continuous-yaw package (`model_400`). It then fixed the training environment, ran ten simulation studies with more than 20 from-scratch PPO runs (the last five pre-registered), and took the resulting policies to the physical hand in five supervised sessions, with every attempt logged. The full write-up is the [project report](docs/report/REPORT.md).
+A right LEAP Hand spins a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors, no cube pose in the policy. The project started from the course's continuous-yaw package (`model_400`). It then fixed the training environment, ran eleven simulation studies with more than 20 from-scratch PPO runs (five of them pre-registered), and took the resulting policies to the physical hand in five supervised sessions, with every attempt logged. The full write-up is the [project report](docs/report/REPORT.md).
 
 **Headline.** The best policy, **C5**, made **3.48 full revolutions per 60-s trial on the real hand, against 0.50 for the course baseline `model_400`** (20 Nov, operator counts). In simulation it beats the proprioceptive PPO baseline by **+0.59 turns per 30 s [95% CI +0.35, +0.83], p = 0.0025, over three training seeds each**. The work also shows *why* the rest of the gap to simulation exists: it measures each sim-to-real mismatch and traces the hand's safety stops to a single finger.
 
@@ -104,6 +104,7 @@ Together, C5 from grasp 49 reaches 2.36 turns per 30 s, about twice the baseline
 | 27–28 Nov | [PT-student](training_source/project/experiments/pt_student/README.md) | Does a privileged PPO teacher distilled into a transformer student (Yao et al. 2026 recipe) beat C5? | **No** (pre-registered, simulation only, 1 training seed): S-TF turned 0.828 × C5 [0.801, 0.855] at kit starts and failed all three criteria. The privileged teacher itself was below C5 (0.911 ×). S-MLP (C5's architecture) turned at 0.815 × and S-TF without the auxiliary loss at 0.819 ×. The action-rate variant (descriptive) jammed far less but turned at 0.218 × (teacher) and 0.338 × (student) |
 | 28–29 Nov | [Real-twin](training_source/project/experiments/real_twin/README.md) | Can a simulator grounded in the hand's own joint logs (Grounded Action Transformation, joint-wise) predict the real hand, and does polishing C5s3 in it help? | **No** (pre-registered, simulation + offline logs, 1 training seed): the joint gap is real (T1 pass: a model learned from the logs predicts 25 Nov joint motion 60% / 84% better than the simulator's own model, 1 / 10 steps), but the grounded simulator matched the hand's tracking errors worse than the old simulator on all 16 joints and ranked the seeds' guard-like events the wrong way (T2 fail), and C5s3 fine-tuned in it stopped turning the cube (T3 fail) |
 | 29 Nov | [Fast-fingers](training_source/project/experiments/fast_fingers/README.md) | Why are the simulated fingers ~3.5× slower than the hand, and does a motor fit fix it? | **Cause found, fit failed** (pre-registered, simulation + offline logs): the actuator's velocity damping, (Kd + b)/Kp = 0.10–0.22 s per joint, is about two-thirds of the lag; a 480-point motor fit matched the hand's lag (80 vs 79 ms; current 285 ms) and middle/ring tracking, but index and thumb tracking stayed 2.0× and 1.4× the hand's (F1 fail), so C5 was not retrained |
+| 29 Nov | [Fast-fingers 2](training_source/project/experiments/fast_fingers_2/README.md) (EXPLORATORY) | Does a wider motor fit reproduce the hand's drops, and does C5 trained with hand-speed fingers hold the cube longer? | **Partly, and only in the fast simulator** (exploratory, 1 training seed each): the wider fit matched the lag (82 vs 79 ms) but not index/thumb tracking (1.67×, 1.40×); frozen C5 dropped more there (60-s survival 0.773–0.896 vs 0.949–0.951 old; 32–50% of drops pushed by a fast fingertip) but far less than on the hand (0.31, 0.11). C5-FAST and C5s3-F both met all four criteria in the fast simulator (60-s survival 0.945 / 0.947 vs C5s3 0.795; turns 1.48× / 1.26×) but turned 0.43× / 0.48× in the old one. C5s3-F won the tie-break by one environment of 512; offline kit check passed; [hardware test drafted](docs/hardware_protocol_fast_fingers_DRAFT.md), **not approved** |
 
 <img alt="Trial video frame from 25 November: the real hand rotating the cube while the fingers hide its markers; the tracker draws an estimated cube as an orange dashed box with 2.0 quarter turns at 50 degrees per second." src="docs/figures/trial_video_2026-11-25_estimated.jpg">
 
@@ -141,6 +142,7 @@ README.md                          this overview
 docs/                              hardware session reports, actuator audit, vision guide, course lesson
   report/                          project report (REPORT.md), number sources (NUMBERS.md), PDF build
   hardware_protocol_final_DRAFT.md final real-hand protocol, DRAFT / NOT APPROVED
+  hardware_protocol_fast_fingers_DRAFT.md  C5s3 vs C5s3-F real-hand comparison (exploratory), DRAFT / NOT APPROVED
   figures/readme/                  the figures above (light + dark), headline_numbers.json
   course_package.md                the original course README (quick start for model_400)
 training_source/project/
@@ -159,6 +161,7 @@ training_source/project/
     pt_student/                    privileged teacher → transformer student by DAgger vs C5 (27–28 Nov; null)
     real_twin/                     simulator grounded in the hand's joint logs (GAT) vs the real hand (28–29 Nov; null)
     fast_fingers/                  why the simulated fingers are slow; motor fit to the hand's lag (29 Nov; fit failed on index/thumb)
+    fast_fingers_2/                wider motor fit; C5 retrained with hand-speed fingers (29 Nov; EXPLORATORY; better only in the fast simulator)
   real_world/cube_vision/          ArUco + RealSense cube tracker, gap filling, dashboard
 LEAP_Hand_RL_Deploy_Kit/           guarded hardware runtime, trial scheduler, monitors, logs, audit
 checkpoint/  policy/  simulation/  course model_400 package (viewer, policy, replay)

@@ -144,6 +144,12 @@ Running it needs the supervisor's approval for:
 - **fast_fingers' test.** `tests/test_fast_fingers.py::test_nothing_registered_without_a_fitted_motor` asserted that no task name starts with `Mjlab-Leap-FastFingers`. The FastFingers2 tasks registered here made it fail, so it now checks fast_fingers' own prefix `Mjlab-Leap-FastFingers-`. `tests/test_fast_fingers_2.py` checks that the new tasks differ from their bases only in the motor.
 - **Shared local GPUs.** Part of the evaluation ran on two local GPUs, one shared with another user's job. This changes the wall time only, and the GPU-hour count includes it in full.
 - **Kit-check criterion.** The first draft of `scripts/kit_check.py` counted policy targets beyond the kit's hardware limits as a failure. The kit's bridge clips every command to those limits (minus a margin), and the policy that ran on the hand would have been clipped on 90% of its steps, so that count is now reported as a description, not a criterion.
+- **Predictions hash.** `predictions.md` was first hashed at 07:04:22. A link was then added by hand, which broke the hash, so the link was moved into `scripts/predictions.py`, the file regenerated and hashed again at 07:04:33 (`logs/predictions_hashed_at.txt`). Its content is otherwise unchanged, and no hardware session has run.
+- **Tests.** Training suite: 120 passed, 1 failed. The failure, `tests/test_estimation_env.py::test_actor_observation_layout`, is not caused by this study:
+  - it has failed in this working copy since 18 Nov, on `main`;
+  - it fails here even with the FastFingers2 tasks unregistered;
+  - it passes in a clean checkout of this branch (all 5 tests of that file).
+  Its cause is something in this working copy that is not under version control; it was not investigated further. Root suite: 83 passed. `check_numbers.py` and `check_links.py` pass.
 
 ## GPU hours
 

@@ -4,7 +4,7 @@
 
 ## Abstract
 
-A right LEAP Hand rotates a 58 mm cube about the vertical axis using only its joint readings and its own previous commands: no camera, tactile sensor or cube pose enters the policy. Starting from a course baseline (`model_400`), this report covers ten simulation studies with PPO in MJLab on MuJoCo Warp and five supervised real-hand sessions. Four bugs in the course training environment were fixed first. Cube state estimated from proprioception gave a gain under the course's wide joint limits that was not statistically established (+0.150 turns [−0.006, +0.339]), and none under the hand's real limits (C − A = −0.041 [−0.150, +0.055]). Raising the clip on the yaw reward (policy C5) gave +0.593 turns per 30 s over the baseline [+0.354, +0.833] across three training seeds. On the hand, C5 made 3.48 full revolutions per 60-s trial against 0.50 for `model_400` (operator counts, n = 5 and 4). Rotation speed transferred. A retention reward and the proprioceptive cube-yaw estimate did not. An offline actuator audit traced C5's safety stops to index-finger jams at the hand's 350 mA current limit, which training (550 mA) never saw. Splitting real-hand speed into finger rhythm and quarter turns per finger cycle shows that the policies that lost speed kept or raised their finger rhythm but turned the cube less per cycle (exploratory). A single-seed retraining from simulated kit starts (C5-HW-V2) failed all three of its pre-registered criteria, and so did a privileged teacher distilled into a transformer student (single seed, simulation). A simulator grounded in the hand's own joint logs (pre-registered) confirmed that the joint dynamics differ, but it did not reproduce the hand, and a policy fine-tuned in it stopped turning the cube. The simulated fingers lag mainly because the actuator damps joint velocity, and a motor fit matched the hand's lag but not its index and thumb tracking (pre-registered fit failed).
+A right LEAP Hand rotates a 58 mm cube about the vertical axis using only its joint readings and its own previous commands: no camera, tactile sensor or cube pose enters the policy. Starting from a course baseline (`model_400`), this report covers eleven simulation studies with PPO in MJLab on MuJoCo Warp and five supervised real-hand sessions. Four bugs in the course training environment were fixed first. Cube state estimated from proprioception gave a gain under the course's wide joint limits that was not statistically established (+0.150 turns [−0.006, +0.339]), and none under the hand's real limits (C − A = −0.041 [−0.150, +0.055]). Raising the clip on the yaw reward (policy C5) gave +0.593 turns per 30 s over the baseline [+0.354, +0.833] across three training seeds. On the hand, C5 made 3.48 full revolutions per 60-s trial against 0.50 for `model_400` (operator counts, n = 5 and 4). Rotation speed transferred. A retention reward and the proprioceptive cube-yaw estimate did not. An offline actuator audit traced C5's safety stops to index-finger jams at the hand's 350 mA current limit, which training (550 mA) never saw. Splitting real-hand speed into finger rhythm and quarter turns per finger cycle shows that the policies that lost speed kept or raised their finger rhythm but turned the cube less per cycle (exploratory). A single-seed retraining from simulated kit starts (C5-HW-V2) failed all three of its pre-registered criteria, and so did a privileged teacher distilled into a transformer student (single seed, simulation). A simulator grounded in the hand's own joint logs (pre-registered) confirmed that the joint dynamics differ, but it did not reproduce the hand, and a policy fine-tuned in it stopped turning the cube. The simulated fingers lag mainly because the actuator damps joint velocity, and a motor fit matched the hand's lag but not its index and thumb tracking (pre-registered fit failed). A wider fit (exploratory) gave a simulator in which frozen C5 drops more often, but still far less often than on the hand. C5 retrained or fine-tuned in it held the cube longer and turned faster there, but turned less than half as fast in the old simulator (one training seed each). A hardware test is drafted, not approved.
 
 ## 1. Introduction and contributions
 
@@ -16,7 +16,7 @@ Contributions:
 2. **A controlled test of proprioceptive cube-state estimation for PPO** (conditions A/B/C/D, three seeds each): a gain that was not statistically established under the course's joint limits and disappeared under the hand's real limits (Sections 4–5), plus a sensorless fingertip-force estimator (Section 4.3) and a privileged-teacher transformer student that failed its pre-registered criteria (Section 4.4).
 3. **Two separable simulation improvements**: a fixed start grasp (cache index 49) and a higher yaw-reward clip (C5), the latter confirmed over three training seeds (Section 6).
 4. **A real-hand evaluation with every attempt logged**, safety stops included, and a split of real-hand speed into finger rhythm and turns per finger cycle (Section 7).
-5. **An offline actuator audit** that explains C5's safety stops and measures the actuator lag, followed by an effort-matched retraining, C5-EFFORT, and a combined retraining from simulated kit starts, C5-HW-V2, that failed its pre-registered criteria (both single-seed exploratory), a simulator grounded in the hand's joint logs, and a motor fit that explains the slow simulated fingers (both pre-registered; Section 8).
+5. **An offline actuator audit** that explains C5's safety stops and measures the actuator lag, followed by an effort-matched retraining, C5-EFFORT, and a combined retraining from simulated kit starts, C5-HW-V2, that failed its pre-registered criteria (both single-seed exploratory), a simulator grounded in the hand's joint logs, and a motor fit that explains the slow simulated fingers (both pre-registered), and an exploratory retraining of C5 with a wider motor fit (Section 8).
 6. **A camera measurement pipeline** with gap filling for frames in which the fingers hide the cube (Section 9).
 
 ## 2. Task and setup
@@ -328,6 +328,33 @@ Two exploratory observations:
 
 So what remains is contact load, not motor speed.
 
+### 8.6 Fast-fingers 2: C5 with hand-speed fingers (exploratory)
+
+**Exploratory.** Section 8.5's pre-registered fit failed. This study widened the fit after seeing that, and trained one PPO seed per policy (`experiments/fast_fingers_2/`; simulation and offline logs). Its criteria were still fixed in advance.
+
+**Wider fit: lag yes, tracking no.** The grid had 576 motor variants, with lower bounds on damping, friction loss and armature. The selected motor lags 82 ms with C5 in contact (the hand: 79 ms). But its index and thumb tracking errors are still 1.67× and 1.40× the hand's, so Section 8.5's criterion still fails. The lag was inside the plan's window, so the plan's rule was to retrain.
+
+**Does the fast simulator show the real drops? Partly.** Frozen C5 at kit starts:
+- It dropped the cube in 53–116 of 512 starts, against 25–26 in the old simulator.
+- In 0.32–0.50 of those drops, a fingertip on the cube was moving fast just before ("PUSH"), against 0.00–0.04 in the old simulator. Faster fingers add a way to lose the cube by pushing it.
+- It still held the cube for 60 s from 0.773–0.896 of starts. On the hand the shares were 31% and 11% of attempts, so the fast simulator does not reproduce the real drop rate.
+
+**Retraining.** Two policies were trained with the fitted motor:
+- **C5-FAST:** C5's recipe from scratch, 3001 updates.
+- **C5s3-F:** C5 seed 3 fine-tuned for 1000 updates.
+
+Both met all four "promising" criteria in the fast simulator at kit starts:
+- they held the cube for 60 s from 0.945 and 0.947 of starts, against 0.795 for C5 seed 3;
+- they beat the same fine-tune with the old motor (0.844);
+- they turned 1.48× and 1.26× as fast as C5 seed 3;
+- they pushed less.
+
+The plan's tie-break picked C5s3-F: +0.152 against +0.150, so the data do not separate the two.
+
+**In the old simulator, both turned the cube less than half as fast as C5 seed 3 (0.43× and 0.48×).** They are specialised to fast fingers.
+
+**Next step: not approved.** C5s3-F ran through the kit's unchanged loader on 18,515 replayed real steps without a problem. A 20-attempt real-hand comparison against C5 seed 3 is drafted, with predictions hashed, but it is not approved.
+
 ## 9. Camera measurement
 
 A read-only camera pipeline was built to measure the cube directly.
@@ -367,13 +394,14 @@ These carry the same weight as the positive results.
 - A privileged teacher distilled into a transformer student failed all three of its criteria (0.828 × C5's turns; Section 4.4). Its privileged teacher was already below C5.
 - A simulator grounded in the hand's joint logs was no closer to the hand than the old one (0 of 16 joints), and a policy fine-tuned in it stopped turning the cube (Section 8.4).
 - A motor fit matched the hand's lag but not its index and thumb tracking (2.0× and 1.4×), so the pre-registered fit failed and C5 was not retrained with fast fingers (Section 8.5).
+- A wider fit (exploratory) still missed index and thumb tracking. With it, frozen C5 still held the cube for 60 s far more often than on the hand (0.773–0.896 of starts against 31% and 11% of attempts), and policies retrained with it turned less than half as fast in the old simulator (Section 8.6).
 
 **Limitations.**
 
 - Small hardware samples (4–12 valid attempts per policy and session, one operator, one lab); hardware p-values and CIs are indicative only. Quarter turns were counted by eye and drop times are approximate (±1–2 s).
 - Placement dominates real drops and is not measured; grasp 49 has not been reproduced on the hand, and the simulated kit start (Section 8.3) is much milder than the real one.
-- The simulated actuator responds about 3.5× more slowly than the hand. Range tuning cannot fix it (Section 8.3), and neither could a learned one-step grounding of the joints (Section 8.4). A motor fit fixes the lag but leaves index and thumb tracking 1.4–2× the hand's (Section 8.5).
-- C5 is the only new recipe confirmed over three seeds; R1, P0, C5-EFFORT and C5-HW-V2 were trained once. With three seeds, differences below about 0.1 turns cannot be resolved.
+- The simulated actuator responds about 3.5× more slowly than the hand. Range tuning cannot fix it (Section 8.3), and neither could a learned one-step grounding of the joints (Section 8.4). A motor fit fixes the lag but leaves index and thumb tracking 1.4–2× the hand's (Section 8.5); policies trained with a wider fit depend on it (Section 8.6).
+- C5 is the only new recipe confirmed over three seeds; R1, P0, C5-EFFORT, C5-HW-V2, C5-FAST and C5s3-F were trained once. With three seeds, differences below about 0.1 turns cannot be resolved.
 - The rhythm/turns-per-cycle split (Section 7.5) is post hoc on the hardware side, with 1–7 runs per policy; the cycle counter is camera-checked only for C5 seed 3.
 - The jam proxy is not validated against hardware; force labels depend on MuJoCo's soft-contact model; all policies ran with the kit's PIP limit above training's; the camera-to-palm transform is not calibrated.
 
@@ -381,7 +409,7 @@ These carry the same weight as the positive results.
 
 What transferred to the real LEAP Hand was **rotation speed**: C5, fastest in simulation, was fastest on the hand, at a similar rate. What did not transfer was **retention**: R1 and P0, with the lowest simulated failure rates, never held the cube for a full trial on the hand, and the proprioceptive estimate of cube rotation did not track the real cube. Explicit cube-state estimation gave no measurable benefit once training respected the hand's real joint limits.
 
-Most of the remaining gap traces to mismatches the hand's own logs could measure: joint limits (fixed by retraining), the current limit (addressed in simulation by a single-seed exploratory retraining), the actuator response and the start grasp (both open: kit-start training did not close the start gap, and a learned joint grounding confirmed the actuator gap but could not impose it on the simulator). The next steps are a repeatable start (a placement jig or a grasp-49 start pose, both needing approval), a hardware test of the effort-matched policy, and camera-to-palm calibration so the camera can replace the operator's counts.
+Most of the remaining gap traces to mismatches the hand's own logs could measure: joint limits (fixed by retraining), the current limit (addressed in simulation by a single-seed exploratory retraining), the actuator response and the start grasp (both open: kit-start training did not close the start gap, and a learned joint grounding confirmed the actuator gap but could not impose it on the simulator). The next steps are a repeatable start (a placement jig or a grasp-49 start pose, both needing approval), hardware tests of the effort-matched policy and of C5s3-F (Section 8.6; drafted, not approved), and camera-to-palm calibration so the camera can replace the operator's counts.
 
 ## References
 

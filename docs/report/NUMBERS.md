@@ -7,7 +7,7 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | Number as written | Meaning | Source file | Where in that file |
 |---|---|---|---|
 | 58 mm | [Abstract, §2.1] cube edge length (MBZUAI cube) | docs/course_package.md | Intro paragraph ("keeps a 58 mm cube spinning") |
-| ten (simulation studies) | [Abstract] number of simulation studies (the eighth is PT-student, §4.4; the ninth Real-twin, §8.4; the tenth Fast-fingers, §8.5) | README.md | First paragraph ("ran ten simulation studies") |
+| eleven (simulation studies) | [Abstract] number of simulation studies (the eighth is PT-student, §4.4; the ninth Real-twin, §8.4; the tenth Fast-fingers, §8.5; the eleventh Fast-fingers 2, §8.6, exploratory) | README.md | First paragraph ("ran eleven simulation studies") |
 | five (real-hand sessions) | [Abstract, §1] supervised hardware sessions (17, 18, 20, 24, 25 Nov) | README.md | First paragraph ("five supervised sessions") |
 | Four (bugs) | [Abstract, §1, §3] bugs fixed in the course training environment | README.md; training_source/project/experiments/scratch_state_estimation/README.md | README Research log, 12–13 Nov row ("Fixed 4 bugs"); study §1.1–1.4 |
 | −0.041 turns [−0.150, +0.055] | [Abstract, §5, §10] C − A, held-out nominal turns under the kit joint limits, bootstrap 95% CI | training_source/project/experiments/hwlimit_ac/results/tables.md | "Held-out test, selected checkpoints", row `nominal | turns` |
@@ -265,7 +265,7 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | 3.4%; 0.2% | [§8.3] 30-s failure from grasp 49, C5-HW-V2 vs C5 mean | training_source/project/experiments/c5_hw_v2/results/v2_per_eval_seed.json | settings.B.pooled.failure30 (0.0344, 0.0019) |
 | 2.66%; eight earlier policies; 2.30% | [§8.3] kit starts lost by all 8 baseline policies (A1–A3, R1, C5_1–C5_3, C5-EFFORT); criterion 1 failure bar | training_source/project/experiments/c5_hw_v2/results/posthoc_kit_failures.json | share_failing_for_all_8_baselines 0.0266; criterion1_failure_threshold 0.0230 |
 | about 94% | [§8.4] C5 survival at 60 s from simulated kit starts, old simulator (seeds 1, 2, 3: 0.943, 0.934, 0.938) | training_source/project/experiments/real_twin/results/twin.md | (b–d) table, rows "old sim C5s1/C5s2/C5s3", last column (60 s) |
-| 31%; 11% | [§8.4] real-hand attempts that held the cube for 60 s, C5 seed 1 (16 attempts) and seed 3 (19 attempts) | training_source/project/experiments/real_twin/results/twin.md | (b–d) table, rows "Real C5s1" / "Real C5s3", last column (0.31, 0.11) |
+| 31%; 11% | [§8.4, §8.6, §10] real-hand attempts that held the cube for 60 s, C5 seed 1 (16 attempts) and seed 3 (19 attempts) | training_source/project/experiments/real_twin/results/twin.md | (b–d) table, rows "Real C5s1" / "Real C5s3", last column (0.31, 0.11) |
 | 3 positions; 3 commands | [§8.4] joint-model inputs: the joint's last 3 positions and last 3 commands (plus the next command) | training_source/project/experiments/real_twin/PLAN.md | §2 "Inputs, per joint" |
 | 66 | [§8.4] physical logs of 18, 20, 24 and 25 Nov (metadata confirm H1 / 350 mA) | training_source/project/experiments/real_twin/results/real_data.md | "Logs: 66" |
 | 60% … [58.4, 64.1] | [§8.4] one-step error reduction, f_real vs f_sim, held-out 25 Nov session (60.3%) | training_source/project/experiments/real_twin/results/gap.md | T1 table, row "1 step", Reduction column |
@@ -281,6 +281,18 @@ One row per number used in [REPORT.md](REPORT.md). The report section where it a
 | 285 ms; 80 ms; 79 ms | [§8.5] lag with C5 at kit starts: current simulator, fitted motor, the hand | training_source/project/experiments/fast_fingers/results/fit.md | Stage 2 table, rows current, selected, hand |
 | 2.0×; 1.4× | [§8.5, §10] index and thumb tracking error of the fitted motor / the hand's (0.0337 / 0.0169; 0.0437 / 0.0311) | training_source/project/experiments/fast_fingers/results/fit.md | Stage 2 table, selected row vs hand row |
 | 1.4–2× | [§10] the same ratios as a range | training_source/project/experiments/fast_fingers/results/fit.md | Stage 2 table, selected row vs hand row |
+| 576 | [§8.6] motor variants in the wider fit grid | training_source/project/experiments/fast_fingers_2/PLAN.md; training_source/project/experiments/fast_fingers_2/results/fit.md | PLAN §1 "576 points"; fit.md "Stage 1: free air, 576 points" |
+| 82 ms; 1.67×; 1.40× | [§8.6] wider-fit motor with C5 at kit starts: lag; index and thumb tracking error / the hand's (0.0283 / 0.0169; 0.0436 / 0.0311) | training_source/project/experiments/fast_fingers_2/results/fit.md | Stage 2 table, selected row vs hand row (hand lag 79 ms as in §8.5) |
+| 53–116 of 512; 25–26 | [§8.6] drops of frozen C5 seeds 1–3 at setting K in 512 starts: fast simulator; old simulator | training_source/project/experiments/fast_fingers_2/results/step2.md | "Drops" column |
+| 0.32–0.50; 0.00–0.04 | [§8.6] PUSH share of those drops: fast simulator; old simulator | training_source/project/experiments/fast_fingers_2/results/step2.md | "PUSH share" column |
+| 0.773–0.896 | [§8.6, §10] survival at 60 s of frozen C5 seeds at setting K, fast simulator (seeds 1, 3, 2: 0.773, 0.795, 0.896) | training_source/project/experiments/fast_fingers_2/results/step2.md | rows "fast simulator, C5s1/C5s2/C5s3", Survival column, last value |
+| 3001; 1000 | [§8.6] PPO updates: C5-FAST from scratch; C5s3-F fine-tune | training_source/project/experiments/fast_fingers_2/PLAN.md | §3 ("3001 updates"; "fine-tuned for 1000 updates") |
+| 0.945; 0.947; 0.795; 0.844 | [§8.6] survival at 60 s, fast simulator, setting K: C5-FAST, C5s3-F, C5s3, C5s3-O | training_source/project/experiments/fast_fingers_2/results/step3.md | Fast-simulator table, column K, last value |
+| 1.48×; 1.26× | [§8.6] turns per 30 s relative to C5s3, fast simulator, setting K: C5-FAST, C5s3-F (1.481, 1.260) | training_source/project/experiments/fast_fingers_2/results/step3.md | "Promising?" table, Turns ratio column |
+| +0.152; +0.150 | [§8.6] survival-at-60-s gain over C5s3, fast simulator, setting K: C5s3-F, C5-FAST (the plan's tie-break) | training_source/project/experiments/fast_fingers_2/results/step3.md | "Promising?" table, first column |
+| 0.43×; 0.48× | [§8.6] turns relative to C5s3 in the old simulator, setting K: C5-FAST, C5s3-F (0.428, 0.483) | training_source/project/experiments/fast_fingers_2/results/step3.md | "Winner" line, turns ratio |
+| 18,515 | [§8.6] replayed real steps (27 C5 runs) in the offline kit-loader check of C5s3-F | training_source/project/experiments/fast_fingers_2/results/kit_check.md | Replay-gate row |
+| 20 (attempts) | [§8.6] attempts in the drafted real-hand comparison, C5s3 vs C5s3-F (ABBA × 5) | docs/hardware_protocol_fast_fingers_DRAFT.md | §2 "Attempts: 20" |
 | 1280×720; about 0.40 m | [§9] camera resolution and distance | docs/realsense_setup_2026-11-25.md | §2 table (used stream); §3 "Geometry" |
 | 28 fps; 91–97% | [§9] frame rate and RGB-D fusion, static cube | docs/realsense_setup_2026-11-25.md | §3 table, 1280×720 column |
 | 180° | [§9] rotation of markers M and I vs `layout.json` | docs/live_vision_digital_twin.md | §2.2 Step 2 table |
@@ -331,4 +343,4 @@ Uncertainties:
 - **C5-HW-V2** (§8.3) sources are in `training_source/project/experiments/c5_hw_v2/`, committed on branch `task2-c5-hw-v2`. They are not in this worktree until that branch is merged; every §8.3 number was checked against those files.
 - **Related work** descriptions are one-line characterisations based on the citation details supplied; check that the descriptions of [3], [4] and [6] match the papers.
 - **Software URLs and versions** are taken from the installed packages' metadata (`importlib.metadata`, project URLs of mujoco-warp 3.8.1 and rsl-rl-lib 4.0.1 in the training environment).
-- **Word count** of the body (abstract to conclusion, excluding tables, figure captions and references) is about 6,600 words (about 6,300 before §8.5, 5,900 before §8.4 and 5,700 before §4.4 were added); the PDF (`docs/report/build_pdf.py`, 8.5 pt body, 7.6 pt references) is 10 pages (9 before §8.5; 29 Nov build).
+- **Word count** of the body (abstract to conclusion, excluding tables, figure captions and references) is about 7,100 words (about 6,600 before §8.6, 6,300 before §8.5, 5,900 before §8.4 and 5,700 before §4.4 were added); the PDF (`docs/report/build_pdf.py`, 8.5 pt body, 7.6 pt references) is 10 pages (also 10 before §8.6; 9 before §8.5; 29 Nov build).
