@@ -355,6 +355,19 @@ The plan's tie-break picked C5s3-F: +0.152 against +0.150, so the data do not se
 
 **Next step: not approved.** C5s3-F ran through the kit's unchanged loader on 18,515 replayed real steps without a problem. A 20-attempt real-hand comparison against C5 seed 3 is drafted, with predictions hashed, but it is not approved.
 
+### 8.7 Real hand, 30 Nov: C5s3-F with a lower motor current limit (exploratory)
+
+**Exploratory and outside the drafted protocol.** C5s3-F was run on the hand, and the motor current limit was lowered for each run on the command line: 350 mA → 280, 245 and 210 mA (0.8×, 0.7×, 0.6×; `./leap.sh trial <policy> -- --current-limit-ma <value>`). `hand.env`, the policies and every abort guard were unchanged. The current values were chosen during the session by the operator, so nothing here was pre-registered (`experiments/fast_fingers_2/hardware_current_scaling/`).
+
+**At 210 mA, C5s3-F held the cube for the full 60 s in 4 of 5 attempts** (median 14 quarter turns by the operator, 13.5 by the camera). C5s3 and `model_400` held it in 0 of 5 each at the same limit (Fisher p = 0.048 for each comparison). At 280 mA C5s3-F held 2 of 5. Lowering the limit did not help C5s3: 5 of 18 at 350 mA on 24/25 Nov, 0 of 4 at 280 mA, 0 of 5 at 210 mA.
+
+**Why, as far as the logs show:**
+- At 210 mA, C5s3's motors sat at ≥ 90% of the limit in 38.8% of steps, against 16.8% for C5s3-F. C5s3's gait needs more torque than the cap allows; C5s3-F's lighter gait loses only its peaks.
+- C5s3-F is the policy fine-tuned with the hand's fitted finger speed (Section 8.6).
+- **Hypothesis, not shown:** a lower cap makes the fast-fingertip "PUSH" drops weaker. The estimated fingertip force and the joint speeds did not measurably change.
+
+**Not established:** whether the lower limit itself improved C5s3-F. No 350 mA C5s3-F run is retained, and 210 vs 280 mA is 4/5 against 2/5 (p = 0.52). The samples are 4–5 attempts per cell, and the limit change is outside the supervisor approval reported for the fast-fingers session.
+
 ## 9. Camera measurement
 
 A read-only camera pipeline was built to measure the cube directly.
