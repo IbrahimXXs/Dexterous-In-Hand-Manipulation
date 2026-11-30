@@ -6,6 +6,13 @@ name of the trial file it was recorded in (the 0.6 runs were recorded in a file 
 Baseline (350 mA): the same hand's earlier sessions (C5s3: 24/25 Nov; M400: 20 Nov). C5s3-F has no retained 350 mA run.
 
     python3 analyse.py        (numpy + matplotlib; reads the kit logs and the copies in ../data)
+
+Reusable for a new session (e.g. a demonstration run with LEAP_Hand_RL_Deploy_Kit/demo_current06.sh):
+
+    python3 analyse.py --trials LEAP_Hand_RL_Deploy_Kit/logs/trials_<date>_demo_current210.csv --out <folder>
+
+(--trials: one or more trial CSVs in the kit's logs folder; --out: where results/ and figures/ go; the 350 mA
+baseline rows from earlier sessions are added unless --no-baseline.)
 """
 
 from __future__ import annotations
@@ -58,15 +65,16 @@ def motor(npz, limit):
   return out
 
 
-def rows_today():
+def rows_today(files=None):
+  files = files or TODAY_FILES
   vis = {}
-  for f in TODAY_FILES:
+  for f in files:
     vf = LOGS / f.replace(".csv", "_vision.csv")
     if vf.exists():
       for r in csv.DictReader(open(vf)):
         vis[(f, r["trial"])] = r
   out, seen = [], set()
-  for f in TODAY_FILES:
+  for f in files:
     for r in csv.DictReader(open(LOGS / f)):
       d = np.load(LOGS / r["log"], allow_pickle=True)
       m = meta(d)
@@ -82,7 +90,8 @@ def rows_today():
                       camera_coverage=float(v["vision_coverage"]) if v.get("vision_coverage") else None,
                       camera_ambiguous_gaps=int(v["gaps_ambiguous"]) if v.get("gaps_ambiguous") else None,
                       **motor(d, lim)))
-  unrec = [p for p in sorted(LOGS.glob("physical_20261130_*.npz")) if p.name not in seen]
+  days = sorted({r["log"][9:17] for r in out})
+  unrec = [p for d in days for p in sorted(LOGS.glob(f"physical_{d}_*.npz")) if p.name not in seen]
   return out, [p.name for p in unrec]
 
 
@@ -136,8 +145,19 @@ def summarise(rows):
 
 
 def main() -> int:
-  today, unrecorded = rows_today()
-  base = rows_baseline()
+  import argparse
+
+  global RES, FIG
+  ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+  ap.add_argument("--trials", nargs="+", help="trial CSV file names (or paths) in LEAP_Hand_RL_Deploy_Kit/logs")
+  ap.add_argument("--out", type=Path, help="output folder (results/ and figures/ inside); default: this study")
+  ap.add_argument("--no-baseline", action="store_true", help="do not add the 350 mA rows of earlier sessions")
+  a = ap.parse_args()
+  if a.out:
+    RES, FIG = a.out / "results", a.out / "figures"
+    RES.mkdir(parents=True, exist_ok=True)
+  today, unrecorded = rows_today([Path(t).name for t in a.trials] if a.trials else None)
+  base = [] if a.no_baseline else rows_baseline()
   allrows = today + base
   RES.mkdir(exist_ok=True)
   keys = list(today[0].keys())
