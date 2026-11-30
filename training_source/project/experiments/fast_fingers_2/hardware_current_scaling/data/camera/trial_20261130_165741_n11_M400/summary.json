@@ -1,0 +1,1301 @@
+{
+  "mode": "LIVE",
+  "source": "RealSense RealSense D435I SN 242322073282 1280x720@30 (depth aligned to colour)",
+  "frames": 618,
+  "duration_s": 30.098591327667236,
+  "layout": "layout.measured_rgb.json + print layout consistent_with_recording",
+  "intrinsics": "intrinsics: device factory (unverified)",
+  "intrinsics_file": null,
+  "extrinsics": "no camera-to-palm file given: palm-frame pose NOT available",
+  "state_fraction": {
+    "LOST": 0.030744336569579287,
+    "PARTIAL": 0.0744336569579288,
+    "TRACKING": 0.8948220064724919
+  },
+  "depth_source_fraction": {
+    "DEPTH_UNAVAILABLE": 0.030744336569579287,
+    "PNP_METRIC": 0.6359223300970874,
+    "RGB_D_FUSED": 0.3333333333333333
+  },
+  "median_reprojection_px": 0.430034023646149,
+  "yaw": {
+    "yaw_total_rad": 1.701066555215509,
+    "yaw_total_deg": 97.46393428470628,
+    "revolutions": 0.2707331507908508,
+    "direction": "+",
+    "quarter_turns": 1.0829326031634032,
+    "path_angle_rad": 13.89275851849157,
+    "axis": [
+      0.05728465748919398,
+      -0.7189520832007108,
+      -0.6926950050907714
+    ],
+    "axis_frame": "camera",
+    "axis_source": "axis estimated from motion (sign arbitrary, not palm-calibrated)",
+    "n_increments": 597,
+    "bridged_intervals": 3,
+    "excluded_intervals": 1,
+    "excluded_time_s": 0.9402945041656494,
+    "intervals": [
+      {
+        "t0": 1796043462.902058,
+        "t1": 1796043463.8423524,
+        "kind": "excluded",
+        "angle_deg": 0.03255981110167887,
+        "note": "gap 0.94 s"
+      },
+      {
+        "t0": 1796043464.234861,
+        "t1": 1796043464.360355,
+        "kind": "bridged",
+        "angle_deg": 0.4157170971070419,
+        "note": "gap 0.13 s"
+      },
+      {
+        "t0": 1796043478.9514642,
+        "t1": 1796043479.0810735,
+        "kind": "bridged",
+        "angle_deg": 11.573575384022032,
+        "note": "gap 0.13 s"
+      },
+      {
+        "t0": 1796043486.1510408,
+        "t1": 1796043486.3625226,
+        "kind": "bridged",
+        "angle_deg": 7.709232791508701,
+        "note": "gap 0.21 s"
+      }
+    ]
+  },
+  "multi_face_frames": 384,
+  "layout_conflict_frames": 51,
+  "event_counts": {
+    "depth": 137,
+    "markers": 22,
+    "telemetry": 1,
+    "layout": 3,
+    "translation": 8,
+    "tracking": 2,
+    "rotation": 1
+  },
+  "events": [
+    {
+      "t": 1.2697994709014893,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 7
+    },
+    {
+      "t": 1.299487590789795,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.4 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 8
+    },
+    {
+      "t": 2.167020797729492,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 28
+    },
+    {
+      "t": 2.2389981746673584,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.3 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 29
+    },
+    {
+      "t": 2.4405124187469482,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 33
+    },
+    {
+      "t": 2.467285633087158,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.2 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 34
+    },
+    {
+      "t": 2.800562858581543,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 41
+    },
+    {
+      "t": 2.8340868949890137,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 42
+    },
+    {
+      "t": 3.4737651348114014,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 55
+    },
+    {
+      "t": 3.5012662410736084,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.3 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 56
+    },
+    {
+      "t": 7.704127073287964,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 147
+    },
+    {
+      "t": 7.7746901512146,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.6 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 148
+    },
+    {
+      "t": 7.904432535171509,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 151
+    },
+    {
+      "t": 8.00881576538086,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.8 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 153
+    },
+    {
+      "t": 9.146682024002075,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 177
+    },
+    {
+      "t": 9.205606698989868,
+      "kind": "markers",
+      "message": "visible markers [2, 4] -> [4]",
+      "severity": "info",
+      "frame": 179
+    },
+    {
+      "t": 9.205606698989868,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.4 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 179
+    },
+    {
+      "t": 9.339134216308594,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 182
+    },
+    {
+      "t": 9.439152717590332,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.3 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 184
+    },
+    {
+      "t": 9.542385578155518,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 186
+    },
+    {
+      "t": 9.676411390304565,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.0 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 189
+    },
+    {
+      "t": 9.777590036392212,
+      "kind": "markers",
+      "message": "visible markers [4] -> [2, 4]",
+      "severity": "info",
+      "frame": 191
+    },
+    {
+      "t": 9.839163064956665,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 193
+    },
+    {
+      "t": 9.93911623954773,
+      "kind": "markers",
+      "message": "visible markers [2, 4] -> [4]",
+      "severity": "info",
+      "frame": 195
+    },
+    {
+      "t": 10.072624444961548,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.5 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 198
+    },
+    {
+      "t": 10.145932912826538,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 199
+    },
+    {
+      "t": 10.206061840057373,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.6 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 201
+    },
+    {
+      "t": 10.276965618133545,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 202
+    },
+    {
+      "t": 10.306095600128174,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.0 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 203
+    },
+    {
+      "t": 10.3395094871521,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 204
+    },
+    {
+      "t": 10.411837339401245,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 205
+    },
+    {
+      "t": 10.614444971084595,
+      "kind": "markers",
+      "message": "visible markers [4] -> [2, 4]",
+      "severity": "info",
+      "frame": 209
+    },
+    {
+      "t": 10.739899635314941,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 212
+    },
+    {
+      "t": 10.773255586624146,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.2 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 213
+    },
+    {
+      "t": 10.949304819107056,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 216
+    },
+    {
+      "t": 10.973320960998535,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.6 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 217
+    },
+    {
+      "t": 11.577605724334717,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 230
+    },
+    {
+      "t": 11.607107400894165,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.5 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 231
+    },
+    {
+      "t": 11.916751861572266,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 237
+    },
+    {
+      "t": 11.940694570541382,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 238
+    },
+    {
+      "t": 11.97409176826477,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 239
+    },
+    {
+      "t": 12.043568849563599,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.3 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 240
+    },
+    {
+      "t": 12.074239730834961,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 241
+    },
+    {
+      "t": 12.107621669769287,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.5 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 242
+    },
+    {
+      "t": 12.514173984527588,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 250
+    },
+    {
+      "t": 12.57466745376587,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 252
+    },
+    {
+      "t": 12.750511407852173,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 255
+    },
+    {
+      "t": 12.775559186935425,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 256
+    },
+    {
+      "t": 12.851472854614258,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 257
+    },
+    {
+      "t": 12.875072002410889,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.0 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 258
+    },
+    {
+      "t": 13.24187970161438,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 266
+    },
+    {
+      "t": 13.345293998718262,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 268
+    },
+    {
+      "t": 13.375218391418457,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 269
+    },
+    {
+      "t": 13.478873491287231,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 271
+    },
+    {
+      "t": 13.608561277389526,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 274
+    },
+    {
+      "t": 13.641895532608032,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.5 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 275
+    },
+    {
+      "t": 13.842483520507812,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 279
+    },
+    {
+      "t": 13.953493118286133,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.2 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 281
+    },
+    {
+      "t": 13.97582221031189,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 282
+    },
+    {
+      "t": 14.080264806747437,
+      "kind": "markers",
+      "message": "visible markers [2, 4] -> [4]",
+      "severity": "info",
+      "frame": 284
+    },
+    {
+      "t": 14.142242431640625,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.1 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 286
+    },
+    {
+      "t": 14.242584943771362,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 288
+    },
+    {
+      "t": 14.27568769454956,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 289
+    },
+    {
+      "t": 14.376043558120728,
+      "kind": "markers",
+      "message": "visible markers [4] -> [2, 4]",
+      "severity": "info",
+      "frame": 291
+    },
+    {
+      "t": 14.550454378128052,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 294
+    },
+    {
+      "t": 14.575997591018677,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.1 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 295
+    },
+    {
+      "t": 14.60946011543274,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 296
+    },
+    {
+      "t": 14.682630777359009,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.2 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 297
+    },
+    {
+      "t": 14.80940580368042,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 300
+    },
+    {
+      "t": 14.842767477035522,
+      "kind": "markers",
+      "message": "visible markers [2, 4] -> [4]",
+      "severity": "info",
+      "frame": 301
+    },
+    {
+      "t": 14.842767477035522,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.6 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 301
+    },
+    {
+      "t": 14.91812515258789,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 302
+    },
+    {
+      "t": 14.94293212890625,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.1 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 303
+    },
+    {
+      "t": 15.254568815231323,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 309
+    },
+    {
+      "t": 15.276503562927246,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.8 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 310
+    },
+    {
+      "t": 15.356945514678955,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 311
+    },
+    {
+      "t": 15.376741886138916,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.3 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 312
+    },
+    {
+      "t": 15.485259294509888,
+      "kind": "markers",
+      "message": "visible markers [4] -> [2, 4]",
+      "severity": "info",
+      "frame": 314
+    },
+    {
+      "t": 15.743482828140259,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 320
+    },
+    {
+      "t": 15.817579507827759,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 321
+    },
+    {
+      "t": 15.843921661376953,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 322
+    },
+    {
+      "t": 15.919640064239502,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -14.0 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 323
+    },
+    {
+      "t": 15.919640064239502,
+      "kind": "telemetry",
+      "message": "robot telemetry received",
+      "severity": "info",
+      "frame": null
+    },
+    {
+      "t": 16.2104275226593,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 330
+    },
+    {
+      "t": 16.280300855636597,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 331
+    },
+    {
+      "t": 16.310529232025146,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 332
+    },
+    {
+      "t": 16.426871061325073,
+      "kind": "markers",
+      "message": "visible markers [2, 4] -> [4]",
+      "severity": "info",
+      "frame": 334
+    },
+    {
+      "t": 16.497951984405518,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.6 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 335
+    },
+    {
+      "t": 16.87772536277771,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 344
+    },
+    {
+      "t": 17.08272647857666,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -10.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 348
+    },
+    {
+      "t": 17.24475121498108,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 352
+    },
+    {
+      "t": 17.31865167617798,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -14.2 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 353
+    },
+    {
+      "t": 17.344608068466187,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 354
+    },
+    {
+      "t": 17.378066062927246,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 355
+    },
+    {
+      "t": 17.478174924850464,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 357
+    },
+    {
+      "t": 17.611594200134277,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.9 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 360
+    },
+    {
+      "t": 17.684255361557007,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 361
+    },
+    {
+      "t": 17.71168613433838,
+      "kind": "layout",
+      "message": "marker 0 fits well alone but contradicts the other visible face(s) under the loaded layout - the layout file does not match this cube",
+      "severity": "alert",
+      "frame": 362
+    },
+    {
+      "t": 17.811771154403687,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.0 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 364
+    },
+    {
+      "t": 18.71842932701111,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 383
+    },
+    {
+      "t": 18.745651245117188,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -15.4 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 384
+    },
+    {
+      "t": 18.949010610580444,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 388
+    },
+    {
+      "t": 18.979148387908936,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -19.0 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 389
+    },
+    {
+      "t": 19.212712287902832,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 394
+    },
+    {
+      "t": 19.456218719482422,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 399
+    },
+    {
+      "t": 19.47971487045288,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 400
+    },
+    {
+      "t": 19.557146787643433,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.2 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 401
+    },
+    {
+      "t": 19.579896211624146,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 402
+    },
+    {
+      "t": 19.84678816795349,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -10.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 408
+    },
+    {
+      "t": 19.925638914108276,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 409
+    },
+    {
+      "t": 19.94685435295105,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.4 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 410
+    },
+    {
+      "t": 20.053478002548218,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 412
+    },
+    {
+      "t": 20.180200815200806,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 415
+    },
+    {
+      "t": 20.25627064704895,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 416
+    },
+    {
+      "t": 20.313668966293335,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.6 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 418
+    },
+    {
+      "t": 20.413583040237427,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 420
+    },
+    {
+      "t": 20.49015522003174,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.5 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 421
+    },
+    {
+      "t": 21.214131355285645,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 437
+    },
+    {
+      "t": 21.289568424224854,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.8 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 438
+    },
+    {
+      "t": 21.314199686050415,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 439
+    },
+    {
+      "t": 21.755125045776367,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.1 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 448
+    },
+    {
+      "t": 21.781229734420776,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 449
+    },
+    {
+      "t": 21.862183332443237,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.0 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 450
+    },
+    {
+      "t": 21.88126015663147,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 451
+    },
+    {
+      "t": 22.094348430633545,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -17.8 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 455
+    },
+    {
+      "t": 22.114901065826416,
+      "kind": "markers",
+      "message": "visible markers [4] -> [0, 4]",
+      "severity": "info",
+      "frame": 456
+    },
+    {
+      "t": 22.21485686302185,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 458
+    },
+    {
+      "t": 22.21485686302185,
+      "kind": "translation",
+      "message": "sudden cube translation 22.7 mm in 100 ms",
+      "severity": "warn",
+      "frame": 458
+    },
+    {
+      "t": 22.32524538040161,
+      "kind": "markers",
+      "message": "visible markers [0, 4] -> [4]",
+      "severity": "info",
+      "frame": 460
+    },
+    {
+      "t": 23.38240957260132,
+      "kind": "markers",
+      "message": "visible markers [4] -> []",
+      "severity": "info",
+      "frame": 484
+    },
+    {
+      "t": 23.38240957260132,
+      "kind": "tracking",
+      "message": "tracking LOST (no reliable marker)",
+      "severity": "warn",
+      "frame": 484
+    },
+    {
+      "t": 23.663161516189575,
+      "kind": "markers",
+      "message": "visible markers [] -> [4]",
+      "severity": "info",
+      "frame": 489
+    },
+    {
+      "t": 23.663161516189575,
+      "kind": "tracking",
+      "message": "tracking recovered (TRACKING)",
+      "severity": "info",
+      "frame": 489
+    },
+    {
+      "t": 23.765307426452637,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.4 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 491
+    },
+    {
+      "t": 23.890129566192627,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 494
+    },
+    {
+      "t": 24.21673011779785,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -18.3 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 501
+    },
+    {
+      "t": 24.21673011779785,
+      "kind": "translation",
+      "message": "sudden cube translation 13.4 mm in 18 ms",
+      "severity": "warn",
+      "frame": 501
+    },
+    {
+      "t": 24.21673011779785,
+      "kind": "rotation",
+      "message": "large orientation change 9 deg in 18 ms",
+      "severity": "warn",
+      "frame": 501
+    },
+    {
+      "t": 24.31676197052002,
+      "kind": "markers",
+      "message": "visible markers [4] -> [0, 4]",
+      "severity": "info",
+      "frame": 503
+    },
+    {
+      "t": 24.350014209747314,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 504
+    },
+    {
+      "t": 24.553195476531982,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -16.7 mm (limit 11 mm)",
+      "severity": "info",
+      "frame": 508
+    },
+    {
+      "t": 24.553195476531982,
+      "kind": "translation",
+      "message": "sudden cube translation 19.0 mm in 103 ms",
+      "severity": "warn",
+      "frame": 508
+    },
+    {
+      "t": 26.086029767990112,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 540
+    },
+    {
+      "t": 26.31798219680786,
+      "kind": "markers",
+      "message": "visible markers [0, 4] -> [3, 4]",
+      "severity": "info",
+      "frame": 545
+    },
+    {
+      "t": 26.53924059867859,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.4 mm (limit 12 mm)",
+      "severity": "info",
+      "frame": 549
+    },
+    {
+      "t": 26.53924059867859,
+      "kind": "translation",
+      "message": "sudden cube translation 15.8 mm in 88 ms",
+      "severity": "warn",
+      "frame": 549
+    },
+    {
+      "t": 26.639552354812622,
+      "kind": "markers",
+      "message": "visible markers [3, 4] -> [4]",
+      "severity": "info",
+      "frame": 551
+    },
+    {
+      "t": 26.639552354812622,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 551
+    },
+    {
+      "t": 26.741370677947998,
+      "kind": "layout",
+      "message": "marker 3 fits well alone but contradicts the other visible face(s) under the loaded layout - the layout file does not match this cube",
+      "severity": "alert",
+      "frame": 553
+    },
+    {
+      "t": 26.75829029083252,
+      "kind": "layout",
+      "message": "marker 4 fits well alone but contradicts the other visible face(s) under the loaded layout - the layout file does not match this cube",
+      "severity": "alert",
+      "frame": 554
+    },
+    {
+      "t": 26.75829029083252,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -31.8 mm (limit 13 mm)",
+      "severity": "info",
+      "frame": 554
+    },
+    {
+      "t": 26.75829029083252,
+      "kind": "translation",
+      "message": "sudden cube translation 27.4 mm in 17 ms",
+      "severity": "warn",
+      "frame": 554
+    },
+    {
+      "t": 26.845851182937622,
+      "kind": "markers",
+      "message": "visible markers [4] -> [3, 4]",
+      "severity": "info",
+      "frame": 555
+    },
+    {
+      "t": 26.845851182937622,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 555
+    },
+    {
+      "t": 26.845851182937622,
+      "kind": "translation",
+      "message": "sudden cube translation 27.0 mm in 88 ms",
+      "severity": "warn",
+      "frame": 555
+    },
+    {
+      "t": 26.946834087371826,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -13.3 mm (limit 12 mm)",
+      "severity": "info",
+      "frame": 557
+    },
+    {
+      "t": 26.96568989753723,
+      "kind": "markers",
+      "message": "visible markers [3, 4] -> [0, 3, 4]",
+      "severity": "info",
+      "frame": 558
+    },
+    {
+      "t": 26.96568989753723,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 558
+    },
+    {
+      "t": 27.185428380966187,
+      "kind": "markers",
+      "message": "visible markers [0, 3, 4] -> [0, 4]",
+      "severity": "info",
+      "frame": 562
+    },
+    {
+      "t": 27.418898344039917,
+      "kind": "markers",
+      "message": "visible markers [0, 4] -> [0, 3, 4]",
+      "severity": "info",
+      "frame": 567
+    },
+    {
+      "t": 27.834470510482788,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.9 mm (limit 12 mm)",
+      "severity": "info",
+      "frame": 575
+    },
+    {
+      "t": 27.917608737945557,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 576
+    },
+    {
+      "t": 28.155741453170776,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.7 mm (limit 12 mm)",
+      "severity": "info",
+      "frame": 581
+    },
+    {
+      "t": 28.238980531692505,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 582
+    },
+    {
+      "t": 28.257713079452515,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -12.9 mm (limit 12 mm)",
+      "severity": "info",
+      "frame": 583
+    },
+    {
+      "t": 28.344289779663086,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 584
+    },
+    {
+      "t": 28.691779136657715,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -11.9 mm (limit 12 mm)",
+      "severity": "info",
+      "frame": 591
+    },
+    {
+      "t": 28.77733612060547,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 592
+    },
+    {
+      "t": 28.98114514350891,
+      "kind": "markers",
+      "message": "visible markers [0, 3, 4] -> [0, 4]",
+      "severity": "info",
+      "frame": 596
+    },
+    {
+      "t": 29.098137855529785,
+      "kind": "depth",
+      "message": "RGB-D depth not fused: depth rejected: range differs from PnP by -16.3 mm (limit 12 mm)",
+      "severity": "info",
+      "frame": 599
+    },
+    {
+      "t": 29.098137855529785,
+      "kind": "translation",
+      "message": "sudden cube translation 10.6 mm in 16 ms",
+      "severity": "warn",
+      "frame": 599
+    },
+    {
+      "t": 29.29387331008911,
+      "kind": "depth",
+      "message": "RGB-D fusion resumed",
+      "severity": "info",
+      "frame": 602
+    },
+    {
+      "t": 29.29387331008911,
+      "kind": "translation",
+      "message": "sudden cube translation 16.3 mm in 89 ms",
+      "severity": "warn",
+      "frame": 602
+    },
+    {
+      "t": 29.410972595214844,
+      "kind": "markers",
+      "message": "visible markers [0, 4] -> [0, 3, 4]",
+      "severity": "info",
+      "frame": 604
+    }
+  ]
+}

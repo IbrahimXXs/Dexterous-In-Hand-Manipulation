@@ -1,0 +1,25 @@
+{
+ "frames": 1655,
+ "fps": 25.4,
+ "policy_window_frames": 176,
+ "status_fraction_in_run": {
+  "MEASURED": 0.96,
+  "RESOLVED_1FACE": 0.0,
+  "ESTIMATED": 0.04,
+  "ESTIMATED_UNCERTAIN": 0.0,
+  "NOT_VISIBLE": 0.0
+ },
+ "resolved_1face_frames": 0,
+ "quarter_turns_run": 1.34,
+ "gaps_in_run": 1,
+ "gaps_uncertain": 0,
+ "uncertain_at_s": [],
+ "axis_camera": [
+  0.032,
+  -0.5488,
+  -0.8353
+ ],
+ "axis_note": "session axis and sign (vision_trials.py)",
+ "roi": "400,0,1280,720",
+ "max_range_m": 0.7
+}
