@@ -2,6 +2,10 @@
 
 A right LEAP Hand spins a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors, no cube pose in the policy. The project started from the course's continuous-yaw package (`model_400`). It then fixed the training environment, ran eleven simulation studies with more than 20 from-scratch PPO runs (five of them pre-registered), and took the resulting policies to the physical hand in five supervised sessions, with every attempt logged, plus an exploratory current-limit session on 30 Nov. The full write-up is the [project report](docs/report/REPORT.md).
 
+<img alt="The real LEAP hand rotating the cube for a full 60-second trial with C5 seed 1 (20 Nov), filmed with an iPhone 17 Pro and tracked by the asMagic app: the overlay shows the tracked cube, its rotation, quarter turns, speed and time in hand, at 6x speed" src="docs/figures/readme/asmagic_c5_seed1_20nov.gif" width="720">
+
+*The real hand with C5 seed 1 (20 Nov): a full 60-s trial at 6× speed. Filmed with an iPhone 17 Pro and tracked by **asMagic**, the professor's app, which detects the cube in the video and reports its rotation, quarter turns, speed and time in hand. All 59 session videos are in [asMagic/](asMagic/README.md).*
+
 **Headline.** The best policy, **C5**, made **3.48 full revolutions per 60-s trial on the real hand, against 0.50 for the course baseline `model_400`** (20 Nov, operator counts). In simulation it beats the proprioceptive PPO baseline by **+0.59 turns per 30 s [95% CI +0.35, +0.83], p = 0.0025, over three training seeds each**. The work also shows *why* the rest of the gap to simulation exists: it measures each sim-to-real mismatch and traces the hand's safety stops to a single finger.
 
 **Latest (30 Nov, exploratory).** **C5s3-F**, C5 seed 3 fine-tuned with a motor model fitted to the hand's real finger speed, **held the cube for the full 60 s in 4 of 5 attempts** with the motor current limit lowered to 0.6× (210 mA). C5s3 and `model_400` held it in 0 of 5 each under the same conditions ([details](#latest-c5s3-f-with-the-current-limit-at-06-30-nov-exploratory)). To run the same comparison yourself, see [Run the comparison on the real hand](#run-the-comparison-on-the-real-hand).
@@ -154,6 +158,17 @@ echo 1 | sudo tee /sys/bus/usb-serial/devices/ttyUSB0/latency_timer  # 1 ms USB 
 
 ---
 
+## Video tracking with asMagic (iPhone 17 Pro)
+
+Besides the kit's logs and the RealSense camera, every session from 17 to 25 Nov was filmed with an **iPhone 17 Pro** and processed in **asMagic**, the professor's app.
+- **What it does:** from the video feed, it detects the cube and estimates its pose in each frame. It reports rotation about the palm normal, quarter and full turns, rotation speed, the face on top, and whether the cube is still in the hand. It also labels each clip with the policy announced on the audio track.
+- **What's in the repo:** all 59 annotated videos, compressed, in [`asMagic/<session>/<policy>/`](asMagic/README.md) (Experience 17 Nov, System 18 Nov, Grounding 20 Nov, Learning 24 Nov, Decision 25 Nov).
+- **Labels checked against the run logs:** each video's recording time matched a run-log start within 13 s; the one exception is the hand-test clip, which has no run. Three labels were corrected (IMG_5645 is R1, not C5 seed 1; the "seed 5" clip is C5 seed 3; IMG_5572 is the `model_400` check run), and ten unlabelled clips were identified.
+- **Known limitation:** in one clip (IMG_5671), asMagic locked onto another object at the image edge and reported a drop that the run log and the operator did not see. Its counts are read together with the trial files.
+- **Damaged sources:** seven 20 Nov videos were damaged in their source files, and only their readable frames are kept.
+
+---
+
 ## How C5 was found (simulation)
 
 <picture>
@@ -271,6 +286,7 @@ training_source/project/
       hardware_current_scaling/    real hand 30 Nov: C5s3, C5s3-F, model_400 at 0.8/0.7/0.6x current (EXPLORATORY; C5s3-F 4/5 at 0.6x)
   real_world/placement/            camera GO placement check target (advisory, not validated)
   real_world/cube_vision/          ArUco + RealSense cube tracker, gap filling, dashboard
+asMagic/                           iPhone 17 Pro session videos tracked by asMagic (the professor's app), by session and policy
 LEAP_Hand_RL_Deploy_Kit/           guarded hardware runtime, trial scheduler, monitors, logs, audit
   demo_current06.sh                the real-hand comparison at 0.6x current (C5s3, C5s3-F, model_400; optional GO check)
 checkpoint/  policy/  simulation/  course model_400 package (viewer, policy, replay)
