@@ -83,7 +83,7 @@ Simulation numbers are on held-out evaluation seeds that were used once. From th
 - whether the lower limit itself improved C5s3-F: there is no retained 350 mA C5s3-F run, and 210 vs 280 mA is 4/5 against 2/5 (p = 0.52);
 - anything stronger than exploratory evidence: only 4–5 attempts per cell, the limit values were chosen during the session, and a limit change is outside the supervisor approval reported for this study.
 
-Full report, with every number traced to a file: [hardware_current_scaling/README.md](training_source/project/experiments/fast_fingers_2/hardware_current_scaling/README.md).
+Full report, with every number traced to a file: [hardware_current_scaling/README.md](training_source/project/experiments/fast_fingers_2/hardware_current_scaling/README.md). **Videos of all 30 attempts** (camera dashboard + raw recording): [VIDEOS.md](training_source/project/experiments/fast_fingers_2/hardware_current_scaling/VIDEOS.md), files on the [real-hand-2026-11-30 release](https://github.com/IbrahimXXs/Dexterous-In-Hand-Manipulation/releases/tag/real-hand-2026-11-30).
 
 ## Run the comparison on the real hand
 

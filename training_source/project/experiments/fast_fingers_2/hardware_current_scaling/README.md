@@ -111,7 +111,7 @@ This was an exploratory, operator-driven test, not the pre-registered protocol. 
   - `results/` (`per_run.csv`, `summary.md`, `summary.json`);
   - `figures/`;
   - `data/` (camera index and per-run camera summaries).
-- **Videos** (raw `recording/rgb.mp4` and `dashboard_estimated.mp4`) are in `outputs/cube_vision/trial_20261130_*`. They are not in git (9.4 GB); copy them to a USB stick.
+- **Videos:** every attempt's dashboard video and raw camera recording, compressed (62 files, 164 MB), are on the GitHub Release [real-hand-2026-11-30](https://github.com/IbrahimXXs/Dexterous-In-Hand-Manipulation/releases/tag/real-hand-2026-11-30). **[VIDEOS.md](VIDEOS.md)** lists each attempt with its result and direct links. The originals, with depth frames, are in `outputs/cube_vision/trial_20261130_*` on the session PC (not in git).
 
 ## Running it again (for a demonstration)
 `LEAP_Hand_RL_Deploy_Kit/demo_current06.sh` runs C5s3, C5s3-F and M400 at 210 mA, with the camera on and the GO check optional:
