@@ -281,11 +281,20 @@ EOF
     NAME="${POS[0]:-next}"
     if [[ "$NAME" == "next" ]]; then NAME="$("$PY" "$KIT/kit/trials.py" next --blocks "$TRIAL_BLOCKS")"; fi
     if [[ "$NAME" == "DONE" ]]; then echo "[leap] all scheduled trials are done. Run: ./leap.sh compare"; exit 0; fi
-    [[ "$NAME" =~ ^(A3|C5|R1|P0|M400|C5s2|C5s3)$ ]] || die "unknown trial policy '$NAME' (A3, C5, R1, P0, M400, C5s2, C5s3)"
+    [[ "$NAME" =~ ^(A3|C5|R1|P0|M400|C5s2|C5s3|C5s3F)$ ]] || die "unknown trial policy '$NAME' (A3, C5, R1, P0, M400, C5s2, C5s3, C5s3F)"
     echo; echo "[leap] ===== TRIAL: $NAME ($((TRIAL_STEPS / 20)) s) ====="
     echo "[leap] place the cube the same way every time; count the turns you see"
     CSVF="${LEAP_TRIALS_CSV:-$KIT/logs/trials.csv}"
     VIS_PID=""
+    PLACEMENT_ARGS=()   # stays empty (expands to nothing) unless LEAP_PLACEMENT_GATE=1
+    if [[ "${LEAP_PLACEMENT_GATE:-0}" == "1" ]]; then
+      # advisory placement check (docs/placement_check.md): shown by the trial's own camera process
+      [[ "${LEAP_USE_VISION:-0}" == "1" ]] || die "LEAP_PLACEMENT_GATE=1 needs LEAP_USE_VISION=1 (the check uses the trial camera)"
+      [[ "$LEAP_VISION_ARGS" == *"--camera"* ]] || die "LEAP_VISION_ARGS has no --camera (it was overridden?): leave it unset and give the target with LEAP_PLACEMENT_TARGET"
+      [[ -f "${LEAP_PLACEMENT_TARGET:-}" ]] || die "LEAP_PLACEMENT_GATE=1 needs LEAP_PLACEMENT_TARGET=<placement_target.json>"
+      PLACEMENT_ARGS=(--placement-target "$(realpath "$LEAP_PLACEMENT_TARGET")")
+      PCSV="$KIT/logs/placement_$(date +%Y%m%d).csv"
+    fi
     if [[ "${LEAP_USE_VISION:-0}" == "1" ]]; then
       # camera panel + recording for THIS trial only (started now, stopped when the run ends)
       NTR=$(( $( { tail -n +2 "$CSVF" 2>/dev/null || true; } | grep -c . || true ) + 1 ))
@@ -298,7 +307,7 @@ EOF
 signal.signal(signal.SIGINT, signal.default_int_handler)  # background jobs start with SIGINT ignored
 sys.argv = ["scripts/cube_vision.py"] + sys.argv[1:]
 runpy.run_path("scripts/cube_vision.py", run_name="__main__")' \
-        live $LEAP_VISION_ARGS --udp "$LEAP_VISION_UDP" --forward-udp "$LEAP_LIVE_UDP" --record --out "$VOUT" ) \
+        live $LEAP_VISION_ARGS "${PLACEMENT_ARGS[@]}" --udp "$LEAP_VISION_UDP" --forward-udp "$LEAP_LIVE_UDP" --record --out "$VOUT" ) \
         > "/tmp/leap_vision_$$.log" 2>&1 &
       VIS_PID=$!
       for _ in $(seq 1 60); do
@@ -313,6 +322,15 @@ runpy.run_path("scripts/cube_vision.py", run_name="__main__")' \
       fi
       sleep 1
       export LEAP_USE_VISION=1
+      if [[ "${LEAP_PLACEMENT_GATE:-0}" == "1" ]]; then
+        echo "[leap] Place the cube; press Enter on GO (type o + Enter to override)"
+        if ! ( cd "$KIT/.." && "$VPYX" scripts/placement_gate.py wait --live "$VOUT/placement_live.json" --csv "$PCSV" \
+            --ntr "$NTR" --policy "$NAME" --trial-dir "$VOUT" ); then
+          kill -INT "$VIS_PID" 2>/dev/null || true
+          for _ in $(seq 1 40); do kill -0 "$VIS_PID" 2>/dev/null || break; sleep 0.5; done
+          die "placement gate: attempt not started (camera recording kept: $VOUT)"
+        fi
+      fi
     fi
     MARK="$(mktemp)"
     RUN_STEPS="$TRIAL_STEPS" "$KIT/leap.sh" live run "$KIT/policies/$NAME" -- "${EXTRA[@]}" || true
@@ -324,6 +342,10 @@ runpy.run_path("scripts/cube_vision.py", run_name="__main__")' \
       for _ in $(seq 1 40); do kill -0 "$VIS_PID" 2>/dev/null || break; sleep 0.5; done
       kill "$VIS_PID" 2>/dev/null || true
       echo "[leap] camera stopped; recording in $VOUT"
+      if [[ "${LEAP_PLACEMENT_GATE:-0}" == "1" ]]; then
+        ( cd "$KIT/.." && "$VPYX" scripts/placement_gate.py start --json "$VOUT/placement.json" --csv "$PCSV" \
+            --ntr "$NTR" --policy "$NAME" --trial-dir "$VOUT" ) || echo "[leap] (placement at policy start not logged)"
+      fi
     fi
     if [[ -z "$LOG" ]]; then
       [[ -n "$VIS_PID" ]] && echo "[leap] (camera recording kept: $VOUT)"

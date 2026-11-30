@@ -1,0 +1,8 @@
+start_s,end_s,status,chosen_deg,shortest_deg,predicted_deg,sigma_deg,p_wrong
+0.58,0.71,resolved,-0.3,-0.3,1.4,2.4,0
+1.49,1.91,resolved,5.7,5.7,5.8,7.9,1.1e-114
+4.04,4.17,resolved,10.3,10.3,3.2,0.9,0
+5.24,5.43,resolved,-5.3,-5.3,2.0,1.9,0
+7.00,7.24,resolved,12.1,12.1,10.1,2.6,0
+7.88,8.01,resolved,11.9,11.9,4.7,1.5,0
+14.85,15.18,resolved,-9.0,-9.0,5.5,3.4,0

@@ -39,6 +39,16 @@ def _axis(args):
   return None if not getattr(args, "camera_yaw_axis", None) else tuple(float(v) for v in args.camera_yaw_axis)
 
 
+def _placement_monitor(args, model, intr, out, tracker=None):
+  """--placement-target FILE: the advisory GO panel (cube_vision/placement.py); None without it."""
+  path = getattr(args, "placement_target", None)
+  if not path:
+    return None
+  from .placement import PlacementMonitor, PlacementTarget
+
+  return PlacementMonitor(PlacementTarget.load(Path(path)), model, intr, out, tracker=tracker)
+
+
 def _guards(args) -> dict:
   roi = getattr(args, "roi", None)
   return {"roi_xyxy": None if not roi else tuple(int(v) for v in str(roi).split(",")),
@@ -141,10 +151,15 @@ def run_replay(args) -> int:
                   ("telemetry: " + Path(args.log).name + f" ({a['runlog'].monitor_source})") if a["runlog"] else "telemetry: none",
                   a["sync"], n_frames=len(states), stop_reason=a["runlog"].stop_reason if a["runlog"] else None)
   out = Path(args.out) if args.out else None
+  placement = _placement_monitor(args, a["model"], a["intr"], None, tracker=a["pipe"].tracker)
 
   def compose(i):
     f = src.read_at(i)
     info.index = i
+    if placement is not None and f is not None:  # sequential use (dashboard video); scrubbing restarts the GO clock
+      placement.update(f, states[i])
+      return dash.compose(states[i], placement.annotate_camera(f.bgr), f.depth_m, idx.history(i), a["buf"],
+                          a["pipe"].events.events, info, a["extr"].calibrated, side_panel=placement.panel())
     return dash.compose(states[i], f.bgr if f else None, f.depth_m if f else None, idx.history(i), a["buf"],
                         a["pipe"].events.events, info, a["extr"].calibrated)
 
@@ -252,6 +267,7 @@ def run_live(args) -> int:
   csvw = CsvWriter(out / "poses.csv")
   rec = Recorder(out / "recording", args.fps or 30.0, src.size, intr.depth_scale_m_per_unit if src.has_depth else None) \
     if args.record else None
+  placement = _placement_monitor(args, model, intr, out, tracker=pipe.tracker)
   dash = None if args.headless else Dashboard(model, intr, with_twin=not args.no_twin)
   info = ViewInfo("LIVE", src.label, src.has_depth, ("telemetry: " + udp.label) if udp else "telemetry: none (camera only)",
                   "sync: host receive time (camera and UDP on this host)")
@@ -267,11 +283,15 @@ def run_live(args) -> int:
       if udp is not None:
         for s in udp.poll():
           buf.add(s)
+          if placement is not None:
+            placement.on_telemetry(s)
       f = src.read()
       if f is None:
         print("[cube-vision] camera returned no frame; stopping")
         break
       st = pipe.process(f)
+      if placement is not None:
+        placement.update(f, st)  # advisory; reads the frame only
       if udp is not None:
         alive = udp.last_rx_host is not None and time.time() - udp.last_rx_host < pipe.events.cfg.telemetry_timeout_s
         pipe.events.telemetry(st.t_exp, alive, "(no UDP packet; reason unknown live - see the run log / terminal)")
@@ -284,7 +304,11 @@ def run_live(args) -> int:
       if dash is not None and now - t_drawn >= draw_every:  # drawing the panel costs ~35 ms: throttled so tracking+recording keep the camera rate
         t_drawn = now
         hist = list(pipe.hist)
-        img = dash.compose(st, f.bgr, f.depth_m, hist, buf, pipe.events.events, info, extr.calibrated)
+        if placement is not None:
+          img = dash.compose(st, placement.annotate_camera(f.bgr), f.depth_m, hist, buf, pipe.events.events, info,
+                             extr.calibrated, side_panel=placement.panel())
+        else:
+          img = dash.compose(st, f.bgr, f.depth_m, hist, buf, pipe.events.events, info, extr.calibrated)
         cv2.imshow(WINDOW, img)
         k = cv2.waitKey(1)
         if k in (ord("q"), 27) or cv2.getWindowProperty(WINDOW, cv2.WND_PROP_VISIBLE) < 1:

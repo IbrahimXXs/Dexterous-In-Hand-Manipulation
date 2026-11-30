@@ -30,6 +30,10 @@ Plans (environment variable LEAP_TRIAL_PLAN; use a separate LEAP_TRIALS_CSV per 
   final3   DRAFT (docs/hardware_protocol_final_DRAFT.md, not approved): M400 vs A3 vs C5s3, balanced Williams
            Latin square of six 3-attempt sequences; TRIAL_BLOCKS=12 -> 36 attempts, 12 per arm.
            Q7: M400 vs C5s3, Q8: A3 vs C5s3.
+  ff2      fast_fingers_2 (docs/hardware_protocol_fast_fingers_DRAFT.md, EXPLORATORY): C5s3 vs C5s3F, blocks
+           C5s3 C5s3F C5s3F C5s3 (ABBA); TRIAL_BLOCKS=5 -> 20 attempts, 10 per arm.  Q9: C5s3 vs C5s3F.
+  ff3      30 Nov (experiments/fast_fingers_2/hardware_current_scaling): C5s3 vs C5s3F vs M400, the final3 Williams
+           square relabelled (first five sequences); TRIAL_BLOCKS=5 -> 15 attempts, 5 per arm.  Q9 + Q10.
 """
 
 from __future__ import annotations
@@ -48,7 +52,7 @@ import numpy as np
 KIT = Path(__file__).resolve().parents[1]
 CSV = Path(os.environ.get("LEAP_TRIALS_CSV", KIT / "logs" / "trials.csv"))  # override for tests
 POLICIES = ("A3", "C5", "R1", "P0")
-EXTRA_POLICIES = ("M400", "C5s2", "C5s3")  # outside the 20 Nov schedule: model_400 reference; C5 seeds 2 and 3
+EXTRA_POLICIES = ("M400", "C5s2", "C5s3", "C5s3F")  # outside the 20 Nov schedule: model_400 reference; C5 seeds 2 and 3
 # balanced (Williams) Latin square for 4 conditions
 SQUARE = (("A3", "C5", "R1", "P0"), ("C5", "P0", "A3", "R1"), ("R1", "A3", "P0", "C5"), ("P0", "R1", "C5", "A3"))
 QUESTIONS = (
@@ -65,6 +69,9 @@ QUESTIONS_FINAL = (
     ("Q7", "M400", "C5s3", "does C5s3 beat the course baseline?", "both"),
     ("Q8", "A3", "C5s3", "does C5s3 beat the PPO baseline?", "both"),
 )
+QUESTIONS_FF2 = (
+    ("Q9", "C5s3", "C5s3F", "does C5s3-F (fast-finger fine-tune) beat C5s3?", "both"),
+)
 # balanced (Williams) Latin square for 3 conditions: every arm equally often in each position and after each other arm
 SQUARE_FINAL3 = (("M400", "A3", "C5s3"), ("A3", "C5s3", "M400"), ("C5s3", "M400", "A3"),
                  ("M400", "C5s3", "A3"), ("A3", "M400", "C5s3"), ("C5s3", "A3", "M400"))
@@ -72,6 +79,10 @@ PLANS = {
     "nov20": (POLICIES, SQUARE, QUESTIONS),
     "c5seeds": (("C5", "C5s3"), (("C5s3", "C5", "C5", "C5s3"),), QUESTIONS_C5),
     "final3": (("M400", "A3", "C5s3"), SQUARE_FINAL3, QUESTIONS_FINAL),
+    "ff2": (("C5s3", "C5s3F"), (("C5s3", "C5s3F", "C5s3F", "C5s3"),), QUESTIONS_FF2),
+    "ff3": (("C5s3", "C5s3F", "M400"),
+            tuple(tuple({"M400": "C5s3", "A3": "C5s3F", "C5s3": "M400"}[p] for p in b) for b in SQUARE_FINAL3),
+            QUESTIONS_FF2 + (("Q10", "M400", "C5s3F", "does C5s3-F beat the course baseline?", "both"),)),
 }
 PLAN = os.environ.get("LEAP_TRIAL_PLAN", "nov20")
 if PLAN not in PLANS:
@@ -81,7 +92,8 @@ PLAN_POLICIES, PLAN_BLOCKS, PLAN_QUESTIONS = PLANS[PLAN]
 # Sim "failure" includes the tilt/drift termination rule, not only real drops.
 SIM_REF = {"A3": (1.329, 0.240), "R1": (1.158, 0.190), "P0": (1.273, 0.115), "C5": (1.869, 0.199),
            "M400": (float("nan"), float("nan")),
-           "C5s2": (1.826, 0.154), "C5s3": (1.685, 0.200)}  # grasp_rotation_v2/results/c5_seeds.md  # model_400 was trained with wider limits; no comparable sim number
+           "C5s2": (1.826, 0.154), "C5s3": (1.685, 0.200),
+           "C5s3F": (float("nan"), float("nan"))}  # grasp_rotation_v2/results/c5_seeds.md  # model_400 was trained with wider limits; no comparable sim number
 FIELDS = ("trial", "time", "policy", "policy_dir", "checkpoint_sha256", "log", "run_s", "completed", "stop_reason",
           "observed_turns", "dropped", "drop_time_s", "intervened", "notes",
           "est_turns", "max_current_ma", "max_temp_c", "jitter_frac_gt_60ms")

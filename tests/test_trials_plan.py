@@ -38,6 +38,22 @@ def test_earlier_plans_unchanged(tmp_path: Path):
   assert len(schedule("c5seeds", 5, tmp_path)) == 20
 
 
+def test_ff2_is_abba_20_attempts_10_per_arm(tmp_path: Path):
+  s = schedule("ff2", 5, tmp_path)
+  assert len(s) == 20
+  assert collections.Counter(s) == {"C5s3": 10, "C5s3F": 10}
+  assert s[0] == "C5s3"
+  for i in range(0, 20, 4):
+    assert s[i:i + 4] == ["C5s3", "C5s3F", "C5s3F", "C5s3"]
+
+
+def test_ff3_is_15_attempts_5_per_arm(tmp_path: Path):
+  s = schedule("ff3", 5, tmp_path)
+  assert len(s) == 15 and collections.Counter(s) == {"C5s3": 5, "C5s3F": 5, "M400": 5}
+  assert s[:3] == ["C5s3", "C5s3F", "M400"]
+  assert all(len(set(s[i:i + 3])) == 3 for i in range(0, 15, 3))  # every block has all three arms
+
+
 def test_unknown_plan_refused(tmp_path: Path):
   env = {**os.environ, "LEAP_TRIAL_PLAN": "nope", "LEAP_TRIALS_CSV": str(tmp_path / "x.csv")}
   r = subprocess.run([sys.executable, str(TRIALS), "plan"], env=env, capture_output=True, text=True)

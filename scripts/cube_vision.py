@@ -40,6 +40,7 @@ def _common(p):
   p.add_argument("--roi", help="x0,y0,x1,y1: detect markers only inside this image rectangle (pixels), e.g. the hand "
                  "region, so another cube in view is never tracked")
   p.add_argument("--max-range-m", type=float, help="drop poses whose camera Z is <= 0.05 m or above this (not the cube in the hand)")
+  p.add_argument("--placement-target", help="placement_target.json: show the advisory GO panel (placement check)")
 
 
 def _replay_args(p):
@@ -138,6 +139,54 @@ def main() -> int:
   p.add_argument("--out-dir", required=True)
   p.add_argument("--no-candidate", action="store_true")
 
+  def _cam(p):
+    _common(p)
+    p.add_argument("--camera", default="realsense")
+    p.add_argument("--realsense-serial")
+    p.add_argument("--width", type=int, default=1280)
+    p.add_argument("--height", type=int, default=720)
+    p.add_argument("--fps", type=float, default=30)
+    p.add_argument("--headless", action="store_true")
+
+  p = sub.add_parser("placement-find", help="list all ArUco markers in view (identify the reference marker); camera only")
+  _cam(p)
+  p.add_argument("--frames", type=int, default=30)
+  p.add_argument("--snapshot", help="also save the last frame here")
+
+  p = sub.add_parser("placement-teach", help="cube placed on the target (hand unpowered): average N frames -> target JSON")
+  _cam(p)
+  p.add_argument("--marker-dict", required=True, help="reference marker dictionary, e.g. DICT_6X6_50 (see placement-find)")
+  p.add_argument("--marker-id", type=int, required=True)
+  p.add_argument("--marker-side-m", type=float, required=True, help="printed black-square side, measured (calipers)")
+  p.add_argument("--face-up", default="M", help="cube face that must be up (docs/figures/cube_placement.png: M)")
+  p.add_argument("--yaw-period-deg", type=float, default=90.0, choices=(90.0, 360.0),
+                 help="90: any side face forward reads GO; 360: only the taught orientation (same faces seen by the camera)")
+  p.add_argument("--frames", type=int, default=60)
+  p.add_argument("--exclude-faces", help="comma-separated face letters left out of the placement pose (offset known to disagree)")
+  p.add_argument("--exclude-reason")
+  p.add_argument("--max-seconds", type=float, default=60)
+  p.add_argument("--multi-face-only", action="store_true", help="use only frames with >= 2 cube faces")
+  p.add_argument("--max-sd-mm", type=float, default=1.5, help="refuse if the averaged frames spread more than this")
+  p.add_argument("--max-rot-dev-deg", type=float, default=3.0)
+  p.add_argument("--note", required=True, help="how the target was taught (who placed, hand state, reference)")
+  p.add_argument("--out", default=str(REPO / "training_source/project/real_world/placement/placement_target.json"))
+
+  p = sub.add_parser("placement-measure", help="hold / re-placement test: errors over S seconds (camera only)")
+  _cam(p)
+  p.add_argument("--seconds", type=float, default=10.0)
+  p.add_argument("--label", default="measure")
+  p.add_argument("--apply-noise-rule", action="store_true",
+                 help="if the in-plane SD > 1.3 mm, set the GO position tolerance to 3 x SD in the target file")
+  p.add_argument("--log", default=str(REPO / "training_source/project/real_world/placement/validation_log.jsonl"))
+
+  p = sub.add_parser("placement-validate", help="guided step-2 validation (noise, 5 re-placements, 3 offsets); camera only")
+  _cam(p)
+  p.add_argument("--noise-s", type=float, default=10.0)
+  p.add_argument("--settle-s", type=float, default=1.5, help="record this long once the cube is still")
+  p.add_argument("--step-timeout-s", type=float, default=120.0)
+  p.add_argument("--skip-noise", action="store_true")
+  p.add_argument("--log", default=str(REPO / "training_source/project/real_world/placement/validation_log.jsonl"))
+
   p = sub.add_parser("synth")
   p.add_argument("--out", required=True)
   p.add_argument("--seconds", type=float, default=12.0)
@@ -152,6 +201,13 @@ def main() -> int:
       if not a.out:
         ap.error("track needs --out")
     return app.run_replay(a)
+  if a.cmd.startswith("placement-"):
+    from real_world.cube_vision import placement_app
+
+    if a.cmd in ("placement-measure", "placement-validate") and not a.placement_target:
+      ap.error(f"{a.cmd} needs --placement-target")
+    return {"placement-find": placement_app.run_find, "placement-teach": placement_app.run_teach,
+            "placement-measure": placement_app.run_measure, "placement-validate": placement_app.run_validate}[a.cmd](a)
   if a.cmd == "live":
     from real_world.cube_vision import app
 

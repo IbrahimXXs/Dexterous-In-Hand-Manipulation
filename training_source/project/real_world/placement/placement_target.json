@@ -1,0 +1,91 @@
+{
+ "format": "leap_cube_placement_target_v1",
+ "marker_dictionary": "DICT_APRILTAG_36h11",
+ "marker_id": 20,
+ "marker_side_m": 0.05,
+ "R_marker_cube": [
+  [
+   0.1694390141245721,
+   0.9851202713256604,
+   -0.028783181126316528
+  ],
+  [
+   -0.27318271357386176,
+   0.07500793877646764,
+   0.9590333748754138
+  ],
+  [
+   0.9469221855553462,
+   -0.15463460202607648,
+   0.28182710011516404
+  ]
+ ],
+ "p_marker_cube_m": [
+  -0.010958305955258187,
+  -0.005893282682580322,
+  0.12614302498235133
+ ],
+ "face_up": "M",
+ "camera_serial": "realsense:RealSense D435:137322071897",
+ "taught_at": "2026-11-27T09:57:01+04:00",
+ "note": "Re-taught 27 Nov ~10:00 from multi-face (>= 2 faces, depth-fused) frames only, cube as placed by the operator by eye per docs/figures/cube_placement.png (M up), hand unpowered/at rest. The first teach (superseded/0950_*) mixed one-face (M only) frames, whose pose differs by ~2-3 mm from multi-face poses. Reference AprilTag 36h11 id 20 on the backplate; side 50.0 mm as stated by the operator (not caliper-confirmed; depth implies ~51 mm; a constant scale error cancels). Yaw modulo 90 deg (operator: face colours do not matter).",
+ "rule": {
+  "pos_mm": 4.0,
+  "yaw_deg": 10.0,
+  "dz_mm": 5.0,
+  "tilt_deg": 10.0,
+  "hold_s": 0.5,
+  "yaw_period_deg": 90.0,
+  "note": "defaults (placement check spec, 27 Nov); yaw period 90 deg"
+ },
+ "T_cam_marker_at_teach": {
+  "R": [
+   [
+    0.8111381549501958,
+    -0.16526549677828867,
+    -0.5610189026749611
+   ],
+   [
+    0.3086169144667541,
+    -0.6938747814256216,
+    0.6506100120706462
+   ],
+   [
+    -0.4968002553230142,
+    -0.7008745274841793,
+    -0.511824582288518
+   ]
+  ],
+  "t_m": [
+   0.0875047460598085,
+   -0.06175756106374188,
+   0.5972918827951931
+  ]
+ },
+ "stats": {
+  "frames": 60,
+  "position_sd_mm_marker_axes": [
+   0.295,
+   0.67,
+   0.711
+  ],
+  "rotation_dev_deg_median": 0.257,
+  "rotation_dev_deg_max": 2.536,
+  "marker_range_source_share_fused": 0.0,
+  "cube_depth_source_share_fused": 1.0
+ },
+ "snapshot": "placement_target_snapshot.png",
+ "history": [
+  {
+   "time": "2026-11-27T09:57:56+04:00",
+   "change": null,
+   "from": 4.0,
+   "to": 4.0,
+   "reason": "guided validation noise step: in-plane SD 0.579 mm over 10 s (259 frames)"
+  }
+ ],
+ "exclude_faces": [
+  "A"
+ ],
+ "exclude_reason": "27 Nov static check: face A's marker gives a cube centre ~4 mm (lateral) off M and U, which agree within ~1 mm; A is left out of the placement pose only"
+}

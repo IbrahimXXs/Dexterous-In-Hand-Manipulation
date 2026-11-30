@@ -1,0 +1,2 @@
+start_s,end_s,status,chosen_deg,shortest_deg,predicted_deg,sigma_deg,p_wrong
+0.54,0.70,resolved,-4.5,-4.5,2.5,3.4,0

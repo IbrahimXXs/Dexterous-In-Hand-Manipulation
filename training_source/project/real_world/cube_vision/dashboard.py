@@ -230,7 +230,8 @@ class Dashboard:
         self.twin_error = f"3D twin unavailable: {exc}"
 
   def compose(self, st: FrameState | None, bgr: np.ndarray | None, depth_m, history: list[FrameState],
-              telemetry: TelemetryBuffer, events: list, info: ViewInfo, extr_ok: bool) -> np.ndarray:
+              telemetry: TelemetryBuffer, events: list, info: ViewInfo, extr_ok: bool,
+              side_panel: np.ndarray | None = None) -> np.ndarray:
     cv2 = _cv()
     can = np.full((H, W, 3), COL["bg"], np.uint8)
     self._header(can, st, info, extr_ok)
@@ -239,7 +240,8 @@ class Dashboard:
     can[ROW1_Y:ROW1_Y + ROW1_H, 0:480] = fit_into(cam, 480, ROW1_H)[0]
     can[ROW1_Y:ROW1_Y + ROW1_H, 480:960] = depth_view(depth_m, st, 480, ROW1_H, info.has_depth_stream)
     # twin
-    can[ROW1_Y:ROW1_Y + ROW1_H, 960:1440] = self._twin(st, extr_ok)
+    # the 3D-twin slot, or a caller's panel (e.g. the placement check)
+    can[ROW1_Y:ROW1_Y + ROW1_H, 960:1440] = side_panel if side_panel is not None else self._twin(st, extr_ok)
     # widget + legend
     R = st.track.pose.R if (st is not None and st.track.pose is not None) else None
     can[ROW1_Y:ROW1_Y + 240, 1440:1680] = self.widget.render(R)
