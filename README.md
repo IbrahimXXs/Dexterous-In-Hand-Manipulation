@@ -110,6 +110,8 @@ echo 1 | sudo tee /sys/bus/usb-serial/devices/ttyUSB0/latency_timer  # 1 ms USB 
 3. Hold it lightly until the fingers have closed, then let go and keep your hands clear (power cutoff within reach).
 4. Answer the questions. Answer **"dropped" = yes whenever the cube left the grasp**, even if you stopped the run yourself: `compare` counts failures from that answer.
 
+**Just testing (no camera, no trial record, nothing kept):** `./quick_test.sh C5s3F` runs one policy for 60 s at 0.6× current. Any folder in `policies/` works, and `--scale 0.8` or `--seconds 30` change the defaults. The run log is deleted afterwards; add `--keep-log` to keep it.
+
 **Options:**
 - `./demo_current06.sh C5s3F`: one attempt of a named policy (`C5s3`, `C5s3F`, `M400`).
 - `./demo_current06.sh --go next`: wait for a green GO from the camera placement check before YES. This is an advisory aid and is **not validated** (its validation passed 4 of 8 checks, [placement check](docs/placement_check.md)). The results above were collected without it.
@@ -289,6 +291,7 @@ training_source/project/
 asMagic/                           iPhone 17 Pro session videos tracked by asMagic (the professor's app), by session and policy
 LEAP_Hand_RL_Deploy_Kit/           guarded hardware runtime, trial scheduler, monitors, logs, audit
   demo_current06.sh                the real-hand comparison at 0.6x current (C5s3, C5s3-F, model_400; optional GO check)
+  quick_test.sh                    one 60-s test run of any policy at 0.6x current; no camera, no record
 checkpoint/  policy/  simulation/  course model_400 package (viewer, policy, replay)
 hardware/  config/                 course hardware bridge and gain profiles
 scripts/                           launchers; make_readme_figures.py; make_hero_gif.sh
