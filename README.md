@@ -2,6 +2,8 @@
 
 A right LEAP Hand spins a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors, no cube pose in the policy. The project started from the course's continuous-yaw package (`model_400`). It then fixed the training environment, ran eleven simulation studies with more than 20 from-scratch PPO runs (five of them pre-registered), and took the resulting policies to the physical hand in five supervised sessions, with every attempt logged, plus an exploratory current-limit session on 30 Nov. The full write-up is the [project report](docs/report/REPORT.md).
 
+**AI use:** Claude (Anthropic) assisted with coding, analysis and documentation. The team ran the real-hand sessions and is responsible for the work.
+
 <img alt="The real LEAP hand rotating the cube for a full 60-second trial with C5 seed 1 (20 Nov), filmed with an iPhone 17 Pro and tracked by the asMagic app: the overlay shows the tracked cube, its rotation, quarter turns, speed and time in hand, at 6x speed" src="docs/figures/readme/asmagic_c5_seed1_20nov.gif" width="720">
 
 *The real hand with C5 seed 1 (20 Nov): a full 60-s trial at 6× speed. Filmed with an iPhone 17 Pro and tracked by **asMagic**, the professor's app, which detects the cube in the video and reports its rotation, quarter turns, speed and time in hand. All 59 session videos are in [asMagic/](asMagic/README.md).*
