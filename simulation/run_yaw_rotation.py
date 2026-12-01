@@ -19,6 +19,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from policy.yaw_policy import ContinuousYawPolicy
+from simulation.mjlab_actuator import LEVELS, LiveActuator, match_training_policy
 
 MODEL = ROOT / "models" / "scene_right_mbzuai_cube.xml"
 WEIGHTS = ROOT / "checkpoint" / "policy_weights.npz"
@@ -52,6 +53,8 @@ def parse_args() -> argparse.Namespace:
         default=312,
         help="Deterministic retained-cube state from the original task cache",
     )
+    parser.add_argument("--actuator", choices=LEVELS, default="mjlab",
+                        help="motor, delay and contact model (docs/live_gap/summary.md); 'original' = the first live script")
     parser.add_argument("--no-viewer", action="store_true", help="Run headless for testing or remote machines")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs" / "simulation")
     return parser.parse_args()
@@ -79,8 +82,11 @@ def run(args: argparse.Namespace) -> dict[str, float | int | str]:
     model = mujoco.MjModel.from_xml_path(str(MODEL))
     # Match the original task's 5 ms physics step and ten-step decimation.
     model.opt.timestep = 0.005
+    actuator = LiveActuator(model, JOINTS, args.actuator)
     data = mujoco.MjData(model)
     policy = ContinuousYawPolicy(WEIGHTS)
+    if args.actuator not in ("original", "mass"):
+        match_training_policy(policy)
     qadr = joint_addresses(model)
     cube_joint = mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_JOINT, "cube_joint")
     cube_qadr = int(model.jnt_qposadr[cube_joint])
@@ -97,8 +103,10 @@ def run(args: argparse.Namespace) -> dict[str, float | int | str]:
         initial_target, policy.lower_limits, policy.upper_limits
     ).copy()
     initial = policy._prev_command.copy()
+    if args.actuator not in ("original", "mass"):
+        policy._cmd_history[:] = initial.reshape(1, -1)
     data.qpos[qadr] = measured_q
-    data.ctrl[:] = initial
+    actuator.reset(data, initial)
     data.qpos[cube_qadr:cube_qadr + 7] = cache["cube_pose_rel"][args.grasp_index]
     mujoco.mj_forward(model, data)
 
@@ -122,9 +130,10 @@ def run(args: argparse.Namespace) -> dict[str, float | int | str]:
         while data.time < args.duration_s and (viewer is None or viewer.is_running()):
             if data.time + 1e-12 >= next_policy_time:
                 command, _, _ = policy.step(data.qpos[qadr])
-                data.ctrl[:] = command
+                actuator.command(command, round(policy_period / model.opt.timestep))
                 next_policy_time += policy_period
 
+            actuator.apply(data)
             mujoco.mj_step(model, data)
             cube_pos = data.qpos[cube_qadr:cube_qadr + 3]
             yaw_samples.append(yaw_from_wxyz(data.qpos[cube_qadr + 3:cube_qadr + 7]))
@@ -156,6 +165,7 @@ def run(args: argparse.Namespace) -> dict[str, float | int | str]:
         "duration_s": float(data.time),
         "policy_steps": int(math.ceil(data.time * args.policy_hz)),
         "grasp_cache_index": int(args.grasp_index),
+        "actuator": args.actuator,
         "yaw_change_rad": yaw_change,
         "yaw_turns": yaw_change / (2.0 * math.pi),
         "minimum_cube_height_m": min(row[4] for row in rows),

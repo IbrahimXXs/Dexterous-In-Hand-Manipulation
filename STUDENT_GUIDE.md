@@ -1,3 +1,5 @@
+> **Course guide**, kept unchanged below: it describes the supplied `model_400`. Our own training, policies and results are on the [main page](README.md).
+
 # Student guide
 
 Start with the visible simulation in `README.md`. The supplied actor receives a ten-frame history of sixteen measured joint positions and sixteen previous commands; it does not receive cube pose or camera images. Compare the commanded finger gait with the measured cube yaw in `outputs/simulation/yaw_trace.csv`.

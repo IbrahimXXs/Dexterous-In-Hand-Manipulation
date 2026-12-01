@@ -1,0 +1,17 @@
+policy,term,mean_last_100_updates,std_over_3_seeds,seed1,seed2,seed3
+A,rotate_finite_diff,0.12264,0.00669,0.11941,0.11818,0.13034
+A,retention_penalty,nan,nan,nan,nan,nan
+A,grasp_loss,nan,nan,nan,nan,nan
+A,object_fallen,-0.00000,0.00000,0.00000,-0.00000,-0.00000
+A,object_linvel_penalty,-0.00189,0.00014,-0.00204,-0.00177,-0.00186
+A,pose_diff_penalty,-0.01373,0.00214,-0.01348,-0.01173,-0.01599
+A,torque_penalty,-0.01555,0.00041,-0.01511,-0.01562,-0.01592
+A,work_penalty,-0.00228,0.00001,-0.00227,-0.00228,-0.00229
+C5,rotate_finite_diff,0.20367,0.00557,0.20252,0.19877,0.20973
+C5,retention_penalty,-0.01372,0.00014,-0.01381,-0.01356,-0.01379
+C5,grasp_loss,-0.00427,0.00036,-0.00466,-0.00395,-0.00420
+C5,object_fallen,0.00000,0.00000,0.00000,0.00000,0.00000
+C5,object_linvel_penalty,-0.00178,0.00011,-0.00173,-0.00170,-0.00191
+C5,pose_diff_penalty,-0.01856,0.00215,-0.01820,-0.01662,-0.02087
+C5,torque_penalty,-0.01606,0.00159,-0.01423,-0.01702,-0.01692
+C5,work_penalty,-0.00236,0.00022,-0.00216,-0.00233,-0.00260

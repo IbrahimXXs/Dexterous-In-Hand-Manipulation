@@ -1,4 +1,4 @@
-> **Archived:** this is the course package README as it was at the start of the project (commit `455310e`, 11 Nov 2026). The project overview is now the [repository README](../README.md). Paths below are relative to the repository root.
+> **Archived:** this is the course package README as it was at the start of the project (commit `455310e`, 11 Nov 2026). The project overview is now the [repository README](../README.md). Paths below are relative to the repository root. The status table below describes 11 Nov: our real-hand sessions started on 17 Nov (`hardware_session_2026-11-*.md`), our training runs on 12 Nov, and the live-viewer gap was largely closed later ([live_gap](live_gap/README.md)).
 
 # LEAP Hand: continuous cube yaw rotation
 

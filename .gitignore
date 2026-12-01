@@ -40,3 +40,9 @@ LEAP_Hand_RL_Deploy_Kit/logs/.shadow_passed_*
 # experiments/c5_hw_v1/scripts/sim_actuator_reference.py; settings in sim_reference/README.txt)
 training_source/project/experiments/c5_hw_v1/sim_reference/*.npz
 training_source/project/experiments/c5_hw_v1/seed_screen/*.npz
+
+# Multi-seed evaluation cube paths (regenerate with scripts/evaluate.py; 5 Hz copy in lost_grasp/data/sim_paths.npz)
+training_source/project/experiments/multi_seed_eval/data/
+training_source/project/experiments/lost_grasp/data/sim_C5s3F.npz
+training_source/project/experiments/lost_grasp/data/sim_P0.npz
+training_source/project/experiments/lost_grasp/data/sim_R1.npz

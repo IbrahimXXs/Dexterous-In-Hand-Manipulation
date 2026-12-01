@@ -34,7 +34,7 @@
     <body name="cube" pos="-0.01 0.035 0.29">
       <freejoint name="cube_joint"/>
       <geom name="cube_geom" type="box" size="0.029 0.029 0.029" rgba="0 0 0 0" mass="0.085"/>
-      <geom name="cube_visual" type="mesh" mesh="mbzuai_cube_mesh" material="mbzuai_cube_mat" contype="0" conaffinity="0"/>
+      <geom name="cube_visual" type="mesh" mesh="mbzuai_cube_mesh" material="mbzuai_cube_mat" contype="0" conaffinity="0" mass="0"/>
     </body>
   </worldbody>
 </mujoco>

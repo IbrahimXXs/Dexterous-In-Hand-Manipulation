@@ -1,0 +1,181 @@
+{
+ "Simulation (30 s)": {
+  "M400": {
+   "runs": 224,
+   "lost": 58,
+   "held_ratio": 0.7410714285714286,
+   "time_held_s": [
+    24.21830357142857,
+    10.563233672952816
+   ],
+   "shift_at_loss_mm_median": 24.285755048206212,
+   "direction_at_loss": {
+    "wrist": 0.4482758620689655,
+    "ring side": 0.3103448275862069,
+    "thumb/index side": 0.13793103448275862,
+    "fingertips": 0.10344827586206896
+   }
+  },
+  "A3": {
+   "runs": 240,
+   "lost": 57,
+   "held_ratio": 0.7625,
+   "time_held_s": [
+    24.541666666666668,
+    10.079475673197638
+   ],
+   "shift_at_loss_mm_median": 27.729763040833603,
+   "direction_at_loss": {
+    "wrist": 0.3508771929824561,
+    "ring side": 0.12280701754385964,
+    "thumb/index side": 0.47368421052631576,
+    "fingertips": 0.05263157894736842
+   }
+  },
+  "R1": {
+   "runs": 128,
+   "lost": 27,
+   "held_ratio": 0.7890625,
+   "time_held_s": [
+    26.835156250000004,
+    6.953742999829456
+   ],
+   "shift_at_loss_mm_median": 22.958158498145632,
+   "direction_at_loss": {
+    "wrist": 0.2962962962962963,
+    "ring side": 0.37037037037037035,
+    "thumb/index side": 0.2222222222222222,
+    "fingertips": 0.1111111111111111
+   }
+  },
+  "P0": {
+   "runs": 128,
+   "lost": 8,
+   "held_ratio": 0.9375,
+   "time_held_s": [
+    28.871484375,
+    4.760304544258134
+   ],
+   "shift_at_loss_mm_median": 22.119306972478476,
+   "direction_at_loss": {
+    "wrist": 0.375,
+    "ring side": 0.0,
+    "thumb/index side": 0.625,
+    "fingertips": 0.0
+   }
+  },
+  "C5s1": {
+   "runs": 224,
+   "lost": 52,
+   "held_ratio": 0.7678571428571428,
+   "time_held_s": [
+    25.028794642857143,
+    9.365020972913525
+   ],
+   "shift_at_loss_mm_median": 20.616696039091487,
+   "direction_at_loss": {
+    "wrist": 0.38461538461538464,
+    "ring side": 0.3076923076923077,
+    "thumb/index side": 0.21153846153846154,
+    "fingertips": 0.09615384615384616
+   }
+  },
+  "C5s3": {
+   "runs": 240,
+   "lost": 53,
+   "held_ratio": 0.7791666666666667,
+   "time_held_s": [
+    25.32333333333333,
+    9.126585225595376
+   ],
+   "shift_at_loss_mm_median": 20.30922083281832,
+   "direction_at_loss": {
+    "wrist": 0.49056603773584906,
+    "ring side": 0.2641509433962264,
+    "thumb/index side": 0.1320754716981132,
+    "fingertips": 0.11320754716981132
+   }
+  },
+  "C5s3F": {
+   "runs": 128,
+   "lost": 20,
+   "held_ratio": 0.84375,
+   "time_held_s": [
+    26.565624999999997,
+    8.29042410795514
+   ],
+   "shift_at_loss_mm_median": 21.23895593514056,
+   "direction_at_loss": {
+    "wrist": 0.35,
+    "ring side": 0.25,
+    "thumb/index side": 0.2,
+    "fingertips": 0.2
+   }
+  }
+ },
+ "Real hand (60 s)": {
+  "M400": {
+   "runs": 13,
+   "lost": 13,
+   "held_ratio": 0.0,
+   "time_held_s": [
+    10.186923076923078,
+    4.152941496929986
+   ]
+  },
+  "A3": {
+   "runs": 3,
+   "lost": 2,
+   "held_ratio": 0.33333333333333337,
+   "time_held_s": [
+    28.100000000000005,
+    27.681582324715468
+   ]
+  },
+  "R1": {
+   "runs": 4,
+   "lost": 4,
+   "held_ratio": 0.0,
+   "time_held_s": [
+    9.35,
+    1.167618659209133
+   ]
+  },
+  "P0": {
+   "runs": 6,
+   "lost": 6,
+   "held_ratio": 0.0,
+   "time_held_s": [
+    8.816666666666666,
+    12.08791407425891
+   ]
+  },
+  "C5s1": {
+   "runs": 4,
+   "lost": 2,
+   "held_ratio": 0.5,
+   "time_held_s": [
+    40.25,
+    23.34287899981491
+   ]
+  },
+  "C5s3": {
+   "runs": 23,
+   "lost": 22,
+   "held_ratio": 0.04347826086956519,
+   "time_held_s": [
+    18.97304347826087,
+    17.955016375472294
+   ]
+  },
+  "C5s3F": {
+   "runs": 10,
+   "lost": 4,
+   "held_ratio": 0.6,
+   "time_held_s": [
+    40.059000000000005,
+    25.763303984974872
+   ]
+  }
+ }
+}

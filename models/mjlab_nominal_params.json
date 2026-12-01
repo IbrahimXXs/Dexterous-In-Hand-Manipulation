@@ -1,0 +1,1814 @@
+{
+ "source": "Mjlab-Leap-Right-HandCube-MBZUAI-Rotate, compiled nominal model; randomised values = middle of the task's range",
+ "timestep": 0.005,
+ "impratio": 10.0,
+ "cone": 1,
+ "integrator": 3,
+ "iterations": 10,
+ "ls_iterations": 20,
+ "ccd_iterations": 50,
+ "delay_steps": 10,
+ "interpolate_decimation": true,
+ "joints": {
+  "if_mcp": {
+   "kp": 0.7628265662400001,
+   "kd": 0.10516651140000001,
+   "damping": 0.03,
+   "frictionloss": 0.03995124799600001,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.25040000677108765,
+    2.1663999557495117
+   ]
+  },
+  "if_rot": {
+   "kp": 0.7398640978800002,
+   "kd": 0.05981668404000001,
+   "damping": 0.03,
+   "frictionloss": 0.06763843861500002,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.9946500062942505,
+    0.9946500062942505
+   ]
+  },
+  "if_pip": {
+   "kp": 0.6717506200000001,
+   "kd": 0.07118293578000001,
+   "damping": 0.03,
+   "frictionloss": 0.05703244868750001,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.44622504711151123,
+    1.8252249956130981
+   ]
+  },
+  "if_dip": {
+   "kp": 0.5762543804800001,
+   "kd": 0.09377685062000002,
+   "damping": 0.03,
+   "frictionloss": 0.0021759262360000007,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.3057999610900879,
+    1.9818000793457031
+   ]
+  },
+  "mf_mcp": {
+   "kp": 0.75993749808,
+   "kd": 0.11186054708000001,
+   "damping": 0.03,
+   "frictionloss": 0.010393190555000003,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.25040000677108765,
+    2.1663999557495117
+   ]
+  },
+  "mf_rot": {
+   "kp": 0.7819186502400001,
+   "kd": 0.06284408458500002,
+   "damping": 0.03,
+   "frictionloss": 0.0022891774840000005,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.9946500062942505,
+    0.9946500062942505
+   ]
+  },
+  "mf_pip": {
+   "kp": 0.7242013704000001,
+   "kd": 0.11309438284000001,
+   "damping": 0.03,
+   "frictionloss": 0.019369325860500004,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.44622504711151123,
+    1.8252249956130981
+   ]
+  },
+  "mf_dip": {
+   "kp": 0.7274995900800001,
+   "kd": 0.07699653016,
+   "damping": 0.03,
+   "frictionloss": 0.024123814748000006,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.3057999610900879,
+    1.9818000793457031
+   ]
+  },
+  "rf_mcp": {
+   "kp": 0.6791865327200001,
+   "kd": 0.08955865164000001,
+   "damping": 0.03,
+   "frictionloss": 0.03193908774100001,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.25040000677108765,
+    2.1663999557495117
+   ]
+  },
+  "rf_rot": {
+   "kp": 0.6734018244000001,
+   "kd": 0.03695527767000001,
+   "damping": 0.03,
+   "frictionloss": 0.011903855491000002,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.9946500062942505,
+    0.9946500062942505
+   ]
+  },
+  "rf_pip": {
+   "kp": 0.83044199888,
+   "kd": 0.10309773272,
+   "damping": 0.03,
+   "frictionloss": 0.031161265465000008,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.44622504711151123,
+    1.8252249956130981
+   ]
+  },
+  "rf_dip": {
+   "kp": 0.6067822999200001,
+   "kd": 0.08825048020000001,
+   "damping": 0.03,
+   "frictionloss": 0.013252654558000003,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.3057999610900879,
+    1.9818000793457031
+   ]
+  },
+  "th_cmc": {
+   "kp": 0.84267770184,
+   "kd": 0.09189762432000001,
+   "damping": 0.03,
+   "frictionloss": 0.012257468602500004,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.28792500495910645,
+    2.0329251289367676
+   ]
+  },
+  "th_axl": {
+   "kp": 0.8343575752800001,
+   "kd": 0.0638458564,
+   "damping": 0.03,
+   "frictionloss": 0.007238941347000001,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.28792500495910645,
+    2.0329251289367676
+   ]
+  },
+  "th_mcp": {
+   "kp": 0.8057202464000001,
+   "kd": 0.13132781172000002,
+   "damping": 0.03,
+   "frictionloss": 0.007916420869500002,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -0.3971749544143677,
+    2.3701748847961426
+   ]
+  },
+  "th_ipl": {
+   "kp": 0.733360258,
+   "kd": 0.09010099958000001,
+   "damping": 0.03,
+   "frictionloss": 0.03668885083050001,
+   "armature": 0.0014134772825000004,
+   "effort_limit": 0.29150000000000004,
+   "command_limits": [
+    -1.2595000267028809,
+    1.7994999885559082
+   ]
+  }
+ },
+ "geoms": {
+  "terrain": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.02,
+    1.0
+   ],
+   "solimp": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_6": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_7": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_8": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_9": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "palm_collision_10": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  },
+  "if_bs_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_bs_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_bs_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_bs_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_bs_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_bs_collision_6": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_px_collision": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_md_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_md_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_md_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_md_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_md_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_ds_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_ds_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_ds_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "if_tip": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.01,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 6,
+   "priority": 2,
+   "contype": 2,
+   "conaffinity": 29
+  },
+  "mf_bs_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_bs_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_bs_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_bs_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_bs_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_bs_collision_6": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_px_collision": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_md_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_md_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_md_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_md_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_md_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_ds_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_ds_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_ds_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "mf_tip": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.01,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 6,
+   "priority": 2,
+   "contype": 4,
+   "conaffinity": 27
+  },
+  "rf_bs_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_bs_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_bs_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_bs_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_bs_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_bs_collision_6": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_px_collision": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_md_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_md_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_md_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_md_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_md_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_ds_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_ds_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_ds_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "rf_tip": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.01,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 6,
+   "priority": 2,
+   "contype": 8,
+   "conaffinity": 23
+  },
+  "th_mp_collision": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_bs_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_bs_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_bs_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_px_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_px_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_px_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_px_collision_4": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_px_collision_5": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_ds_collision_1": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_ds_collision_2": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_ds_collision_3": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.05,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "th_tip": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.01,
+    1.0
+   ],
+   "solimp": [
+    0.999,
+    0.999,
+    0.001,
+    0.0001,
+    1.0
+   ],
+   "condim": 6,
+   "priority": 2,
+   "contype": 16,
+   "conaffinity": 15
+  },
+  "cube_geom": {
+   "friction": [
+    1.0,
+    0.005,
+    0.0001
+   ],
+   "solref": [
+    0.02,
+    1.0
+   ],
+   "solimp": [
+    0.9,
+    0.95,
+    0.001,
+    0.5,
+    2.0
+   ],
+   "condim": 3,
+   "priority": 0,
+   "contype": 1,
+   "conaffinity": 1
+  }
+ }
+}

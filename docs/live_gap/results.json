@@ -1,0 +1,726 @@
+{
+ "grasps": [
+  312,
+  220,
+  116,
+  358,
+  281,
+  250,
+  325,
+  274,
+  76,
+  222,
+  7,
+  432,
+  32,
+  403,
+  17,
+  366,
+  285,
+  268,
+  133,
+  243
+ ],
+ "rows": [
+  {
+   "level": "original",
+   "grasp": 312,
+   "turns": 0.09652206058773628,
+   "held_s": 8.099999999999866,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 220,
+   "turns": 0.3141291446598648,
+   "held_s": 0.7000000000000005,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 116,
+   "turns": 0.16077943721962634,
+   "held_s": 18.950000000000514,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 358,
+   "turns": -0.05551534485501123,
+   "held_s": 1.2999999999999943,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 281,
+   "turns": -0.0520743160214222,
+   "held_s": 11.70000000000043,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 250,
+   "turns": 0.17449541259119275,
+   "held_s": 28.799999999998555,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 325,
+   "turns": 0.0911278444687975,
+   "held_s": 0.5500000000000004,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 274,
+   "turns": -0.15649058671525518,
+   "held_s": 0.6500000000000005,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 76,
+   "turns": -0.17843495875809728,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "original",
+   "grasp": 222,
+   "turns": -0.19516536015721453,
+   "held_s": 0.4500000000000003,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 7,
+   "turns": -0.016601388809433706,
+   "held_s": 21.849999999999937,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 432,
+   "turns": 0.0286751153696071,
+   "held_s": 0.5000000000000003,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 32,
+   "turns": 0.3836144711861904,
+   "held_s": 17.000000000000902,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 403,
+   "turns": 0.7227461686976795,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "original",
+   "grasp": 17,
+   "turns": 0.3035545862896024,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "original",
+   "grasp": 366,
+   "turns": 0.006164885933460816,
+   "held_s": 7.649999999999859,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 285,
+   "turns": 0.4061401309535442,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "original",
+   "grasp": 268,
+   "turns": 0.31307182174098425,
+   "held_s": 23.39999999999963,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 133,
+   "turns": -0.12863010455766913,
+   "held_s": 0.30000000000000016,
+   "dropped": true
+  },
+  {
+   "level": "original",
+   "grasp": 243,
+   "turns": -0.13859149040873028,
+   "held_s": 1.3999999999999921,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 312,
+   "turns": 0.1937243133215343,
+   "held_s": 18.300000000000644,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 220,
+   "turns": 0.662497159098091,
+   "held_s": 0.40000000000000024,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 116,
+   "turns": -0.11660170168774124,
+   "held_s": 2.7499999999999636,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 358,
+   "turns": -0.16344112809561612,
+   "held_s": 1.0499999999999996,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 281,
+   "turns": -0.12424388067609525,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mass",
+   "grasp": 250,
+   "turns": 0.14027185763629318,
+   "held_s": 0.5500000000000004,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 325,
+   "turns": -0.1564129661994581,
+   "held_s": 2.349999999999972,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 274,
+   "turns": -0.2543799099204648,
+   "held_s": 0.6000000000000004,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 76,
+   "turns": 0.644042376972743,
+   "held_s": 9.500000000000085,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 222,
+   "turns": 0.4162410614099698,
+   "held_s": 0.40000000000000024,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 7,
+   "turns": 0.24582629876187934,
+   "held_s": 13.900000000000773,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 432,
+   "turns": 0.015278597777546225,
+   "held_s": 0.5000000000000003,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 32,
+   "turns": -0.08800211673138959,
+   "held_s": 0.3500000000000002,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 403,
+   "turns": -0.1711054598132137,
+   "held_s": 1.2999999999999943,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 17,
+   "turns": 0.09834236336707362,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mass",
+   "grasp": 366,
+   "turns": 0.08474749078271736,
+   "held_s": 2.7999999999999625,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 285,
+   "turns": 0.2074628404390914,
+   "held_s": 1.8499999999999825,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 268,
+   "turns": 0.4011041445167886,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mass",
+   "grasp": 133,
+   "turns": -0.5173594310854321,
+   "held_s": 0.2500000000000001,
+   "dropped": true
+  },
+  {
+   "level": "mass",
+   "grasp": 243,
+   "turns": -0.23697631926870824,
+   "held_s": 16.950000000000912,
+   "dropped": true
+  },
+  {
+   "level": "motor",
+   "grasp": 312,
+   "turns": 0.11101957630688214,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 220,
+   "turns": 0.18124733600783222,
+   "held_s": 13.100000000000648,
+   "dropped": true
+  },
+  {
+   "level": "motor",
+   "grasp": 116,
+   "turns": 0.05565399941704749,
+   "held_s": 17.600000000000783,
+   "dropped": true
+  },
+  {
+   "level": "motor",
+   "grasp": 358,
+   "turns": -0.06697336516204898,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 281,
+   "turns": 0.37781133212025947,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 250,
+   "turns": 0.4609725399680323,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 325,
+   "turns": -0.05357116883810715,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 274,
+   "turns": 0.373683524317447,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 76,
+   "turns": 0.10644168579290553,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 222,
+   "turns": 0.14940622323187364,
+   "held_s": 1.1499999999999975,
+   "dropped": true
+  },
+  {
+   "level": "motor",
+   "grasp": 7,
+   "turns": 1.1300257944837901,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 432,
+   "turns": 0.2770130221856237,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 32,
+   "turns": 1.0796179544437075,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 403,
+   "turns": 0.16388705797905734,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 17,
+   "turns": 0.07850928187079363,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 366,
+   "turns": 0.7819545113824309,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 285,
+   "turns": 0.2518397137133325,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 268,
+   "turns": 0.2612737281807506,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 133,
+   "turns": 0.1926822499730557,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "motor",
+   "grasp": 243,
+   "turns": 0.022231562404120272,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 312,
+   "turns": 0.09375843574231604,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 220,
+   "turns": 0.23913110179394664,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 116,
+   "turns": 0.6705766793155749,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 358,
+   "turns": 0.3836234293999935,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 281,
+   "turns": 0.5798283921797059,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 250,
+   "turns": -0.05286980337469059,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 325,
+   "turns": 0.15066300364294258,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 274,
+   "turns": 0.0006507276257702385,
+   "held_s": 28.599999999998595,
+   "dropped": true
+  },
+  {
+   "level": "delay",
+   "grasp": 76,
+   "turns": 0.790877288354715,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 222,
+   "turns": 0.15572376797659998,
+   "held_s": 22.79999999999975,
+   "dropped": true
+  },
+  {
+   "level": "delay",
+   "grasp": 7,
+   "turns": 0.5619324981205791,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 432,
+   "turns": 0.24122954033906485,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 32,
+   "turns": 0.7270282303244292,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 403,
+   "turns": 0.7067260340238675,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 17,
+   "turns": 0.5822406885244564,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 366,
+   "turns": 0.18394372223347352,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 285,
+   "turns": 0.19326890988959392,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 268,
+   "turns": -0.018540610792732077,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 133,
+   "turns": 0.5018214481393636,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "delay",
+   "grasp": 243,
+   "turns": 0.015090913965061271,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 312,
+   "turns": 0.16274758999361547,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 220,
+   "turns": 0.11880454423713119,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 116,
+   "turns": 0.1901385386348215,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 358,
+   "turns": -0.02463373963650013,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 281,
+   "turns": 0.1781964316100934,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 250,
+   "turns": 0.1573195722897073,
+   "held_s": 16.20000000000106,
+   "dropped": true
+  },
+  {
+   "level": "mjlab",
+   "grasp": 325,
+   "turns": 0.007065730842600949,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 274,
+   "turns": 0.8524789441943162,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 76,
+   "turns": 0.29278810191692517,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 222,
+   "turns": 0.08914944017521846,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 7,
+   "turns": 0.06167094687856333,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 432,
+   "turns": 0.017987584552272513,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 32,
+   "turns": 0.3799869413821174,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 403,
+   "turns": 0.4899875536109275,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 17,
+   "turns": 0.36328555977753924,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 366,
+   "turns": 0.6427169898920615,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 285,
+   "turns": 0.8491925680088012,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 268,
+   "turns": 0.28316987308140734,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 133,
+   "turns": 0.49547360931229883,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  },
+  {
+   "level": "mjlab",
+   "grasp": 243,
+   "turns": 0.860374514953983,
+   "held_s": 29.999999999998316,
+   "dropped": false
+  }
+ ]
+}
