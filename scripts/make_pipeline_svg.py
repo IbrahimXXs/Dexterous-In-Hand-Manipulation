@@ -1,162 +1,187 @@
 #!/usr/bin/env python3
 """Pipeline figure of the main page (transparent SVG, light and dark) -> docs/figures/readme/pipeline{,_dark}.svg
 
-    python3 scripts/make_pipeline_svg.py
+Photos, renders and the asMagic icon: docs/figures/source/pipeline/ (embedded in the SVG).  Text is drawn as outlines of
+Avenir Next (macOS) so that it looks the same everywhere; without that font the script writes plain text instead.
+
+    uv run --no-project --with fonttools --with uharfbuzz python scripts/make_pipeline_svg.py
 """
 
 from __future__ import annotations
 
-import math
+import base64
+import json
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parents[1] / "docs" / "figures" / "readme"
+ROOT = Path(__file__).resolve().parents[1]
+SRC, OUT = ROOT / "docs" / "figures" / "source" / "pipeline", ROOT / "docs" / "figures" / "readme"
+TTC = Path("/System/Library/Fonts/Avenir Next.ttc")
+FACE = {400: "Avenir Next Regular", 500: "Avenir Next Medium", 600: "Avenir Next Demi Bold", 700: "Avenir Next Bold", "i": "Avenir Next Medium Italic"}
+BLUE, GREEN, ORNG = "#1f6fd1", "#14a06a", "#dd6a1f"
 THEMES = {
-    "light": dict(ink="#0b0b0b", ink2="#4a4945", muted="#898781", line="#6f6d67", sim="#2a78d6", hand="#1baf7a", cam="#d9601f", tint=0.07, face="#ffffff"),
-    "dark": dict(ink="#f0efec", ink2="#c9c8c2", muted="#9b9992", line="#9b9992", sim="#5aa2f0", hand="#34c78f", cam="#f08a4f", tint=0.12, face="#1a1a19"),
+    "light": dict(ink="#15171a", ink2="#363a40", muted="#63686f", line="#6a6f76", tint=(0.10, 0.03), edge=0.5, card=0.10, plot="#ffffff", plotedge="#f0c9ae", grid="#ece4dd", curve="#dd6a1f"),
+    "dark": dict(ink="#f0f2f5", ink2="#c6ccd4", muted="#98a1ac", line="#98a1ac", tint=(0.20, 0.07), edge=0.65, card=0.15, plot="#151b23", plotedge="#6b4a33", grid="#2a323c", curve="#f08a4f"),
 }
-FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
-CW, GAP, TOP, CH = 270, 84, 46, 404
-W, H = 5 * CW + 4 * GAP + 4, 526
+W, H = 1800, 1030
+LANES = [(0, 500, "Learning", BLUE), (542, 500, "Transfer", GREEN), (1084, 716, "Measurement", ORNG)]
 
 
-def cube(cx: float, cy: float, s: float, c: str, fill: float = 0.16, sw: float = 2.4, yaw: float = 0.0) -> str:
-    """Isometric cube of edge s (yaw in degrees about the vertical)."""
-    p = []
-    for z in (1, -1):
-        for k in range(4):
-            a = math.radians(45 + 90 * k + yaw)
-            p.append((cx + s * math.cos(a), cy + s * math.sin(a) * 0.5 - z * s * 0.6))
-    top, bot = p[:4], p[4:]
-    f = lambda q: " ".join(f"{x:.1f},{y:.1f}" for x, y in q)  # noqa: E731
-    front = sorted(range(4), key=lambda i: -(top[i][1] + top[(i + 1) % 4][1]))[:2]
-    o = f'<g stroke="{c}" stroke-width="{sw}" stroke-linejoin="round" fill="{c}">'
-    o += f'<polygon points="{f(top)}" fill-opacity="{fill * 2}"/>'
-    for i in front:
-        j = (i + 1) % 4
-        o += f'<polygon points="{f([top[i], top[j], bot[j], bot[i]])}" fill-opacity="{fill}"/>'
-    return o + "</g>"
+class Text:
+    """Shapes text with HarfBuzz and returns reusable outlines."""
+
+    def __init__(self) -> None:
+        self.defs: dict[str, str] = {}
+        self.ok = False
+        try:
+            import uharfbuzz as hb
+            from fontTools.pens.svgPathPen import SVGPathPen
+            from fontTools.ttLib import TTCollection
+
+            names = [f["name"].getDebugName(4) for f in TTCollection(str(TTC)).fonts]
+            self.hb, self.pen, blob = hb, SVGPathPen, hb.Blob.from_file_path(str(TTC))
+            self.tt = {k: TTCollection(str(TTC)).fonts[names.index(n)] for k, n in FACE.items()}
+            self.face = {k: hb.Face(blob, names.index(n)) for k, n in FACE.items()}
+            self.gs = {k: f.getGlyphSet() for k, f in self.tt.items()}
+            self.ok = True
+        except Exception as e:  # noqa: BLE001
+            print("outlines not available, writing text:", e)
+
+    def shape(self, s: str, w):
+        buf = self.hb.Buffer()
+        buf.add_str(s)
+        buf.guess_segment_properties()
+        self.hb.shape(self.hb.Font(self.face[w]), buf)
+        return [(self.tt[w].getGlyphName(i.codepoint), p.x_advance, p.x_offset) for i, p in zip(buf.glyph_infos, buf.glyph_positions)]
+
+    def width(self, s: str, size: float, w=400) -> float:
+        return sum(a for _, a, _ in self.shape(s, w)) * size / 1000 if self.ok else 0.53 * size * len(s)
+
+    def __call__(self, x: float, y: float, s: str, size: float, w=400, fill: str = "#000", anchor: str = "start") -> str:
+        dx = {"start": 0.0, "middle": -0.5, "end": -1.0}[anchor] * self.width(s, size, w)
+        if not self.ok:
+            st = ' font-style="italic"' if w == "i" else ""
+            return f'<text x="{x:.1f}" y="{y:.1f}" font-size="{size}" font-weight="{500 if w == "i" else w}"{st} text-anchor="{anchor}" fill="{fill}">{s}</text>'
+        k, pen_x, o = size / 1000, 0, []
+        for g, adv, off in self.shape(s, w):
+            gid = f"g{w}-{g}".replace(".", "_")
+            if gid not in self.defs:
+                p = self.pen(self.gs[w])
+                self.gs[w][g].draw(p)
+                self.defs[gid] = p.getCommands()
+            if self.defs[gid]:
+                o.append(f'<use href="#{gid}" x="{pen_x + off}"/>')
+            pen_x += adv
+        return f'<g transform="translate({x + dx:.2f} {y:.2f}) scale({k:.5f} {-k:.5f})" fill="{fill}">{"".join(o)}</g>'
 
 
-def icon_train(x: float, y: float, c: str, t: dict) -> str:
-    o = ""
-    for r in range(3):
-        for k in range(3):
-            o += cube(x - 74 + k * 40, y - 36 + r * 37, 13, c, 0.14, 1.7, yaw=25 * (r * 3 + k))
-    ax, ay = x + 32, y + 50
-    o += f'<path d="M{ax},{y - 52} V{ay} H{ax + 70}" fill="none" stroke="{t["line"]}" stroke-width="2"/>'
-    o += f'<path d="M{ax + 3},{ay - 4} C{ax + 16},{ay - 10} {ax + 18},{y - 26} {ax + 36},{y - 34} S{ax + 58},{y - 42} {ax + 68},{y - 43}" fill="none" stroke="{c}" stroke-width="3.6" stroke-linecap="round"/>'
-    o += f'<path d="M{ax + 3},{ay - 4} C{ax + 22},{ay - 8} {ax + 26},{y + 2} {ax + 42},{y - 6} S{ax + 60},{y - 12} {ax + 68},{y - 12}" fill="none" stroke="{t["muted"]}" stroke-width="2.4" stroke-linecap="round"/>'
-    return o
+def uri(name: str) -> str:
+    return "data:image/jpeg;base64," + base64.b64encode((SRC / name).read_bytes()).decode()
 
 
-def icon_hand(x: float, y: float, c: str, t: dict) -> str:
-    o = f'<g stroke="{c}" stroke-width="2.4" fill="{c}" fill-opacity="0.12" stroke-linejoin="round">'
-    o += f'<rect x="{x - 46}" y="{y - 60}" width="92" height="50" rx="9"/>'
-    for k, fx in enumerate((-44, -13, 18)):  # three fingers
-        for j in range(3):
-            o += f'<rect x="{x + fx}" y="{y - 5 + j * 24}" width="26" height="20" rx="5"/>'
-    for j in range(3):  # thumb
-        o += f'<rect x="{x - 100 + j * 18}" y="{y - 50 + j * 4}" width="15" height="22" rx="4"/>'
-    o += "</g>"
-    for fx in (-31, 0, 31):
-        for j in range(3):
-            o += f'<circle cx="{x + fx}" cy="{y + 5 + j * 24}" r="3.2" fill="{c}"/>'
-    o += cube(x, y - 22, 25, t["cam"], 0.22, 2.4, yaw=18)
-    o += f'<path d="M{x + 60},{y - 18} a46,24 0 0 1 -18,32" fill="none" stroke="{t["cam"]}" stroke-width="3" stroke-linecap="round"/>'
-    o += f'<path d="M{x + 53},{y + 14} l-13,2 l7,-12" fill="none" stroke="{t["cam"]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-    return o
+def rect(x, y, w, h, r, fill, extra="") -> str:
+    return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{fill}" {extra}/>'
 
 
-def icon_phone(x: float, y: float, c: str, t: dict) -> str:
-    o = f'<rect x="{x - 66}" y="{y - 64}" width="72" height="130" rx="13" fill="{c}" fill-opacity="0.08" stroke="{c}" stroke-width="3"/>'
-    o += f'<rect x="{x - 42}" y="{y - 58}" width="24" height="6" rx="3" fill="{c}"/>'
-    l, r, u, d = x - 57, x - 3, y - 42, y + 24
-    for sx, sy, dx, dy in ((l, u, 1, 1), (r, u, -1, 1), (l, d, 1, -1), (r, d, -1, -1)):
-        o += f'<path d="M{sx},{sy + 13 * dy} V{sy} H{sx + 13 * dx}" fill="none" stroke="{c}" stroke-width="2.6" stroke-linecap="round"/>'
-    o += cube(x - 30, y - 6, 16, c, 0.18, 2, yaw=20)
-    o += f'<circle cx="{x - 30}" cy="{y + 47}" r="10" fill="none" stroke="{c}" stroke-width="2.4"/><circle cx="{x - 30}" cy="{y + 47}" r="6" fill="#d03b3b"/>'
-    for k, rad in enumerate((20, 36, 52)):
-        a = math.radians(38)
-        o += f'<path d="M{x + 18 + rad * math.cos(a):.1f},{y - rad * math.sin(a):.1f} A{rad},{rad} 0 0 1 {x + 18 + rad * math.cos(a):.1f},{y + rad * math.sin(a):.1f}" fill="none" stroke="{c}" stroke-width="3.4" stroke-linecap="round" opacity="{1 - 0.22 * k:.2f}"/>'
-    o += f'<circle cx="{x + 22}" cy="{y}" r="4.5" fill="{c}"/>'
-    return o
+def build(th: dict) -> str:
+    T, o, clips = Text(), [], []
 
+    def image(name, x, y, w, h, r, align="xMidYMid"):
+        cid = f"c{len(clips)}"
+        clips.append(f'<clipPath id="{cid}"><rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}"/></clipPath>')
+        o.append(f'<image href="{uri(name)}" x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="{align} slice" clip-path="url(#{cid})"/>')
 
-def icon_track(x: float, y: float, c: str, t: dict) -> str:
-    o = f'<rect x="{x - 88}" y="{y - 62}" width="176" height="106" rx="9" fill="{c}" fill-opacity="0.07" stroke="{c}" stroke-width="3"/>'
-    o += f'<path d="M{x - 18},{y + 44} L{x - 24},{y + 62} H{x + 24} L{x + 18},{y + 44} M{x - 46},{y + 63} H{x + 46}" fill="none" stroke="{c}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'
-    o += cube(x - 24, y - 4, 32, c, 0.12, 2.4, yaw=22)
-    o += f'<rect x="{x - 73}" y="{y - 52}" width="98" height="86" fill="none" stroke="{t["muted"]}" stroke-width="1.6" stroke-dasharray="5 4"/>'
-    cx, cy = x - 24, y - 20
-    for dx, dy, col in ((30, 14, "#d03b3b"), (-26, 16, "#0ca30c"), (0, -32, "#2a78d6")):
-        n = math.hypot(dx, dy)
-        ux, uy = dx / n, dy / n
-        o += f'<path d="M{cx},{cy} L{cx + dx},{cy + dy} M{cx + dx - 8 * ux + 5 * uy:.1f},{cy + dy - 8 * uy - 5 * ux:.1f} L{cx + dx},{cy + dy} L{cx + dx - 8 * ux - 5 * uy:.1f},{cy + dy - 8 * uy + 5 * ux:.1f}" stroke="{col}" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
-    for j, w in enumerate((46, 34, 46, 28)):
-        o += f'<rect x="{x + 36}" y="{y - 46 + j * 21}" width="{w * 0.9:.0f}" height="8" rx="4" fill="{c}" fill-opacity="{0.75 if j % 2 == 0 else 0.4}"/>'
-    return o
+    def step(x, y, n, title, c):
+        o.append(f'<circle cx="{x + 22}" cy="{y + 22}" r="22" fill="{c}"/>')
+        o.append(T(x + 22, y + 32, str(n), 29, 600, "#fff", "middle"))
+        o.append(T(x + 57, y + 34, title, 35, 600, th["ink"]))
 
+    def chip(x, y, s):
+        w = T.width(s, 24, 500) + 32
+        o.append(rect(x, y - 42, round(w, 1), 42, 21, "#0c0f13", 'fill-opacity=".68"') + T(x + 16, y - 13, s, 24, 500, "#fff"))
 
-def icon_state(x: float, y: float, c: str, t: dict) -> str:
-    cx, cy, r = x - 46, y - 2, 46
-    o = f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="{c}" fill-opacity="0.07" stroke="{t["muted"]}" stroke-width="2.2"/>'
-    for k in range(12):
-        a = math.radians(30 * k)
-        o += f'<line x1="{cx + (r - 7) * math.cos(a):.1f}" y1="{cy + (r - 7) * math.sin(a):.1f}" x2="{cx + r * math.cos(a):.1f}" y2="{cy + r * math.sin(a):.1f}" stroke="{t["muted"]}" stroke-width="2"/>'
-    e = math.radians(200)
-    o += f'<path d="M{cx},{cy - 31} A31,31 0 1 1 {cx + 31 * math.sin(e):.1f},{cy - 31 * math.cos(e):.1f}" fill="none" stroke="{c}" stroke-width="5.5" stroke-linecap="round"/>'
-    o += f'<line x1="{cx}" y1="{cy}" x2="{cx + 27 * math.sin(e):.1f}" y2="{cy - 27 * math.cos(e):.1f}" stroke="{c}" stroke-width="3.6" stroke-linecap="round"/><circle cx="{cx}" cy="{cy}" r="5" fill="{c}"/>'
-    ax, ay = x + 20, y + 44
-    o += f'<path d="M{ax},{y - 50} V{ay} H{ax + 80}" fill="none" stroke="{t["line"]}" stroke-width="2"/>'
-    o += f'<path d="M{ax + 4},{ay - 6} l12,-5 l9,2 l10,-16 l10,-3 l8,-14 l11,-1 l9,-17 l5,-4" fill="none" stroke="{c}" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>'
-    return o
+    def bullets(x, y, lines, c):
+        for i, s in enumerate(lines):
+            o.append(f'<circle cx="{x + 6}" cy="{y + i * 41 - 9}" r="5.5" fill="{c}"/>' + T(x + 24, y + i * 41, s, 27, 400, th["ink2"]))
 
-
-CARDS = [
-    ("sim", "Train the policy", icon_train, ["PPO, 4096 hands in MJLab", "Real joint limits, our reward", "Motor fitted to our hand"]),
-    ("hand", "Deploy on the hand", icon_hand, ["Joint readings in, 20 Hz", "16 joint steps out", "Shadow run, safety guards"]),
-    ("cam", "asMagic app", icon_phone, ["iPhone films the trial", "Records the session data", "Live feed to the computer"]),
-    ("cam", "Live cube tracking", icon_track, ["Real time on the computer", "Markers in every frame", "6D cube pose"]),
-    ("cam", "Cube state results", icon_state, ["Turns, speed, top face", "Time held in the hand", "When and where it is lost"]),
-]
-LINKS = ["checkpoint", "motion", "live video", "cube pose"]
-LANES = [("sim", "SIMULATION", 0, 0), ("hand", "REAL HAND", 1, 1), ("cam", "MEASUREMENT", 2, 4)]
-
-
-def build(t: dict) -> str:
-    x0 = lambda i: 2 + i * (CW + GAP)  # noqa: E731
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" font-family="{FONT}" role="img" aria-label="Pipeline: train the policy, deploy on the LEAP Hand, asMagic app live video feed, live cube tracking, cube state results, feedback to training">']
-    for key, name, a, b in LANES:
-        l, r, m = x0(a), x0(b) + CW, (x0(a) + x0(b) + CW) / 2
-        half = len(name) * 6.6 + 16
-        o.append(f'<path d="M{l},30 V18 H{m - half:.0f} M{m + half:.0f},18 H{r} V30" fill="none" stroke="{t[key]}" stroke-width="2.4"/>')
-        o.append(f'<text x="{m}" y="24" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="2" fill="{t[key]}">{name}</text>')
-    for i, (key, title, icon, lines) in enumerate(CARDS):
-        c, x, cx = t[key], x0(i), x0(i) + CW / 2
-        o.append(f'<rect x="{x}" y="{TOP}" width="{CW}" height="{CH}" rx="16" fill="{c}" fill-opacity="{t["tint"]}" stroke="{c}" stroke-width="2.6"/>')
-        o.append(f'<circle cx="{x + 30}" cy="{TOP + 36}" r="17" fill="{c}"/><text x="{x + 30}" y="{TOP + 43}" text-anchor="middle" font-size="20" font-weight="700" fill="{t["face"]}">{i + 1}</text>')
-        o.append(f'<text x="{x + 56}" y="{TOP + 43}" font-size="20.5" font-weight="700" fill="{t["ink"]}">{title}</text>')
-        o.append(icon(cx, TOP + 152, c, t))
-        o.append(f'<line x1="{x + 20}" y1="{TOP + 252}" x2="{x + CW - 20}" y2="{TOP + 252}" stroke="{c}" stroke-opacity="0.45" stroke-width="1.6"/>')
-        for j, s in enumerate(lines):
-            y = TOP + 292 + j * 38
-            o.append(f'<circle cx="{x + 25}" cy="{y - 6}" r="3.6" fill="{c}"/><text x="{x + 38}" y="{y}" font-size="18" fill="{t["ink2"]}">{s}</text>')
-    for i, lab in enumerate(LINKS):
-        a, b, y = x0(i) + CW + 6, x0(i + 1) - 7, TOP + 160
-        o.append(f'<path d="M{a},{y} H{b - 8}" stroke="{t["line"]}" stroke-width="3.4"/><path d="M{b - 14},{y - 9} L{b},{y} L{b - 14},{y + 9} Z" fill="{t["line"]}"/>')
-        o.append(f'<text x="{(a + b) / 2}" y="{y - 16}" text-anchor="middle" font-size="14.5" font-style="italic" fill="{t["ink2"]}">{lab}</text>')
-    y, l, r, yb = 506, x0(0) + CW / 2, x0(4) + CW / 2, TOP + CH
-    txt, half = "Feedback: the measured motor response and failures guide the next training", 330
-    m = (l + r) / 2
-    o.append(f'<path d="M{r},{yb + 4} V{y - 14} Q{r},{y} {r - 14},{y} H{m + half} M{m - half},{y} H{l + 14} Q{l},{y} {l},{y - 14} V{yb + 16}" fill="none" stroke="{t["line"]}" stroke-width="3" stroke-dasharray="9 6"/>')
-    o.append(f'<path d="M{l - 9},{yb + 19} L{l},{yb + 5} L{l + 9},{yb + 19} Z" fill="{t["line"]}"/>')
-    o.append(f'<text x="{m}" y="{y + 6}" text-anchor="middle" font-size="18" font-style="italic" fill="{t["ink2"]}">{txt}</text>')
-    o.append("</svg>")
-    return "\n".join(o)
+    grads = ""
+    # feedback loop
+    yb, xl, xr = 26, 250, 1442
+    xm = (xl + xr) / 2
+    s = "Feedback: the measured motor response and failures guide the next training"
+    half = T.width(s, 28, "i") / 2 + 26
+    o.append(f'<path d="M{xr},56 V{yb + 12} Q{xr},{yb} {xr - 12},{yb} H{xm + half:.0f} M{xm - half:.0f},{yb} H{xl + 12} Q{xl},{yb} {xl},{yb + 12} V46" fill="none" stroke="{th["line"]}" stroke-width="3.2" stroke-dasharray="11 8"/>')
+    o.append(f'<path d="M{xl - 11},42 L{xl},58 L{xl + 11},42 Z" fill="{th["line"]}"/>' + T(xm, yb + 9, s, 28, "i", th["ink2"], "middle"))
+    # panels and ribbons
+    for k, (x, w, name, c) in enumerate(LANES):
+        grads += f'<linearGradient id="p{k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{c}" stop-opacity="{th["tint"][0]}"/><stop offset=".55" stop-color="{c}" stop-opacity="{th["tint"][1]}"/></linearGradient>'
+        o.append(f'<path d="M{x},126 H{x + w} V{H - 18} Q{x + w},{H - 2} {x + w - 16},{H - 2} H{x + 16} Q{x},{H - 2} {x},{H - 18} Z" fill="url(#p{k})" stroke="{c}" stroke-opacity="{th["edge"]}" stroke-width="2.4"/>')
+        y0, h, tip = 62, 66, 29
+        tail = f"L{x + tip},{y0 + h / 2} Z" if k else "Z"
+        d = f"M{x},{y0} H{x + w} L{x + w + tip},{y0 + h / 2} L{x + w},{y0 + h} H{x} {tail}" if k < 2 else f"M{x},{y0} H{x + w - 12} Q{x + w},{y0} {x + w},{y0 + 12} V{y0 + h} H{x} {tail}"
+        o.append(f'<path d="{d}" fill="{c}"/>' + T(x + w / 2 + (8 if k else 4), y0 + 46, name, 40, 600, "#fff", "middle"))
+    # 1 learning
+    step(24, 150, 1, "Train in simulation", BLUE)
+    image("simulated_hands.jpg", 24, 212, 452, 640, 16, "xMidYMax")
+    chip(38, 838, "MuJoCo simulation")
+    bullets(28, 896, ["PPO, 4096 hands in parallel", "Joint limits of the real hand", "Our reward, fitted motors"], BLUE)
+    # 2 transfer
+    step(566, 150, 2, "Deploy on the real hand", GREEN)
+    image("real_hand.jpg", 566, 212, 452, 312, 16)
+    chip(580, 510, "real hand")
+    image("simulated_twin.jpg", 566, 540, 452, 312, 16)
+    chip(580, 838, "simulated twin, same joints")
+    bullets(570, 896, ["16 joints in, 16 joint steps out", "20 times per second", "Shadow run first, safety guards"], GREEN)
+    # 3-5 measurement
+    cx, cw, ch, ys = 1108, 668, 272, (150, 442, 734)
+    for i, y in enumerate(ys):
+        o.append(rect(cx, y, cw, ch, 16, ORNG, f'fill-opacity="{th["card"]}"'))
+        if i:
+            m = cx + cw / 2
+            o.append(f'<path d="M{m - 15},{y - 15} L{m},{y - 4} L{m + 15},{y - 15}" fill="none" stroke="{ORNG}" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>')
+    # 3 record
+    y = ys[0]
+    step(cx + 22, y + 20, 3, "Record", ORNG)
+    image("asmagic_icon.jpg", cx + 22, y + 90, 82, 82, 18.5)
+    o.append(T(cx + 120, y + 124, "asMagic", 28, 600, th["ink"]) + T(cx + 120, y + 160, "4K, 30 fps", 24, 400, th["ink2"]) + T(cx + 22, y + 222, "on an iPhone 17 Pro", 25, 400, th["ink2"]))
+    px, py = cx + 268, y + 22
+    o.append(rect(px, py, 380, 228, 36, "#17181b", 'stroke="#4a5058" stroke-width="2"') + rect(px + 92, py - 5, 54, 6, 2, "#17181b") + rect(px + 236, py + 227, 70, 6, 2, "#17181b"))
+    image("phone_view.jpg", px + 14, py + 14, 352, 200, 24)
+    o.append(rect(px + 24, py + 84, 19, 60, 9.5, "#17181b") + rect(px + 262, py + 26, 92, 38, 19, "#000", 'fill-opacity=".66"') + f'<circle cx="{px + 281}" cy="{py + 45}" r="8" fill="#ff3b30"/>' + T(px + 296, py + 53, "REC", 23, 600, "#fff"))
+    # 4 track
+    y = ys[1]
+    step(cx + 22, y + 20, 4, "Track", ORNG)
+    for i, s in enumerate(("on the computer:", "ArUco markers,", "6D cube pose")):
+        o.append(T(cx + 22, y + 122 + i * 40, s, 27, 400, th["ink2"]))
+    px, py = cx + 270, y + 16
+    o.append(rect(px, py, 376, 222, 13, "#17181b", 'stroke="#4a5058" stroke-width="2"'))
+    image("tracking_dashboard.jpg", px + 10, py + 10, 356, 200, 5)
+    o.append(f'<path d="M{px - 18},{py + 222} H{px + 394} L{px + 382},{py + 238} Q{px + 380},{py + 241} {px + 374},{py + 241} H{px + 2} Q{px - 4},{py + 241} {px - 6},{py + 238} Z" fill="#9aa0a8"/>' + rect(px + 150, py + 222, 76, 8, 4, "#7c828a"))
+    # 5 read
+    y = ys[2]
+    step(cx + 22, y + 20, 5, "Read", ORNG)
+    for i, s in enumerate(("the cube state:", "turns, speed, tilt,", "time held, losses")):
+        o.append(T(cx + 22, y + 122 + i * 40, s, 27, 400, th["ink2"]))
+    px, py, pw, ph = cx + 268, y + 20, 380, 232
+    o.append(rect(px, py, pw, ph, 16, th["plot"], f'stroke="{th["plotedge"]}" stroke-width="2"'))
+    d = json.loads((SRC / "turns_curve.json").read_text())
+    x0, x1, yt, yb2 = px + 46, px + pw - 34, py + 62, py + ph - 42
+    X, Y = (lambda t: x0 + t / 60 * (x1 - x0)), (lambda v: yb2 - v / 4 * (yb2 - yt))
+    for v in (0, 1, 2, 3, 4):
+        o.append(f'<line x1="{x0}" y1="{Y(v):.1f}" x2="{x1}" y2="{Y(v):.1f}" stroke="{th["grid"]}" stroke-width="1.6"/>' + T(x0 - 10, Y(v) + 7, str(v), 20, 400, th["muted"], "end"))
+    for v in (0, 30, 60):
+        o.append(T(X(v), yb2 + 28, f"{v} s" if v == 60 else str(v), 20, 400, th["muted"], "middle"))
+    pts = [(X(t), Y(v)) for t, v in zip(d["t"], d["turns"])]
+    line = " ".join(f"{a:.1f},{b:.1f}" for a, b in pts)
+    o.append(f'<polygon points="{x0},{Y(0):.1f} {line} {pts[-1][0]:.1f},{Y(0):.1f}" fill="{th["curve"]}" fill-opacity=".16"/><polyline points="{line}" fill="none" stroke="{th["curve"]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="{pts[-1][0]:.1f}" cy="{pts[-1][1]:.1f}" r="7.5" fill="{th["curve"]}"/>')
+    o.append(T(px + 22, py + 42, "3.8 turns", 31, 700, th["ink"]) + T(px + 178, py + 42, "in 60 s", 25, 500, th["curve"]))
+    glyphs = "".join(f'<path id="{k}" d="{v}"/>' for k, v in T.defs.items() if v)
+    font = "" if T.ok else " font-family=\"'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif\""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 0 {W + 4} {H}"{font} role="img" aria-label="Pipeline: 1 train in simulation, 2 deploy on the real hand, 3 record with asMagic, '
+            f'4 track the cube, 5 read the cube state; feedback to the next training"><defs>{grads}{"".join(clips)}{glyphs}</defs>' + "\n".join(o) + "</svg>")
 
 
 if __name__ == "__main__":
     for name, th in THEMES.items():
         f = OUT / f"pipeline{'' if name == 'light' else '_dark'}.svg"
         f.write_text(build(th) + "\n")
-        print(f)
+        print(f.name, f"{f.stat().st_size / 1e6:.2f} MB")

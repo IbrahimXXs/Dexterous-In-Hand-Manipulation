@@ -25,7 +25,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme/pipeline_dark.svg">
-  <img alt="Pipeline in five steps: train the policy in simulation, deploy it on the LEAP Hand, film it with the asMagic app and send the live video feed to the computer, track the cube in real time, and read out the cube state (turns, speed, time held, where it is lost). The measured motor response and failures guide the next training." src="docs/figures/readme/pipeline.svg">
+  <img alt="Pipeline with photos. Learning: 1, train in simulation with 4096 hands in parallel. Transfer: 2, deploy on the real hand, shown beside its simulated twin. Measurement: 3, record with the asMagic app on an iPhone; 4, track the cube on the computer from its ArUco markers; 5, read the cube state, for example 3.8 turns in 60 s. The measured motor response and failures guide the next training." src="docs/figures/readme/pipeline.svg">
 </picture>
 
 ## Our contributions
@@ -182,7 +182,7 @@ scripts/live_policy.sh                                     # model_400 live, wit
 uv run python simulation/live_gap.py                       # live-gap table
 uv run --no-project --with matplotlib --with numpy python scripts/make_readme_figures.py      # result figures
 uv run --no-project --with matplotlib --with numpy python scripts/make_training_curves.py     # learning curves
-python3 scripts/make_pipeline_svg.py                       # pipeline figure
+uv run --no-project --with fonttools --with uharfbuzz python scripts/make_pipeline_svg.py      # pipeline figure
 ```
 
 **Run a policy on the LEAP Hand** (supervised, power cutoff within reach; Linux PC with the hand plugged in):
