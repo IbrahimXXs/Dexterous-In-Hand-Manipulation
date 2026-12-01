@@ -1,6 +1,6 @@
-# Sensorless in-hand cube rotation on the LEAP Hand: from simulation to the real hand
+# LEAPirouette: blind in-hand cube rotation on the LEAP Hand, from simulation to the real hand
 
-A right LEAP Hand rotates a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors and no cube pose in the policy. We rebuilt the training environment, designed the reward, trained our own policies, put them on the real hand and measured every step from simulation to hardware.
+*LEAP Hand + pirouette, a full turn on one spot.* A right LEAP Hand rotates a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors and no cube pose in the policy. We rebuilt the training environment, designed the reward, trained our own policies, put them on the real hand and measured every step from simulation to hardware.
 
 **AI use:** Claude (Anthropic) assisted with coding, analysis and documentation. The team ran the real-hand sessions and is responsible for the work.
 
@@ -35,7 +35,7 @@ The course supplied a starting point: the `model_400` checkpoint, its MJLab task
 | **Motor identification** | Traced the slow simulated fingers to velocity damping and refitted the motor to our hand's logs ([study](training_source/project/experiments/fast_fingers_2/README.md)) | Finger lag 285 → 82 ms (hand: 79 ms); gave **C5s3-F** |
 | **Real hand** | Six real-hand sessions, 105 logged runs, trial scheduler, audit and analysis tools ([logs](LEAP_Hand_RL_Deploy_Kit/logs)) | 7× the baseline's rotation; safety stops 9/16 → 0/13 (350 mA) |
 | **Sensing without sensors** | Cube-state and fingertip-force estimators from joint readings alone ([force](training_source/project/experiments/force_estimation/README.md), [state](training_source/project/experiments/scratch_state_estimation/README.md)) | Force error 0.19 N (R² 0.78); cube 10.2 mm, 16.8° on an unseen policy; run live on the hand |
-| **Camera measurement** | **asMagic app** (iPhone 17 Pro) for data recording: live video feed, cube tracking, turns, speed and time in hand ([59 videos](asMagic/README.md))<br>ArUco + RealSense tracking with gap filling, recorded per trial ([guide](docs/live_vision_digital_twin.md)) | Within 1.1 quarter turns of the operator on average (27 attempts, 30 Nov) |
+| **Camera measurement** | **asMagic app** (iPhone 17 Pro) for data recording; turns, speed and time in hand are tracked from the cube's markers ([59 videos](asMagic/README.md))<br>ArUco + RealSense tracking with gap filling, recorded per trial ([guide](docs/live_vision_digital_twin.md)) | Within 1.1 quarter turns of the operator on average (27 attempts, 30 Nov) |
 | **Lost-grasp maps** | Tracked the cube in 76 real-hand videos and in simulation, in one hand frame ([study](training_source/project/experiments/lost_grasp/README.md)) | Shows where each policy holds and loses the cube: 64% of the losses go to the wrist side |
 | **Live viewer** | Motor, delay and contact model; fixed the cube mass ([study](docs/live_gap/README.md)) | Gap to MJLab 5.8× → 1.9×, drops 16/20 → 1/20 |
 
