@@ -16,6 +16,13 @@ A right LEAP Hand rotates a 58 mm cube about the vertical axis using **only its 
 | **Simulation**, rotation speed while held | 0.10 rad/s | **C5: 0.43 rad/s** | **4.3×** |
 | **Real hand at 210 mA**, full 60-s runs (30 Nov, exploratory) | 0 of 5 | **C5s3-F: 4 of 5** | median 14 quarter turns |
 
+## Pipeline: from training to the cube state
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme/pipeline_dark.svg">
+  <img alt="Pipeline in five steps: train the policy in simulation, deploy it on the LEAP Hand, film it with the asMagic app and send the live video feed to the computer, track the cube in real time, and read out the cube state (turns, speed, time held, where it is lost). The measured motor response and failures guide the next training." src="docs/figures/readme/pipeline.svg">
+</picture>
+
 ## Our contributions
 
 The course supplied a starting point: the `model_400` checkpoint, its MJLab task, the hand model, the viewer and the guarded deploy kit. **Everything below is our work.**
@@ -28,7 +35,7 @@ The course supplied a starting point: the `model_400` checkpoint, its MJLab task
 | **Motor identification** | Traced the slow simulated fingers to velocity damping and refitted the motor to our hand's logs ([study](training_source/project/experiments/fast_fingers_2/README.md)) | Finger lag 285 → 82 ms (hand: 79 ms); gave **C5s3-F** |
 | **Real hand** | Six real-hand sessions, 105 logged runs, trial scheduler, audit and analysis tools ([logs](LEAP_Hand_RL_Deploy_Kit/logs)) | 7× the baseline's rotation; safety stops 9/16 → 0/13 (350 mA) |
 | **Sensing without sensors** | Cube-state and fingertip-force estimators from joint readings alone ([force](training_source/project/experiments/force_estimation/README.md), [state](training_source/project/experiments/scratch_state_estimation/README.md)) | Force error 0.19 N (R² 0.78); cube 10.2 mm, 16.8° on an unseen policy; run live on the hand |
-| **Camera measurement** | ArUco + RealSense tracking with gap filling, recorded per trial ([guide](docs/live_vision_digital_twin.md)) | Within 1.1 quarter turns of the operator on average (27 attempts, 30 Nov) |
+| **Camera measurement** | **asMagic app** (iPhone 17 Pro) for data recording: live video feed, cube tracking, turns, speed and time in hand ([59 videos](asMagic/README.md))<br>ArUco + RealSense tracking with gap filling, recorded per trial ([guide](docs/live_vision_digital_twin.md)) | Within 1.1 quarter turns of the operator on average (27 attempts, 30 Nov) |
 | **Lost-grasp maps** | Tracked the cube in 76 real-hand videos and in simulation, in one hand frame ([study](training_source/project/experiments/lost_grasp/README.md)) | Shows where each policy holds and loses the cube: 64% of the losses go to the wrist side |
 | **Live viewer** | Motor, delay and contact model; fixed the cube mass ([study](docs/live_gap/README.md)) | Gap to MJLab 5.8× → 1.9×, drops 16/20 → 1/20 |
 
@@ -170,7 +177,23 @@ scripts/live_policy.sh                                     # model_400 live, wit
 uv run python simulation/live_gap.py                       # live-gap table
 uv run --no-project --with matplotlib --with numpy python scripts/make_readme_figures.py      # result figures
 uv run --no-project --with matplotlib --with numpy python scripts/make_training_curves.py     # learning curves
+python3 scripts/make_pipeline_svg.py                       # pipeline figure
 ```
+
+**Run a policy on the LEAP Hand** (supervised, power cutoff within reach; Linux PC with the hand plugged in):
+
+```bash
+cd LEAP_Hand_RL_Deploy_Kit
+./install.sh                              # once: Python, Dynamixel SDK, USB access, offline self-test
+./leap.sh check                           # all 16 motors answer, torque stays off
+./leap.sh inspect policies/C5s3F          # the policy loads and gives valid commands (no hardware)
+./leap.sh shadow  policies/C5s3F          # 30 s, torque off; required once per policy and hand
+./leap.sh run     policies/C5s3F          # powered, 30 s: type YES, place the cube during the 5-s countdown
+./leap.sh report                          # summary of the newest run log
+./quick_test.sh   C5s3F                   # powered, 60 s at 210 mA (--scale 0.8, --seconds 30, --keep-log)
+```
+
+Any policy works: replace `C5s3F` with `M400` (course baseline), `A3`, `R1`, `P0`, `C5` (seed 1), `C5s2` or `C5s3`. For your own checkpoint, copy `model_XXXX.pt` and `params/` into `PUT_YOUR_RL_FILES_HERE/` and leave the policy name out. `Ctrl+C` returns the hand home and turns the torque off. Full comparison with camera and trial records: [docs/real_hand_demo.md](docs/real_hand_demo.md).
 
 - **Training** (Linux, NVIDIA GPU): `scripts/setup_training.sh`, then the commands in each study's README.
 - **Multi-seed evaluation** (GPU or CPU): [training_source/project/experiments/multi_seed_eval](training_source/project/experiments/multi_seed_eval/README.md).
