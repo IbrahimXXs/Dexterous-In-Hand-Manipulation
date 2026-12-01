@@ -1,6 +1,11 @@
-# LEAPirouette: blind in-hand cube rotation on the LEAP Hand, from simulation to the real hand
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme/leapirouette_dark.svg">
+  <img alt="LEAPirouette" src="docs/figures/readme/leapirouette.svg" width="460">
+</picture>
 
-*LEAP Hand + pirouette, a full turn on one spot.* A right LEAP Hand rotates a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors and no cube pose in the policy. We rebuilt the training environment, designed the reward, trained our own policies, put them on the real hand and measured every step from simulation to hardware.
+# Blind in-hand cube rotation on the LEAP Hand, from simulation to the real hand
+
+**LEAPirouette:** LEAP Hand + pirouette, a full turn on one spot. A right LEAP Hand rotates a 58 mm cube about the vertical axis using **only its own joint readings**: no camera, no tactile sensors and no cube pose in the policy. We rebuilt the training environment, designed the reward, trained our own policies, put them on the real hand and measured every step from simulation to hardware.
 
 **AI use:** Claude (Anthropic) assisted with coding, analysis and documentation. The team ran the real-hand sessions and is responsible for the work.
 
