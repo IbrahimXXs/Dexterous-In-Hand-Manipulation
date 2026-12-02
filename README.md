@@ -21,6 +21,8 @@
 | **Simulation**, rotation speed while held | 0.10 rad/s | **C5: 0.43 rad/s** | **4.3×** |
 | **Real hand at 210 mA**, full 60-s runs (30 Nov, exploratory) | 0 of 5 | **C5s3-F: 4 of 5** | median 14 quarter turns |
 
+Policy names (A, R1, P0, C5, C5s3-F, …) are explained in the [policy index](#policy-index); the reward each one was trained with is written out under [reward and costs](#reward-and-costs-per-step).
+
 ## Pipeline: from training to the cube state
 
 <picture>
@@ -139,6 +141,21 @@ C5 passes A after about 200 updates and ends 50% higher (1.74 against 1.16 valid
 3. **C5s3:** training seed 3, chosen by the 350 mA screen.
 4. **C5s3-F:** 1000 more updates with the fitted motor (measured stiffness, damping ×0.1, delay 0–10 ms, 350 mA torque limit). In that simulator it holds the cube for 60 s from 94.7% of starts, against 79.5% before.
 
+### Policy index
+
+| Name | What it is |
+|---|---|
+| `model_400` | Course baseline: the supplied checkpoint (fine-tune, update 400) |
+| **A** | Our PPO baseline: corrected task, course reward, the hand's real joint limits; 3 seeds |
+| **A3** | A, training seed 3 |
+| **R1** | A + retention cost + grasp-loss term |
+| **P0** | R1 with tilt-only retention (no position part) |
+| **C5** | R1 with the rotation clip widened to ±0.5 rad/s; seed 1 unless a seed is named |
+| **C5s3** | C5, training seed 3, chosen by the 350 mA simulation screen |
+| **C5s3-F** | C5s3 + 1000 PPO updates with the motor model fitted to our hand |
+| C, D | Earlier tests: the joint input plus 19 cube features from a learned estimator (C) or from the simulator itself (D, simulation only) |
+| C5-EFFORT, C5-FAST | C5's recipe trained at the hand's 350 mA limit (EFFORT) or retrained from scratch with the fitted motor (FAST); simulation studies |
+
 ### Policy and reward: course `model_400` → our C5
 
 Both are PPO actor-critic policies. The actor is the policy that runs on the hand; the critic only helps during training.
@@ -160,6 +177,26 @@ Both are PPO actor-critic policies. The actor is the policy that runs on the han
 | **Reward: retention** | – | **−0.05**: the cube drifts or tilts out of its safe area |
 | **Reward: grasp lost** | – | **−10**, once, when the cube's pose is lost |
 | **Reward: other terms** | cube dropped −10, cube speed −0.3, pose −0.1, torque −0.1, work −0.05 | same |
+
+#### Reward and costs per step
+
+C5's reward, with the weights it was trained with. The two terms marked *ours* are new; the course `model_400` uses the same terms and weights with the rotation clip at ±0.25 rad/s and without those two.
+
+```math
+\begin{aligned}
+r \;=\;& 1.25\,\operatorname{clip}(\omega_z,\ \pm 0.5)\,d \;-\; 0.3\,\lVert v \rVert_1 \;-\; 0.1\sum_j \max\big(0,\ |q_j - q_j(0)| - 0.4\big)^2 \;-\; 0.1\sum_j \tau_j^2 \\
+&-\; 0.05\Big(\sum_j \tau_j\,\dot q_j\Big)^2 \;-\; 10\cdot\mathbf{1}[\text{cube fell}] \;\underbrace{-\;10\cdot\mathbf{1}[\text{grasp lost}] \;-\; 0.05\,R_{\text{ret}}}_{\text{ours}}
+\end{aligned}
+```
+
+```math
+R_{\text{ret}} \;=\; \sum_{k \in \{+x,\,+y,\,-z\}} \operatorname{clamp}\big(z_k - 1.5,\ 0,\ 3\big)^2 \;+\; \operatorname{clamp}\Big(\frac{\theta_{\text{tilt}} - 0.5}{0.1},\ 0,\ 3\Big)^2
+```
+
+- $`\omega_z`$: the cube's spin rate about the palm axis (rad/s), a finite difference averaged over 4 steps. $`d = 1`$, or $`0.1`$ once the cube has drifted more than 2 cm or tilted more than 0.35 rad from where it started.
+- $`v`$: cube velocity. $`q_j`$, $`\tau_j`$, $`\dot q_j`$: angle, torque and speed of joint $`j`$; $`q_j(0)`$ is its angle at reset.
+- $`z_k`$: the cube's offset in the palm frame toward +x, +y and −z, in standard deviations of the positions in runs that kept the cube. $`\theta_{\text{tilt}}`$: tilt from the starting attitude (rad). Inside that safe area $`R_{\text{ret}} = 0`$.
+- Grasp lost: paid once, on the step the cube's pose leaves its limits, and not when the cube has already fallen (that costs the −10 drop term instead).
 
 Settings: [model_400](LEAP_Hand_RL_Deploy_Kit/examples/reference_policy/agent.yaml) ([env](LEAP_Hand_RL_Deploy_Kit/examples/reference_policy/env.yaml)), [C5](training_source/project/experiments/grasp_rotation_v2/deploy/policies/C5_seed1/params/agent.yaml) ([env](training_source/project/experiments/grasp_rotation_v2/deploy/policies/C5_seed1/params/env.yaml)).
 
