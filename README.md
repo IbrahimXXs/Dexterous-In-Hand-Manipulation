@@ -139,7 +139,24 @@ C5 passes A after about 200 updates and ends 50% higher (1.74 against 1.16 valid
 3. **C5s3:** training seed 3, chosen by the 350 mA screen.
 4. **C5s3-F:** 1000 more updates with the fitted motor (measured stiffness, damping ×0.1, delay 0–10 ms, 350 mA torque limit). In that simulator it holds the cube for 60 s from 94.7% of starts, against 79.5% before.
 
-Policy input: 320 numbers (10 steps of 16 joint positions and 16 commands). Output: 16 joint-target steps of at most 1/24 rad at 20 Hz.
+### Policy and reward: course `model_400` → our C5
+
+Both are PPO actor-critic policies. The actor is the policy that runs on the hand; the critic only helps during training.
+
+| | Course `model_400` | Ours, C5 |
+|---|---|---|
+| **Actor input** | 320 numbers: the last 10 steps of 16 joint angles and 16 commands | same (no camera, touch or cube pose) |
+| **Actor network** | MLP 512-512-256, ELU | same |
+| **Critic** (training only) | MLP 512-512-256; also sees the cube's pose, speed, size, mass and friction | same |
+| **Output** | 16 joint steps of at most 1/24 rad, 20 times a second; clipped at ±1 | same steps, through **tanh** (fixes the saturated actions) |
+| **Joint limits** | ±1.05 rad sideways | **±0.52 rad**, as on the hand |
+| **Training** | fine-tune on 6 GPUs, checkpoint at update 400 | **3000 updates from scratch**, 4096 environments |
+| **Reward: rotation** | 1.25 × yaw speed, clipped at 0.25 rad/s | clipped at **0.5 rad/s** |
+| **Reward: retention** | – | **−0.05**: the cube drifts or tilts out of its safe area |
+| **Reward: grasp lost** | – | **−10**, once, when the cube's pose is lost |
+| **Reward: other terms** | cube dropped −10, cube speed −0.3, pose −0.1, torque −0.1, work −0.05 | same |
+
+Settings: [model_400](LEAP_Hand_RL_Deploy_Kit/examples/reference_policy/agent.yaml) ([env](LEAP_Hand_RL_Deploy_Kit/examples/reference_policy/env.yaml)), [C5](training_source/project/experiments/grasp_rotation_v2/deploy/policies/C5_seed1/params/agent.yaml) ([env](training_source/project/experiments/grasp_rotation_v2/deploy/policies/C5_seed1/params/env.yaml)).
 
 ## How the work was run
 
@@ -204,6 +221,12 @@ Any policy works: replace `C5s3F` with `M400` (course baseline), `A3`, `R1`, `P0
 - **Multi-seed evaluation** (GPU or CPU): [training_source/project/experiments/multi_seed_eval](training_source/project/experiments/multi_seed_eval/README.md).
 - **Real hand** (supervised): [kit README](LEAP_Hand_RL_Deploy_Kit/README.md), [TA_GUIDE.md](TA_GUIDE.md) and [docs/real_hand_demo.md](docs/real_hand_demo.md).
 - **Course baseline:** [docs/course_package.md](docs/course_package.md).
+
+## Poster
+
+<a href="docs/poster/Team03-poster.pdf"><img alt="Team03 poster, LEAPirouette (A0): learning, transfer and measurement panels, with the results on the real hand and in simulation" src="docs/poster/Team03-poster-preview.jpg" width="420"></a>
+
+A0 poster for the final showcase: [docs/poster/Team03-poster.pdf](docs/poster/Team03-poster.pdf).
 
 ## Credits
 
