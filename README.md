@@ -143,6 +143,11 @@ C5 passes A after about 200 updates and ends 50% higher (1.74 against 1.16 valid
 
 Both are PPO actor-critic policies. The actor is the policy that runs on the hand; the critic only helps during training.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/figures/readme/policy_reward_dark.svg">
+  <img alt="Left: the PPO actor-critic. Input of 320 joint numbers (the last 10 steps of 16 joint angles and 16 commands), actor MLP 512-512-256, output of 16 joint steps of at most 1/24 rad, 20 times a second; the course clips the output at plus or minus 1, ours uses tanh. The critic has the same size, also sees the cube's pose, speed, size, mass and friction, and is used in training only. Right: rotation reward against cube speed; the course reward, also used by A, stops at 0.25 rad/s, C5's at 0.5 rad/s; A runs at 0.30 and C5 at 0.43 rad/s." src="docs/figures/readme/policy_reward.svg">
+</picture>
+
 | | Course `model_400` | Ours, C5 |
 |---|---|---|
 | **Actor input** | 320 numbers: the last 10 steps of 16 joint angles and 16 commands | same (no camera, touch or cube pose) |
@@ -200,6 +205,7 @@ uv run python simulation/live_gap.py                       # live-gap table
 uv run --no-project --with matplotlib --with numpy python scripts/make_readme_figures.py      # result figures
 uv run --no-project --with matplotlib --with numpy python scripts/make_training_curves.py     # learning curves
 uv run --no-project --with fonttools --with uharfbuzz python scripts/make_pipeline_svg.py      # pipeline figure
+uv run --no-project --with fonttools --with uharfbuzz python scripts/make_policy_reward_svg.py # policy and reward figure
 ```
 
 **Run a policy on the LEAP Hand** (supervised, power cutoff within reach; Linux PC with the hand plugged in):
@@ -221,12 +227,6 @@ Any policy works: replace `C5s3F` with `M400` (course baseline), `A3`, `R1`, `P0
 - **Multi-seed evaluation** (GPU or CPU): [training_source/project/experiments/multi_seed_eval](training_source/project/experiments/multi_seed_eval/README.md).
 - **Real hand** (supervised): [kit README](LEAP_Hand_RL_Deploy_Kit/README.md), [TA_GUIDE.md](TA_GUIDE.md) and [docs/real_hand_demo.md](docs/real_hand_demo.md).
 - **Course baseline:** [docs/course_package.md](docs/course_package.md).
-
-## Poster
-
-<a href="docs/poster/Team03-poster.pdf"><img alt="Team03 poster, LEAPirouette (A0): learning, transfer and measurement panels, with the results on the real hand and in simulation" src="docs/poster/Team03-poster-preview.jpg" width="420"></a>
-
-A0 poster for the final showcase: [docs/poster/Team03-poster.pdf](docs/poster/Team03-poster.pdf).
 
 ## Credits
 
