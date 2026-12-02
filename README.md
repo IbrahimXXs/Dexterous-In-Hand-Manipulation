@@ -261,6 +261,19 @@ cd LEAP_Hand_RL_Deploy_Kit
 
 Any policy works: replace `C5s3F` with `M400` (course baseline), `A3`, `R1`, `P0`, `C5` (seed 1), `C5s2` or `C5s3`. For your own checkpoint, copy `model_XXXX.pt` and `params/` into `PUT_YOUR_RL_FILES_HERE/` and leave the policy name out. `Ctrl+C` returns the hand home and turns the torque off. Full comparison with camera and trial records: [docs/real_hand_demo.md](docs/real_hand_demo.md).
 
+**Record runs with the iPhone (asMagic):**
+- camera video plus a video with the analysis overlaid;
+- live cube rotation;
+- a placement check that shows GO before each run.
+
+Every kit run is recorded automatically; details are in [asMagic_pipeline/README.md](asMagic_pipeline/README.md).
+
+```bash
+cd asMagic_pipeline && uv sync                   # once
+uv run asrec watch --ip <iPhone IP> --placement      # keep open; run ./leap.sh ... in another terminal
+uv run asrec placement-teach --ip <iPhone IP>        # optional: teach the cube's start position with the phone
+```
+
 - **Training** (Linux, NVIDIA GPU): `scripts/setup_training.sh`, then the commands in each study's README.
 - **Multi-seed evaluation** (GPU or CPU): [training_source/project/experiments/multi_seed_eval](training_source/project/experiments/multi_seed_eval/README.md).
 - **Real hand** (supervised): [kit README](LEAP_Hand_RL_Deploy_Kit/README.md), [TA_GUIDE.md](TA_GUIDE.md) and [docs/real_hand_demo.md](docs/real_hand_demo.md).
