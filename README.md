@@ -184,8 +184,9 @@ C5's reward, with the weights it was trained with. The two terms marked *ours* a
 
 ```math
 \begin{aligned}
-r \;=\;& 1.25\,\mathrm{clip}(\omega_z,\ \pm 0.5)\,d \;-\; 0.3\,\lVert v \rVert_1 \;-\; 0.1\sum_j \max\big(0,\ |q_j - q_j(0)| - 0.4\big)^2 \;-\; 0.1\sum_j \tau_j^2 \\
-&-\; 0.05\Big(\sum_j \tau_j\,\dot q_j\Big)^2 \;-\; 10\cdot\mathbf{1}[\text{cube fell}] \;\underbrace{-\;10\cdot\mathbf{1}[\text{grasp lost}] \;-\; 0.05\,R_{\text{ret}}}_{\text{ours}}
+r \;=\;& 1.25\,\mathrm{clip}(\omega_z,\ \pm 0.5)\,d \;-\; 0.3\,\lVert v \rVert_1 \;-\; 0.1\sum_j \max\big(0,\ |q_j - q_j(0)| - 0.4\big)^2 \\
+&-\; 0.1\sum_j \tau_j^2 \;-\; 0.05\Big(\sum_j \tau_j\,\dot q_j\Big)^2 \;-\; 10\cdot\mathbf{1}[\text{cube fell}] \\
+&\underbrace{-\;10\cdot\mathbf{1}[\text{grasp lost}] \;-\; 0.05\,R_{\text{ret}}}_{\text{ours}}
 \end{aligned}
 ```
 
